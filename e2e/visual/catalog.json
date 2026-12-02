@@ -1,0 +1,512 @@
+[
+  {
+    "id": "CV-LOG-001",
+    "module": "Login",
+    "requirement": "02",
+    "title": "Login inicial",
+    "steps": "Abrir Login e conferir formulário.",
+    "expected": "Estado indicado no título visível, sem alteração visual não aprovada; comparar com referência do mesmo ambiente.",
+    "filename": "CV-LOG-001-login-inicial.png",
+    "mode": "fullPage"
+  },
+  {
+    "id": "CV-LOG-002",
+    "module": "Login",
+    "requirement": "02",
+    "title": "Senha visível",
+    "steps": "Preencher dados fictícios e revelar senha.",
+    "expected": "Estado indicado no título visível, sem alteração visual não aprovada; comparar com referência do mesmo ambiente.",
+    "filename": "CV-LOG-002-senha-visivel.png",
+    "mode": "fullPage"
+  },
+  {
+    "id": "CV-LOG-003",
+    "module": "Login",
+    "requirement": "02",
+    "title": "Recuperação de senha",
+    "steps": "Abrir recuperação, preencher e simular envio.",
+    "expected": "Estado indicado no título visível, sem alteração visual não aprovada; comparar com referência do mesmo ambiente.",
+    "filename": "CV-LOG-003-recuperacao.png",
+    "mode": "fullPage"
+  },
+  {
+    "id": "CV-LOG-004",
+    "module": "Login",
+    "requirement": "02",
+    "title": "Acesso Master",
+    "steps": "Abrir área Master.",
+    "expected": "Estado indicado no título visível, sem alteração visual não aprovada; comparar com referência do mesmo ambiente.",
+    "filename": "CV-LOG-004-master.png",
+    "mode": "fullPage"
+  },
+  {
+    "id": "CV-LOG-005",
+    "module": "Login",
+    "requirement": "02",
+    "title": "Modal termos de uso",
+    "steps": "Abrir termos de uso.",
+    "expected": "Estado indicado no título visível, sem alteração visual não aprovada; comparar com referência do mesmo ambiente.",
+    "filename": "CV-LOG-005-termos.png",
+    "mode": "viewport"
+  },
+  {
+    "id": "CV-LOG-006",
+    "module": "Login",
+    "requirement": "02",
+    "title": "Entrada simulada",
+    "steps": "Entrar com dados fictícios.",
+    "expected": "Estado indicado no título visível, sem alteração visual não aprovada; comparar com referência do mesmo ambiente.",
+    "filename": "CV-LOG-006-entrada-simulada.png",
+    "mode": "fullPage"
+  },
+  {
+    "id": "CV-CAD-001",
+    "module": "Cadastro",
+    "requirement": "03",
+    "title": "Dados pessoais iniciais",
+    "steps": "Abrir Cadastro.",
+    "expected": "Estado indicado no título visível, sem alteração visual não aprovada; comparar com referência do mesmo ambiente.",
+    "filename": "CV-CAD-001-pessoais-vazio.png",
+    "mode": "fullPage"
+  },
+  {
+    "id": "CV-CAD-002",
+    "module": "Cadastro",
+    "requirement": "03",
+    "title": "Campos obrigatórios",
+    "steps": "Tentar continuar com dados vazios.",
+    "expected": "Estado indicado no título visível, sem alteração visual não aprovada; comparar com referência do mesmo ambiente.",
+    "filename": "CV-CAD-002-obrigatorios.png",
+    "mode": "fullPage"
+  },
+  {
+    "id": "CV-CAD-003",
+    "module": "Cadastro",
+    "requirement": "03",
+    "title": "Erro de idade",
+    "steps": "Preencher dados com nascimento 03/12/2008.",
+    "expected": "Estado indicado no título visível, sem alteração visual não aprovada; comparar com referência do mesmo ambiente.",
+    "filename": "CV-CAD-003-menor-idade.png",
+    "mode": "fullPage"
+  },
+  {
+    "id": "CV-CAD-004",
+    "module": "Cadastro",
+    "requirement": "03",
+    "title": "Dados pessoais preenchidos",
+    "steps": "Preencher massa válida.",
+    "expected": "Estado indicado no título visível, sem alteração visual não aprovada; comparar com referência do mesmo ambiente.",
+    "filename": "CV-CAD-004-pessoais-preenchido.png",
+    "mode": "fullPage"
+  },
+  {
+    "id": "CV-CAD-005",
+    "module": "Cadastro",
+    "requirement": "03",
+    "title": "Perfil esportivo inicial",
+    "steps": "Preencher pessoais e continuar.",
+    "expected": "Estado indicado no título visível, sem alteração visual não aprovada; comparar com referência do mesmo ambiente.",
+    "filename": "CV-CAD-005-esporte-vazio.png",
+    "mode": "fullPage"
+  },
+  {
+    "id": "CV-CAD-006",
+    "module": "Cadastro",
+    "requirement": "03",
+    "title": "Perfil esportivo preenchido",
+    "steps": "Avançar e selecionar posições, pé e nível.",
+    "expected": "Estado indicado no título visível, sem alteração visual não aprovada; comparar com referência do mesmo ambiente.",
+    "filename": "CV-CAD-006-esporte-preenchido.png",
+    "mode": "fullPage"
+  },
+  {
+    "id": "CV-CAD-007",
+    "module": "Cadastro",
+    "requirement": "03",
+    "title": "Privacidade e prévia",
+    "steps": "Avançar até privacidade, selecionar apelido e exibir cidade e idade.",
+    "expected": "Estado indicado no título visível, sem alteração visual não aprovada; comparar com referência do mesmo ambiente.",
+    "filename": "CV-CAD-007-privacidade.png",
+    "mode": "fullPage"
+  },
+  {
+    "id": "CV-CAD-008",
+    "module": "Cadastro",
+    "requirement": "03",
+    "title": "Cadastro concluído",
+    "steps": "Preencher cadastro, aceitar termos e finalizar.",
+    "expected": "Estado indicado no título visível, sem alteração visual não aprovada; comparar com referência do mesmo ambiente.",
+    "filename": "CV-CAD-008-sucesso.png",
+    "mode": "fullPage"
+  },
+  {
+    "id": "CV-HOM-001",
+    "module": "Home do jogador",
+    "requirement": "04",
+    "title": "Home inicial",
+    "steps": "Abrir Home padrão.",
+    "expected": "Estado indicado no título visível, sem alteração visual não aprovada; comparar com referência do mesmo ambiente.",
+    "filename": "CV-HOM-001-home-inicial.png",
+    "mode": "fullPage"
+  },
+  {
+    "id": "CV-HOM-002",
+    "module": "Home do jogador",
+    "requirement": "04",
+    "title": "Novo jogador sem grupo",
+    "steps": "Selecionar new.",
+    "expected": "Estado indicado no título visível, sem alteração visual não aprovada; comparar com referência do mesmo ambiente.",
+    "filename": "CV-HOM-002-sem-grupo.png",
+    "mode": "fullPage"
+  },
+  {
+    "id": "CV-HOM-003",
+    "module": "Home do jogador",
+    "requirement": "04",
+    "title": "Convite recebido",
+    "steps": "Selecionar invited.",
+    "expected": "Estado indicado no título visível, sem alteração visual não aprovada; comparar com referência do mesmo ambiente.",
+    "filename": "CV-HOM-003-convite.png",
+    "mode": "fullPage"
+  },
+  {
+    "id": "CV-HOM-004",
+    "module": "Home do jogador",
+    "requirement": "04",
+    "title": "Convite aceito",
+    "steps": "Aceitar convite sem confirmar presença.",
+    "expected": "Estado indicado no título visível, sem alteração visual não aprovada; comparar com referência do mesmo ambiente.",
+    "filename": "CV-HOM-004-convite-aceito.png",
+    "mode": "fullPage"
+  },
+  {
+    "id": "CV-HOM-005",
+    "module": "Home do jogador",
+    "requirement": "04",
+    "title": "Pelada lotada",
+    "steps": "Selecionar full.",
+    "expected": "Estado indicado no título visível, sem alteração visual não aprovada; comparar com referência do mesmo ambiente.",
+    "filename": "CV-HOM-005-lotada.png",
+    "mode": "fullPage"
+  },
+  {
+    "id": "CV-HOM-006",
+    "module": "Home do jogador",
+    "requirement": "04",
+    "title": "Fila de espera",
+    "steps": "Entrar na fila da pelada lotada.",
+    "expected": "Estado indicado no título visível, sem alteração visual não aprovada; comparar com referência do mesmo ambiente.",
+    "filename": "CV-HOM-006-fila.png",
+    "mode": "fullPage"
+  },
+  {
+    "id": "CV-HOM-007",
+    "module": "Home do jogador",
+    "requirement": "04",
+    "title": "Presença confirmada",
+    "steps": "Confirmar presença.",
+    "expected": "Estado indicado no título visível, sem alteração visual não aprovada; comparar com referência do mesmo ambiente.",
+    "filename": "CV-HOM-007-confirmada.png",
+    "mode": "fullPage"
+  },
+  {
+    "id": "CV-HOM-008",
+    "module": "Home do jogador",
+    "requirement": "04",
+    "title": "Modal lista de presença",
+    "steps": "Abrir lista da pelada.",
+    "expected": "Estado indicado no título visível, sem alteração visual não aprovada; comparar com referência do mesmo ambiente.",
+    "filename": "CV-HOM-008-lista-presenca.png",
+    "mode": "viewport"
+  },
+  {
+    "id": "CV-HOM-009",
+    "module": "Home do jogador",
+    "requirement": "04",
+    "title": "Candidatura e pagamento pendentes",
+    "steps": "Selecionar pending.",
+    "expected": "Estado indicado no título visível, sem alteração visual não aprovada; comparar com referência do mesmo ambiente.",
+    "filename": "CV-HOM-009-pendencias.png",
+    "mode": "fullPage"
+  },
+  {
+    "id": "CV-HOM-010",
+    "module": "Home do jogador",
+    "requirement": "04",
+    "title": "Modal notificações",
+    "steps": "Selecionar invited e abrir sino.",
+    "expected": "Estado indicado no título visível, sem alteração visual não aprovada; comparar com referência do mesmo ambiente.",
+    "filename": "CV-HOM-010-notificacoes.png",
+    "mode": "viewport"
+  },
+  {
+    "id": "CV-ADM-001",
+    "module": "Área administrativa",
+    "requirement": "04",
+    "title": "Painel administrativo Confraria",
+    "steps": "Alternar para Admin.",
+    "expected": "Estado indicado no título visível, sem alteração visual não aprovada; comparar com referência do mesmo ambiente.",
+    "filename": "CV-ADM-001-painel-monstra.png",
+    "mode": "fullPage"
+  },
+  {
+    "id": "CV-ADM-002",
+    "module": "Área administrativa",
+    "requirement": "04",
+    "title": "Painel administrativo Resenha",
+    "steps": "Selecionar segundo grupo administrado.",
+    "expected": "Estado indicado no título visível, sem alteração visual não aprovada; comparar com referência do mesmo ambiente.",
+    "filename": "CV-ADM-002-painel-resenha.png",
+    "mode": "fullPage"
+  },
+  {
+    "id": "CV-ADM-003",
+    "module": "Área administrativa",
+    "requirement": "04",
+    "title": "Modal Check-ins",
+    "steps": "Abrir Gerenciar check-ins.",
+    "expected": "Estado indicado no título visível, sem alteração visual não aprovada; comparar com referência do mesmo ambiente.",
+    "filename": "CV-ADM-003-checkins.png",
+    "mode": "viewport"
+  },
+  {
+    "id": "CV-ADM-004",
+    "module": "Área administrativa",
+    "requirement": "04",
+    "title": "Agenda administrativa (prévia)",
+    "steps": "Abrir aba Agenda do Admin.",
+    "expected": "Estado indicado no título visível, sem alteração visual não aprovada; comparar com referência do mesmo ambiente.",
+    "filename": "CV-ADM-004-agenda-admin.png",
+    "mode": "fullPage"
+  },
+  {
+    "id": "CV-ADM-005",
+    "module": "Área administrativa",
+    "requirement": "04",
+    "title": "Gestão administrativa (prévia)",
+    "steps": "Abrir aba Gestão do Admin.",
+    "expected": "Estado indicado no título visível, sem alteração visual não aprovada; comparar com referência do mesmo ambiente.",
+    "filename": "CV-ADM-005-gestao-admin.png",
+    "mode": "fullPage"
+  },
+  {
+    "id": "CV-PER-001",
+    "module": "Perfil do jogador",
+    "requirement": "05",
+    "title": "Perfil e radar",
+    "steps": "Abrir Perfil.",
+    "expected": "Estado indicado no título visível, sem alteração visual não aprovada; comparar com referência do mesmo ambiente.",
+    "filename": "CV-PER-001-perfil-principal.png",
+    "mode": "fullPage"
+  },
+  {
+    "id": "CV-PER-002",
+    "module": "Perfil do jogador",
+    "requirement": "05",
+    "title": "Visão pública",
+    "steps": "Abrir prévia pública.",
+    "expected": "Estado indicado no título visível, sem alteração visual não aprovada; comparar com referência do mesmo ambiente.",
+    "filename": "CV-PER-002-perfil-publico.png",
+    "mode": "fullPage"
+  },
+  {
+    "id": "CV-PER-003",
+    "module": "Perfil do jogador",
+    "requirement": "05",
+    "title": "Editar dados pessoais",
+    "steps": "Abrir formulário pessoal.",
+    "expected": "Estado indicado no título visível, sem alteração visual não aprovada; comparar com referência do mesmo ambiente.",
+    "filename": "CV-PER-003-dados-pessoais.png",
+    "mode": "fullPage"
+  },
+  {
+    "id": "CV-PER-004",
+    "module": "Perfil do jogador",
+    "requirement": "05",
+    "title": "Editar perfil esportivo",
+    "steps": "Abrir formulário esportivo.",
+    "expected": "Estado indicado no título visível, sem alteração visual não aprovada; comparar com referência do mesmo ambiente.",
+    "filename": "CV-PER-004-perfil-esportivo.png",
+    "mode": "fullPage"
+  },
+  {
+    "id": "CV-PER-005",
+    "module": "Perfil do jogador",
+    "requirement": "05",
+    "title": "Erro de posições repetidas",
+    "steps": "Selecionar Meia como posição secundária e salvar.",
+    "expected": "Estado indicado no título visível, sem alteração visual não aprovada; comparar com referência do mesmo ambiente.",
+    "filename": "CV-PER-005-posicao-repetida.png",
+    "mode": "fullPage"
+  },
+  {
+    "id": "CV-PER-006",
+    "module": "Perfil do jogador",
+    "requirement": "05",
+    "title": "Preferências de privacidade",
+    "steps": "Abrir formulário de privacidade.",
+    "expected": "Estado indicado no título visível, sem alteração visual não aprovada; comparar com referência do mesmo ambiente.",
+    "filename": "CV-PER-006-privacidade.png",
+    "mode": "fullPage"
+  },
+  {
+    "id": "CV-PER-007",
+    "module": "Perfil do jogador",
+    "requirement": "05",
+    "title": "Disponibilidade semanal",
+    "steps": "Abrir disponibilidade e selecionar quinta à noite.",
+    "expected": "Estado indicado no título visível, sem alteração visual não aprovada; comparar com referência do mesmo ambiente.",
+    "filename": "CV-PER-007-disponibilidade.png",
+    "mode": "fullPage"
+  },
+  {
+    "id": "CV-PER-008",
+    "module": "Perfil do jogador",
+    "requirement": "05",
+    "title": "Preferências de notificações",
+    "steps": "Abrir notificações.",
+    "expected": "Estado indicado no título visível, sem alteração visual não aprovada; comparar com referência do mesmo ambiente.",
+    "filename": "CV-PER-008-preferencias.png",
+    "mode": "fullPage"
+  },
+  {
+    "id": "CV-PER-009",
+    "module": "Perfil do jogador",
+    "requirement": "05",
+    "title": "Histórico de participação",
+    "steps": "Abrir histórico geral.",
+    "expected": "Estado indicado no título visível, sem alteração visual não aprovada; comparar com referência do mesmo ambiente.",
+    "filename": "CV-PER-009-historico.png",
+    "mode": "fullPage"
+  },
+  {
+    "id": "CV-PER-010",
+    "module": "Perfil do jogador",
+    "requirement": "05",
+    "title": "Avaliações recebidas",
+    "steps": "Abrir avaliações.",
+    "expected": "Estado indicado no título visível, sem alteração visual não aprovada; comparar com referência do mesmo ambiente.",
+    "filename": "CV-PER-010-avaliacoes.png",
+    "mode": "fullPage"
+  },
+  {
+    "id": "CV-GRP-001",
+    "module": "Meus grupos",
+    "requirement": "06",
+    "title": "Lista de grupos",
+    "steps": "Abrir Grupos.",
+    "expected": "Estado indicado no título visível, sem alteração visual não aprovada; comparar com referência do mesmo ambiente.",
+    "filename": "CV-GRP-001-lista.png",
+    "mode": "fullPage"
+  },
+  {
+    "id": "CV-GRP-002",
+    "module": "Meus grupos",
+    "requirement": "06",
+    "title": "Grupo favoritado",
+    "steps": "Favoritar Resenha de Domingo.",
+    "expected": "Estado indicado no título visível, sem alteração visual não aprovada; comparar com referência do mesmo ambiente.",
+    "filename": "CV-GRP-002-favorito.png",
+    "mode": "fullPage"
+  },
+  {
+    "id": "CV-GRP-003",
+    "module": "Meus grupos",
+    "requirement": "06",
+    "title": "Resumo do grupo",
+    "steps": "Abrir Confraria.",
+    "expected": "Estado indicado no título visível, sem alteração visual não aprovada; comparar com referência do mesmo ambiente.",
+    "filename": "CV-GRP-003-resumo.png",
+    "mode": "fullPage"
+  },
+  {
+    "id": "CV-GRP-004",
+    "module": "Meus grupos",
+    "requirement": "06",
+    "title": "Modal regras do grupo",
+    "steps": "Abrir regras da Confraria.",
+    "expected": "Estado indicado no título visível, sem alteração visual não aprovada; comparar com referência do mesmo ambiente.",
+    "filename": "CV-GRP-004-regras.png",
+    "mode": "viewport"
+  },
+  {
+    "id": "CV-GRP-005",
+    "module": "Meus grupos",
+    "requirement": "06",
+    "title": "Jogadores do grupo",
+    "steps": "Abrir aba Jogadores.",
+    "expected": "Estado indicado no título visível, sem alteração visual não aprovada; comparar com referência do mesmo ambiente.",
+    "filename": "CV-GRP-005-jogadores.png",
+    "mode": "fullPage"
+  },
+  {
+    "id": "CV-GRP-006",
+    "module": "Meus grupos",
+    "requirement": "06",
+    "title": "Modal perfil de integrante",
+    "steps": "Abrir jogador com estatísticas privadas.",
+    "expected": "Estado indicado no título visível, sem alteração visual não aprovada; comparar com referência do mesmo ambiente.",
+    "filename": "CV-GRP-006-outro-perfil.png",
+    "mode": "viewport"
+  },
+  {
+    "id": "CV-GRP-007",
+    "module": "Meus grupos",
+    "requirement": "06",
+    "title": "Agenda do grupo",
+    "steps": "Abrir Agenda da Confraria.",
+    "expected": "Estado indicado no título visível, sem alteração visual não aprovada; comparar com referência do mesmo ambiente.",
+    "filename": "CV-GRP-007-agenda.png",
+    "mode": "fullPage"
+  },
+  {
+    "id": "CV-GRP-008",
+    "module": "Meus grupos",
+    "requirement": "06",
+    "title": "Ranking do grupo",
+    "steps": "Abrir Ranking.",
+    "expected": "Estado indicado no título visível, sem alteração visual não aprovada; comparar com referência do mesmo ambiente.",
+    "filename": "CV-GRP-008-ranking.png",
+    "mode": "fullPage"
+  },
+  {
+    "id": "CV-GRP-009",
+    "module": "Meus grupos",
+    "requirement": "06",
+    "title": "Avisos do grupo",
+    "steps": "Abrir Avisos.",
+    "expected": "Estado indicado no título visível, sem alteração visual não aprovada; comparar com referência do mesmo ambiente.",
+    "filename": "CV-GRP-009-avisos.png",
+    "mode": "fullPage"
+  },
+  {
+    "id": "CV-GRP-010",
+    "module": "Meus grupos",
+    "requirement": "06",
+    "title": "Aviso com ciência",
+    "steps": "Marcar primeiro aviso como Ciente.",
+    "expected": "Estado indicado no título visível, sem alteração visual não aprovada; comparar com referência do mesmo ambiente.",
+    "filename": "CV-GRP-010-ciencia.png",
+    "mode": "fullPage"
+  },
+  {
+    "id": "CV-GRP-011",
+    "module": "Meus grupos",
+    "requirement": "06",
+    "title": "Grupo com membro suspenso",
+    "steps": "Selecionar suspended e abrir Confraria.",
+    "expected": "Estado indicado no título visível, sem alteração visual não aprovada; comparar com referência do mesmo ambiente.",
+    "filename": "CV-GRP-011-suspenso.png",
+    "mode": "fullPage"
+  },
+  {
+    "id": "CV-GRP-012",
+    "module": "Meus grupos",
+    "requirement": "06",
+    "title": "Grupo anterior após saída",
+    "steps": "Sair da Resenha de Domingo e confirmar.",
+    "expected": "Estado indicado no título visível, sem alteração visual não aprovada; comparar com referência do mesmo ambiente.",
+    "filename": "CV-GRP-012-grupo-anterior.png",
+    "mode": "fullPage"
+  }
+]

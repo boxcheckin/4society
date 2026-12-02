@@ -54,3 +54,7 @@ padrão; nesta fase prefira o push da branch de teste.
 ## Expansão de regressão
 
 60 novos cenários Home, Perfil e Grupos, mantendo o piloto de 35. Catálogo em e2e/catalog-regressao.json. O resultado deve ser confirmado pelo workflow; não confundir testes escritos com aprovados. P-004 ainda não implementada.
+
+## Regressão visual (etapa 05.2)
+
+51 cenários independentes, 204 capturas em quatro projetos. Separada dos 95 casos funcionais. `npm run test:visual:candidates` gera imagens candidatas sem tocar nas referências aprovadas. `npm run test:visual` compara somente com baselines completas e aprovadas; falha se faltarem referências. Ver e2e/visual-baselines/README.md. O workflow visual identifica explicitamente o modo de captura inicial, não é aprovação visual nem proteção de publicação nesta fase. `npm run test:visual:report` abre o relatório. Relógio fixo, fontes carregadas, animações e cursor desativados, toast oculto; demais elementos permanecem visíveis. Capturas de tela completa, exceto modais (viewport). Tolerância de cor 0.2, zero pixels divergentes acima do limiar. Reavaliar falsos positivos com evidência antes de mudar limites. Acessibilidade e medidas de toque terão verificações próprias; screenshot não comprova esses requisitos.

@@ -1,0 +1,57 @@
+name: 4Society - Regressao visual
+on:
+  push:
+    branches: [feature/automacao-e2e]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  visual:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Instalar dependencias
+        run: npm install --no-audit --no-fund
+      - name: Instalar navegadores Playwright
+        run: npx playwright install --with-deps chromium firefox webkit
+      - name: Definir modo visual
+        id: mode
+        shell: bash
+        run: |
+          if [[ -f e2e/visual-baselines/APPROVED.json ]]; then
+            echo "mode=compare" >> "$GITHUB_OUTPUT"
+            echo "Modo: comparação com referências aprovadas" >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "mode=candidates" >> "$GITHUB_OUTPUT"
+            echo "Modo: captura de candidatas. NÃO significa aprovação visual." >> "$GITHUB_STEP_SUMMARY"
+          fi
+      - name: Capturar candidatas ou comparar referencias
+        run: node e2e/run-visual.mjs ${{ steps.mode.outputs.mode }}
+      - name: Publicar candidatas para revisao
+        if: always() && steps.mode.outputs.mode == 'candidates'
+        uses: actions/upload-artifact@v4
+        with:
+          name: visual-candidates
+          path: e2e/visual-candidates/
+          retention-days: 14
+          if-no-files-found: error
+      - name: Publicar relatorio visual
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: visual-report
+          path: visual-report/
+          retention-days: 14
+          if-no-files-found: warn
+      - name: Publicar resultados e diferencas
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: visual-results
+          path: visual-results/
+          retention-days: 14
+          if-no-files-found: warn
