@@ -63,6 +63,25 @@ test.describe("Meus grupos",()=>{
   test("CV-GRP-012 | Grupo anterior após saída",async({page})=>{
     const h=new HomePage(page); await page.clock.setFixedTime(dataReferencia); await h.open("#grupos");
     await h.group(1); await h.act('g-leave'); await h.dialogAct('g-leave-confirm'); await expect(h.content).toContainText('Grupos anteriores');
+    const former=h.content.locator('.group-former-row');
+    const name=former.locator('.grow');
+    const button=former.getByRole('button',{name:'Solicitar retorno',exact:true});
+    await expect(name).toContainText('Resenha de Domingo');
+    await expect(name).toContainText('Sem acesso à área interna');
+    await expect(button).toBeVisible();
+    const geometry=await former.evaluate(el=>{
+      const text=el.querySelector('.grow')!, title=el.querySelector('.grow strong')!, action=el.querySelector('button')!;
+      const a=text.getBoundingClientRect(), b=action.getBoundingClientRect(), r=el.getBoundingClientRect();
+      return {overlap:Math.min(a.right,b.right)-Math.max(a.left,b.left)>0.5 && Math.min(a.bottom,b.bottom)-Math.max(a.top,b.top)>0.5,
+        textWidth:a.width, titleHeight:title.getBoundingClientRect().height, buttonHeight:b.height,
+        contained:a.left>=r.left-1&&a.right<=r.right+1&&b.left>=r.left-1&&b.right<=r.right+1};
+    });
+    expect(geometry.overlap).toBe(false);
+    expect(geometry.textWidth).toBeGreaterThanOrEqual(140);
+    expect(geometry.titleHeight).toBeLessThanOrEqual(48);
+    expect(geometry.buttonHeight).toBeGreaterThanOrEqual(44);
+    expect(geometry.contained).toBe(true);
+    await h.widthOK();
     await captureVisual(page,"CV-GRP-012-grupo-anterior.png",true);
   });
 });
