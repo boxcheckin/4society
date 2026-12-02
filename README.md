@@ -50,3 +50,7 @@ WebKit emulado não equivale a um iPhone físico. A homologação humana continu
 CI: push na branch feature/automacao-e2e. Relatórios na aba Actions, Artifacts.
 A execução manual via workflow_dispatch depende de o workflow existir na branch
 padrão; nesta fase prefira o push da branch de teste.
+
+## Expansão de regressão
+
+60 novos cenários Home, Perfil e Grupos, mantendo o piloto de 35. Catálogo em e2e/catalog-regressao.json. O resultado deve ser confirmado pelo workflow; não confundir testes escritos com aprovados. P-004 ainda não implementada.

@@ -1,0 +1,482 @@
+[
+  {
+    "id": "CT-HOM-001",
+    "module": "home",
+    "req": "04",
+    "title": "Confirmação de presença e sincronização com Agenda",
+    "steps": "Abrir Home; confirmar g1; abrir Agenda.",
+    "expected": "14→15 confirmados, estado confirmado e mesma contagem na Agenda."
+  },
+  {
+    "id": "CT-HOM-002",
+    "module": "home",
+    "req": "04",
+    "title": "Cancelamento confirmado",
+    "steps": "Confirmar g1; abrir detalhes; solicitar cancelamento; confirmar.",
+    "expected": "Contagem retorna a 14 e botão Confirmar presença reaparece."
+  },
+  {
+    "id": "CT-HOM-003",
+    "module": "home",
+    "req": "04",
+    "title": "Desistir do cancelamento",
+    "steps": "Confirmar g1; iniciar cancelamento; clicar Voltar.",
+    "expected": "Presença mantida em 15."
+  },
+  {
+    "id": "CT-HOM-004",
+    "module": "home",
+    "req": "04",
+    "title": "Lista de presença por clique no card",
+    "steps": "Clicar no título do card; conferir modal e lista.",
+    "expected": "14 linhas de jogadores, nomes e avatares; modal claro."
+  },
+  {
+    "id": "CT-HOM-005",
+    "module": "home",
+    "req": "04",
+    "title": "Lista de presença após confirmar e cancelar",
+    "steps": "Confirmar g1; abrir lista; fechar; cancelar; abrir lista.",
+    "expected": "15 linhas e Você; depois 14 e sem Você."
+  },
+  {
+    "id": "CT-HOM-006",
+    "module": "home",
+    "req": "04",
+    "title": "Check-in fechado",
+    "steps": "Abrir segundo card.",
+    "expected": "Aviso de abertura e ausência de botão de confirmar."
+  },
+  {
+    "id": "CT-HOM-007",
+    "module": "home",
+    "req": "04",
+    "title": "Fila de espera sem ocupar vaga",
+    "steps": "Selecionar cenário full; entrar na fila; consultar lista; sair da fila.",
+    "expected": "18 vagas ocupadas; fila posição 1; Você não consta na lista; após saída, lotada."
+  },
+  {
+    "id": "CT-HOM-008",
+    "module": "home",
+    "req": "04",
+    "title": "Novo usuário sem convite",
+    "steps": "Selecionar new; acessar Agenda.",
+    "expected": "Estado vazio, busca disponível e nenhuma pelada agendada."
+  },
+  {
+    "id": "CT-HOM-009",
+    "module": "home",
+    "req": "04",
+    "title": "Convite aceito sem check-in automático",
+    "steps": "Selecionar invited; conhecer grupo; aceitar.",
+    "expected": "Convite desaparece, pelada pendente com 14 confirmados."
+  },
+  {
+    "id": "CT-HOM-010",
+    "module": "home",
+    "req": "04",
+    "title": "Recusa de convite",
+    "steps": "Selecionar invited; recusar e confirmar.",
+    "expected": "Convite não aparece; estado sem grupo permanece."
+  },
+  {
+    "id": "CT-HOM-011",
+    "module": "home",
+    "req": "04",
+    "title": "Notificações de convite",
+    "steps": "Selecionar invited; abrir sino; ver convite.",
+    "expected": "Notificação de Confraria Monstra; ponto de notificação apagado; detalhes acessíveis."
+  },
+  {
+    "id": "CT-HOM-012",
+    "module": "home",
+    "req": "04",
+    "title": "Alternância de perfil e grupo administrado",
+    "steps": "Abrir Admin; escolher segundo grupo; voltar Jogador.",
+    "expected": "Menu Admin distinto; painel mostra Resenha; Perfil volta no modo Jogador."
+  },
+  {
+    "id": "CT-HOM-013",
+    "module": "home",
+    "req": "04",
+    "title": "Jogador sem permissões administrativas",
+    "steps": "Selecionar player.",
+    "expected": "Alternância Admin oculta e menu Grupos visível."
+  },
+  {
+    "id": "CT-HOM-014",
+    "module": "home",
+    "req": "04",
+    "title": "Candidatura e pagamento pendentes",
+    "steps": "Selecionar pending; consultar ambos os detalhes.",
+    "expected": "Em análise e Pagamento pendente; sem confirmar presença."
+  },
+  {
+    "id": "CT-HOM-015",
+    "module": "home",
+    "req": "04",
+    "title": "Responsividade Home e modal",
+    "steps": "Conferir largura da Home; abrir lista; conferir largura e conteúdo.",
+    "expected": "Sem rolagem horizontal do documento; lista e fechamento visíveis."
+  },
+  {
+    "id": "CT-PER-001",
+    "module": "perfil",
+    "req": "05",
+    "title": "Atributos esportivos e convivência",
+    "steps": "Abrir Perfil; verificar gráfico e atributos.",
+    "expected": "Seis atributos, três critérios de convivência e gráfico acessível."
+  },
+  {
+    "id": "CT-PER-002",
+    "module": "perfil",
+    "req": "05",
+    "title": "Filtrar desempenho por grupo",
+    "steps": "Selecionar Confraria; abrir histórico.",
+    "expected": "Quatro registros, todos da Confraria."
+  },
+  {
+    "id": "CT-PER-003",
+    "module": "perfil",
+    "req": "05",
+    "title": "Filtros combinados por ciclo e mês",
+    "steps": "Selecionar primeiro ciclo e junho; abrir histórico.",
+    "expected": "Dois registros de junho."
+  },
+  {
+    "id": "CT-PER-004",
+    "module": "perfil",
+    "req": "05",
+    "title": "Histórico de grupo antigo",
+    "steps": "Selecionar Fut de Domingo (antigo grupo); abrir histórico.",
+    "expected": "Um registro preservado."
+  },
+  {
+    "id": "CT-PER-005",
+    "module": "perfil",
+    "req": "05",
+    "title": "Editar nome e apelido",
+    "steps": "Editar pessoais; preencher nome e apelido; salvar e reabrir.",
+    "expected": "Nome de exibição atualizado e dados mantidos durante navegação."
+  },
+  {
+    "id": "CT-PER-006",
+    "module": "perfil",
+    "req": "05",
+    "title": "Validar nome e cidade vazios",
+    "steps": "Editar pessoais; limpar nome e cidade; salvar.",
+    "expected": "Erros nos campos e formulário permanece aberto."
+  },
+  {
+    "id": "CT-PER-007",
+    "module": "perfil",
+    "req": "05",
+    "title": "Nascimento alterável uma única vez",
+    "steps": "Editar nascimento válido; salvar; reabrir pessoais.",
+    "expected": "Nova data gravada e campo desabilitado."
+  },
+  {
+    "id": "CT-PER-008",
+    "module": "perfil",
+    "req": "05",
+    "title": "Nascimento de menor bloqueado",
+    "steps": "Informar data de nascimento de 2020; salvar.",
+    "expected": "Campo inválido, mensagem de 18 anos e formulário aberto."
+  },
+  {
+    "id": "CT-PER-009",
+    "module": "perfil",
+    "req": "05",
+    "title": "Novo e-mail exige confirmação",
+    "steps": "Alterar e-mail; salvar; informar código errado e correto.",
+    "expected": "Código errado impede avanço; correto salva novo e-mail."
+  },
+  {
+    "id": "CT-PER-010",
+    "module": "perfil",
+    "req": "05",
+    "title": "Novo telefone exige confirmação",
+    "steps": "Alterar telefone; salvar; inserir código 123456; reabrir.",
+    "expected": "Telefone formatado e preservado."
+  },
+  {
+    "id": "CT-PER-011",
+    "module": "perfil",
+    "req": "05",
+    "title": "Editar perfil esportivo",
+    "steps": "Alterar posição, pé e apresentação; salvar.",
+    "expected": "Novas informações visíveis no perfil."
+  },
+  {
+    "id": "CT-PER-012",
+    "module": "perfil",
+    "req": "05",
+    "title": "Impedir posições repetidas",
+    "steps": "Selecionar Meia como secundária e salvar.",
+    "expected": "Erro de posição diferente, sem salvar."
+  },
+  {
+    "id": "CT-PER-013",
+    "module": "perfil",
+    "req": "05",
+    "title": "Privacidade oculta estatísticas e cidade",
+    "steps": "Desmarcar cidade e estatísticas; salvar; abrir visão pública.",
+    "expected": "Sem cidade, desempenho, grupos, contatos ou área da conta; gráfico permanece."
+  },
+  {
+    "id": "CT-PER-014",
+    "module": "perfil",
+    "req": "05",
+    "title": "Privacidade permite exibir grupos e nome completo",
+    "steps": "Escolher nome completo e exibir grupos; salvar; abrir visão pública.",
+    "expected": "Leonardo Gomes e ambos os grupos visíveis."
+  },
+  {
+    "id": "CT-PER-015",
+    "module": "perfil",
+    "req": "05",
+    "title": "Disponibilidade semanal",
+    "steps": "Marcar quinta à noite e alertas; salvar; reabrir.",
+    "expected": "Seleção e preferência permanecem."
+  },
+  {
+    "id": "CT-PER-016",
+    "module": "perfil",
+    "req": "05",
+    "title": "Preferências de notificações",
+    "steps": "Desativar check-ins e ativar peladas; salvar; reabrir.",
+    "expected": "Preferências independentes preservadas."
+  },
+  {
+    "id": "CT-PER-017",
+    "module": "perfil",
+    "req": "05",
+    "title": "Denunciar avaliação",
+    "steps": "Abrir avaliações; denunciar primeira; confirmar.",
+    "expected": "Status Denúncia registrada; segunda ainda disponível."
+  },
+  {
+    "id": "CT-PER-018",
+    "module": "perfil",
+    "req": "05",
+    "title": "Alteração simulada de senha",
+    "steps": "Informar código inválido e senhas válidas; corrigir código; salvar.",
+    "expected": "Código inválido bloqueia; confirmação válida retorna ao perfil com sucesso."
+  },
+  {
+    "id": "CT-PER-019",
+    "module": "perfil",
+    "req": "05",
+    "title": "Área de plano sem cobrança",
+    "steps": "Abrir Meu plano e assinaturas.",
+    "expected": "Modelo comercial em discussão, nenhuma cobrança disponível."
+  },
+  {
+    "id": "CT-PER-020",
+    "module": "perfil",
+    "req": "05",
+    "title": "Responsividade do perfil",
+    "steps": "Abrir Perfil e editar dados pessoais; verificar largura.",
+    "expected": "Sem overflow horizontal do documento nas duas telas."
+  },
+  {
+    "id": "CT-GRP-001",
+    "module": "grupos",
+    "req": "06",
+    "title": "Listagem, papéis e dados dos grupos",
+    "steps": "Abrir Meus grupos.",
+    "expected": "Dois cards, proprietário e administrador, número de jogadores."
+  },
+  {
+    "id": "CT-GRP-002",
+    "module": "grupos",
+    "req": "06",
+    "title": "Favoritar e desfavoritar",
+    "steps": "Favoritar segundo grupo; conferir ordem; desfavoritar.",
+    "expected": "Favorito primeiro; ordem padrão recuperada."
+  },
+  {
+    "id": "CT-GRP-003",
+    "module": "grupos",
+    "req": "06",
+    "title": "Ordenação manual",
+    "steps": "Mover segundo grupo para cima.",
+    "expected": "Resenha em primeiro; mover acima do limite desabilitado."
+  },
+  {
+    "id": "CT-GRP-004",
+    "module": "grupos",
+    "req": "06",
+    "title": "Navegação nas cinco abas e retorno",
+    "steps": "Abrir Confraria; navegar Resumo, Jogadores, Agenda, Ranking, Avisos; voltar.",
+    "expected": "Cada aba exibe seu conteúdo e retorna a dois cards."
+  },
+  {
+    "id": "CT-GRP-005",
+    "module": "grupos",
+    "req": "06",
+    "title": "Regras do grupo",
+    "steps": "Abrir Confraria; consultar regras; fechar.",
+    "expected": "Modal com regras visível e fechamento correto."
+  },
+  {
+    "id": "CT-GRP-006",
+    "module": "grupos",
+    "req": "06",
+    "title": "Desempenho individual do grupo",
+    "steps": "Abrir Confraria; verificar card de desempenho.",
+    "expected": "Quatro peladas e dados individuais disponíveis."
+  },
+  {
+    "id": "CT-GRP-007",
+    "module": "grupos",
+    "req": "06",
+    "title": "Busca de jogadores",
+    "steps": "Abrir Jogadores; buscar Juninho; buscar nome inexistente.",
+    "expected": "28 integrantes; um resultado para Juninho; estado vazio para busca sem resultado."
+  },
+  {
+    "id": "CT-GRP-008",
+    "module": "grupos",
+    "req": "06",
+    "title": "Perfil de outro jogador e privacidade",
+    "steps": "Abrir Jogadores; selecionar jogador de índice 1.",
+    "expected": "Perfil autorizado e estatísticas ocultadas pela preferência; sem contato."
+  },
+  {
+    "id": "CT-GRP-009",
+    "module": "grupos",
+    "req": "06",
+    "title": "Check-in e cancelamento sincronizados com Home",
+    "steps": "Abrir Agenda do grupo; confirmar; abrir Home; cancelar; voltar grupo.",
+    "expected": "15 na Home após confirmar; 14 no grupo após cancelar."
+  },
+  {
+    "id": "CT-GRP-010",
+    "module": "grupos",
+    "req": "06",
+    "title": "Lista de presença no grupo",
+    "steps": "Abrir Agenda da Confraria; consultar lista.",
+    "expected": "Modal com 14 jogadores confirmados."
+  },
+  {
+    "id": "CT-GRP-011",
+    "module": "grupos",
+    "req": "06",
+    "title": "Ranking configurável por grupo",
+    "steps": "Comparar seletores de categoria nos dois grupos.",
+    "expected": "Confraria possui quatro categorias e Resenha duas."
+  },
+  {
+    "id": "CT-GRP-012",
+    "module": "grupos",
+    "req": "06",
+    "title": "Filtros de ranking e valor próprio",
+    "steps": "Selecionar fotos e histórico geral na Confraria.",
+    "expected": "Ranking com 13 linhas e valor próprio de quatro fotos."
+  },
+  {
+    "id": "CT-GRP-013",
+    "module": "grupos",
+    "req": "06",
+    "title": "Ciência de aviso sincronizada",
+    "steps": "Abrir Avisos; marcar primeiro aviso Ciente; voltar Resumo.",
+    "expected": "Status Ciente nas duas telas e botão de ciência removido."
+  },
+  {
+    "id": "CT-GRP-014",
+    "module": "grupos",
+    "req": "06",
+    "title": "Silenciar e reativar notificações",
+    "steps": "Silenciar no Resumo; verificar aviso essencial; reativar.",
+    "expected": "Botão muda de estado; aviso essencial permanece."
+  },
+  {
+    "id": "CT-GRP-015",
+    "module": "grupos",
+    "req": "06",
+    "title": "Financeiro reservado",
+    "steps": "Abrir mensalidade e situação financeira.",
+    "expected": "Modal informa modelo financeiro ainda indefinido."
+  },
+  {
+    "id": "CT-GRP-016",
+    "module": "grupos",
+    "req": "06",
+    "title": "Saída e preservação do histórico",
+    "steps": "Sair da Resenha; confirmar; abrir Perfil; consultar histórico da Resenha.",
+    "expected": "Grupo anterior sem acesso interno; histórico preservado."
+  },
+  {
+    "id": "CT-GRP-017",
+    "module": "grupos",
+    "req": "06",
+    "title": "Retorno depende de aprovação",
+    "steps": "Sair da Resenha; solicitar retorno.",
+    "expected": "Solicitação pendente sem restaurar vínculo."
+  },
+  {
+    "id": "CT-GRP-018",
+    "module": "grupos",
+    "req": "06",
+    "title": "Proprietário não pode abandonar grupo nesta versão",
+    "steps": "Tentar sair da Confraria como proprietário.",
+    "expected": "Modal de transferência pendente; grupo permanece."
+  },
+  {
+    "id": "CT-GRP-019",
+    "module": "grupos",
+    "req": "06",
+    "title": "Convite fictício válido",
+    "steps": "Selecionar new; abrir Grupos; inserir MONSTRA; aceitar.",
+    "expected": "Grupo ingressado e nenhum check-in automático."
+  },
+  {
+    "id": "CT-GRP-020",
+    "module": "grupos",
+    "req": "06",
+    "title": "Convite inválido",
+    "steps": "Selecionar new; abrir Grupos; inserir código errado.",
+    "expected": "Erro visível, não ingressa."
+  },
+  {
+    "id": "CT-GRP-021",
+    "module": "grupos",
+    "req": "06",
+    "title": "Solicitar entrada e cancelar",
+    "steps": "Buscar grupos; solicitar entrada; cancelar solicitação.",
+    "expected": "Status pendente sem ingresso; depois solicitação removida."
+  },
+  {
+    "id": "CT-GRP-022",
+    "module": "grupos",
+    "req": "06",
+    "title": "Suspensão bloqueia check-in",
+    "steps": "Selecionar suspended; abrir Confraria.",
+    "expected": "Status suspenso, novos check-ins indisponíveis."
+  },
+  {
+    "id": "CT-GRP-023",
+    "module": "grupos",
+    "req": "06",
+    "title": "Inatividade bloqueia check-in",
+    "steps": "Selecionar inactive; abrir Confraria.",
+    "expected": "Status inativo; sem nova participação."
+  },
+  {
+    "id": "CT-GRP-024",
+    "module": "grupos",
+    "req": "06",
+    "title": "Grupo encerrado preserva desempenho",
+    "steps": "Selecionar ended; abrir Confraria.",
+    "expected": "Encerrado, histórico e desempenho disponíveis, sem check-in."
+  },
+  {
+    "id": "CT-GRP-025",
+    "module": "grupos",
+    "req": "06",
+    "title": "Responsividade da lista e das abas",
+    "steps": "Abrir Grupos; abrir Confraria; abrir Jogadores.",
+    "expected": "Sem overflow horizontal do documento."
+  }
+]

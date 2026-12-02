@@ -13,7 +13,10 @@
     "test:headed": "playwright test --project=desktop-chromium --headed",
     "test:ui": "playwright test --ui",
     "test:report": "playwright show-report",
-    "test:record": "playwright codegen http://127.0.0.1:4173/"
+    "test:record": "playwright codegen http://127.0.0.1:4173/",
+    "test:home": "playwright test home.spec.ts",
+    "test:perfil": "playwright test perfil.spec.ts",
+    "test:grupos": "playwright test grupos.spec.ts"
   },
   "devDependencies": {
     "@playwright/test": "1.56.1"
