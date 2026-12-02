@@ -9,5 +9,34 @@ export async function captureVisual(page: Page, filename:string, fullPage=true) 
   // O toast é efêmero; seu estado é validado nos testes funcionais.
   // Não mascarar mensagens de erro, botões, texto ou regiões de negócio.
   await page.addStyleTag({content:'#toast { visibility: hidden !important; }'});
+  // Em Chromium móvel, o formulário longo pode deixar o rodapé fora dos tiles
+  // já pintados após a navegação. Pré-pintar a região e restaurar o scroll
+  // estabiliza a captura sem alterar DOM, estilos, escala ou referência.
+  if(fullPage && test.info().project.name==='android-chromium' && filename==='CV-PER-003-dados-pessoais.png'){
+    const settled=await page.evaluate(async()=>{
+      const frames=async()=>{for(let i=0;i<3;i++)await new Promise<void>(resolve=>requestAnimationFrame(()=>resolve()));};
+      const geometry=()=>{
+        const el=document.querySelector('.scenario');
+        if(!el)throw new Error('Painel de cenário ausente');
+        const r=el.getBoundingClientRect();
+        return JSON.stringify({width:document.documentElement.scrollWidth,height:document.documentElement.scrollHeight,top:r.top+window.scrollY,left:r.left,boxWidth:r.width,boxHeight:r.height,viewportWidth:window.innerWidth,viewportHeight:window.innerHeight});
+      };
+      const before=geometry();
+      window.scrollTo({top:document.documentElement.scrollHeight,behavior:'instant'});
+      await frames();
+      const reachedEnd=Math.abs(document.documentElement.scrollHeight-window.innerHeight-window.scrollY)<=1;
+      await document.fonts.ready;
+      window.scrollTo({top:0,behavior:'instant'});
+      await frames();
+      const after=geometry();
+      return {before,after,reachedEnd,scrollY:window.scrollY,scrollX:window.scrollX,fonts:document.fonts.status};
+    });
+    expect(settled.reachedEnd,'Pré-pintura alcançou o rodapé').toBe(true);
+    expect(settled.scrollY,'Captura começa no topo').toBe(0);
+    expect(settled.scrollX).toBe(0);
+    expect(settled.fonts).toBe('loaded');
+    expect(settled.after,'Geometria preservada durante estabilização').toBe(settled.before);
+    await test.info().attach('android-capture-stability.json',{body:JSON.stringify(settled,null,2),contentType:'application/json'});
+  }
   await expect(page).toHaveScreenshot(filename,{fullPage,animations:'disabled',caret:'hide',scale:'css',threshold:0.2,maxDiffPixels:0,timeout:15000});
 }

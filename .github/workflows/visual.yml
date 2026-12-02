@@ -25,6 +25,11 @@ jobs:
         run: node e2e/quality/verify.mjs --baseline
       - name: Comparar referências sem atualização
         run: npm run test:visual
+      - name: Verificar estabilidade Android CV-PER-003 (5 execuções independentes)
+        env:
+          VISUAL_CANDIDATES: '0'
+        run: |
+          npx playwright test --config=playwright.visual.config.ts --project=android-chromium --grep='CV-PER-003' --repeat-each=5 --retries=0 --workers=2 --update-snapshots=none --output=visual-stability-results --reporter=list
       - name: Garantir integridade das referências
         run: |
           git diff --exit-code -- e2e/visual-baselines e2e/quality/policy.json
@@ -45,5 +50,13 @@ jobs:
         with:
           name: visual-results
           path: visual-results/
+          retention-days: 14
+          if-no-files-found: warn
+      - name: Publicar evidencias da estabilidade Android
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: visual-stability-results
+          path: visual-stability-results/
           retention-days: 14
           if-no-files-found: warn
