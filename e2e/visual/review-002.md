@@ -1,0 +1,7 @@
+# Homologação visual inicial — revisão final
+Data: 02/12/2026. Revisão assistida pelo ChatGPT, autorizada pelo responsável do projeto na conversa.
+Origem: run 46912357015, artifact 15622961830, commit 085966a4bd07d2759d5a033375e1cf5fb33f2243.
+Resultado funcional: run 46912356904, 380/380 aprovados (3,6 min). Captura: 204/204 geradas (2,3 min), quatro ambientes.
+Verificação dos arquivos: 204 PNGs, nomes e ambientes iguais aos da rodada anterior; 197 arquivos byte a byte idênticos. Sete arquivos diferentes: CV-GRP-012 nos quatro ambientes, conferidos visualmente, com botão ao lado do texto no desktop e abaixo no mobile; CV-GRP-003 e 005 Android e CV-GRP-002 Chromium desktop apresentam pequenas diferenças de renderização nos contornos/abas, sem alteração relevante de layout na inspeção dos recortes. Nenhum novo bloqueador identificado. Teste de geometria de CV-GRP-012 aprovado nos quatro ambientes. Barra fixa do mobile pode cruzar conteúdo na captura fullPage; não é prova de sobreposição em uso com rolagem. Acessibilidade e dispositivos físicos ainda não homologados.
+Conjunto autorizado como referência inicial de regressão: 204 imagens. SHA256 da lista ordenada de hashes por arquivo: 218213301c3fac67e1cf465c03a89750613c7ca3770b06ef80779c41f8782491.
+Promoção única via workflow, verificando exatamente o conjunto revisado antes de persistir. Primeira comparação real ainda pendente. Não ajustar tolerância nem substituir imagens automaticamente se falhar. Nenhuma alteração em main, develop ou gh-pages.

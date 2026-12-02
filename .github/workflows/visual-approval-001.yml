@@ -1,0 +1,104 @@
+name: 4Society - Homologacao visual inicial
+on:
+  push:
+    branches: [feature/automacao-e2e]
+    paths: ['.github/workflows/visual-approval-001.yml']
+permissions:
+  contents: read
+jobs:
+  promote:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: write
+      actions: read
+    outputs:
+      commit: ${{ steps.promote.outputs.commit }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - name: Validar origem e ausência de referências
+        run: |
+          test "$(git rev-parse HEAD^)" = "085966a4bd07d2759d5a033375e1cf5fb33f2243"
+          test ! -e e2e/visual-baselines/APPROVED.json
+          test -z "$(find e2e/visual-baselines -name '*.png' -print -quit)"
+          test "$GITHUB_REF" = refs/heads/feature/automacao-e2e
+      - uses: actions/download-artifact@v4
+        with:
+          name: visual-candidates
+          path: reviewed-images
+          github-token: ${{ github.token }}
+          repository: boxcheckin/4society
+          run-id: 46912357015
+      - name: Verificar conteúdo exato da revisão e versionar referências
+        id: promote
+        run: |
+          python3 - <<'PY'
+          import json, hashlib, pathlib, shutil
+          src = pathlib.Path('reviewed-images')
+          dest = pathlib.Path('e2e/visual-baselines')
+          catalog = json.loads(pathlib.Path('e2e/visual/catalog.json').read_text())
+          projects = ['android-chromium','desktop-chromium','desktop-firefox','iphone-webkit']
+          expected = sorted(f"{p}/{c['filename']}" for p in projects for c in catalog)
+          actual = sorted(str(p.relative_to(src)) for p in src.rglob('*') if p.is_file())
+          assert len(catalog) == 51 and len(set(expected)) == 204 and actual == expected, 'Conjunto diferente do revisado'
+          lines = ''.join(hashlib.sha256((src / p).read_bytes()).hexdigest() + '  ' + p + '\n' for p in expected)
+          digest = hashlib.sha256(lines.encode()).hexdigest()
+          assert digest == '218213301c3fac67e1cf465c03a89750613c7ca3770b06ef80779c41f8782491', 'Conteúdo diferente do artefato revisado'
+          for p in expected:
+              target = dest / p
+              target.parent.mkdir(parents=True, exist_ok=True)
+              assert not target.exists()
+              shutil.copyfile(src / p, target)
+          manifest = {'reviewedBy': 'Revisão visual assistida por ChatGPT, autorizada pelo responsável do projeto', 'sourceCommit': '085966a4bd07d2759d5a033375e1cf5fb33f2243', 'sourceRunId': 46912357015, 'sourceArtifactId': 15622961830, 'reviewDate': '2026-12-02', 'imageCount': 204, 'manifestSha256': digest, 'reviewRecord': 'e2e/visual/review-002.md'}
+          (dest / 'APPROVED.json').write_text(json.dumps(manifest, ensure_ascii=False, indent=2)+'\n', encoding='utf-8')
+          PY
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add e2e/visual-baselines
+          git commit -m "test(visual): versiona 204 referências revisadas da homologação inicial"
+          git push origin HEAD:refs/heads/feature/automacao-e2e
+          echo "commit=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+          echo "204 referências revisadas e versionadas. Manifesto SHA256 validado." >> "$GITHUB_STEP_SUMMARY"
+  compare:
+    needs: promote
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.promote.outputs.commit }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Instalar dependencias
+        run: npm install --no-audit --no-fund
+      - name: Instalar navegadores Playwright
+        run: npx playwright install --with-deps chromium firefox webkit
+      - name: Primeira comparação real com referências aprovadas
+        run: npm run test:visual
+      - name: Garantir que as referências não foram modificadas
+        if: always()
+        run: |
+          git diff --exit-code -- e2e/visual-baselines
+          test -z "$(git status --porcelain -- e2e/visual-baselines)"
+      - name: Publicar relatório visual
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: visual-compare-report
+          path: visual-report/
+          retention-days: 14
+          if-no-files-found: warn
+      - name: Publicar resultados e diferenças
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: visual-compare-results
+          path: visual-results/
+          retention-days: 14
+          if-no-files-found: warn
