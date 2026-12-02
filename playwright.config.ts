@@ -8,7 +8,7 @@ export default defineConfig({
   workers: process.env.CI ? 2 : undefined,
   timeout: 30000,
   expect: { timeout: 5000 },
-  reporter: [['list'], ['html', { open: 'never' }], ['junit', { outputFile: 'test-results/junit.xml' }]],
+  reporter: [['list'], ['html', { open: 'never' }], ['junit', { outputFile: 'test-results/junit.xml' }], ['json',{outputFile:'test-results/results.json'}]],
   use: {
     baseURL: 'http://127.0.0.1:4173',
     locale: 'pt-BR',

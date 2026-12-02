@@ -1,0 +1,100 @@
+name: 4Society - Quality Gate
+on:
+  push:
+    branches:
+      - 'feature/**'
+      - 'release/prototipo'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: quality-gate-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/release/prototipo' }}
+jobs:
+  functional:
+    uses: ./.github/workflows/e2e.yml
+  visual:
+    uses: ./.github/workflows/visual.yml
+  accessibility:
+    uses: ./.github/workflows/a11y.yml
+  gate:
+    name: Quality Gate
+    if: always()
+    needs: [functional, visual, accessibility]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Testar política de bloqueio
+        run: node e2e/quality/verify.mjs --self-test
+      - name: Exigir sucesso das três suítes no mesmo SHA
+        env:
+          FUNCTIONAL: ${{ needs.functional.result }}
+          VISUAL: ${{ needs.visual.result }}
+          ACCESSIBILITY: ${{ needs.accessibility.result }}
+        run: |
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          printf 'Commit: %s\nFuncional: %s\nVisual: %s\nAcessibilidade: %s\n' "$GITHUB_SHA" "$FUNCTIONAL" "$VISUAL" "$ACCESSIBILITY" | tee -a "$GITHUB_STEP_SUMMARY"
+          if [ "$FUNCTIONAL" != success ] || [ "$VISUAL" != success ] || [ "$ACCESSIBILITY" != success ]; then
+            echo 'PUBLICAÇÃO BLOQUEADA' | tee -a "$GITHUB_STEP_SUMMARY"
+            exit 1
+          fi
+          echo 'QUALITY GATE APROVADO' | tee -a "$GITHUB_STEP_SUMMARY"
+  package:
+    name: Empacotar protótipo aprovado
+    needs: gate
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+      - name: Montar somente arquivos públicos do SHA aprovado
+        run: |
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          mkdir -p public-prototype
+          cp -- index.html login.html cadastro.html home.html .nojekyll public-prototype/
+          printf '%s\n' "$GITHUB_SHA" > approved-commit.txt
+      - name: Gerar candidato à publicação
+        uses: actions/upload-artifact@v4
+        with:
+          name: prototype-approved-${{ github.sha }}
+          path: |
+            public-prototype/
+            approved-commit.txt
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 14
+      - name: Preparar Pages somente em release autorizada
+        if: github.ref == 'refs/heads/release/prototipo' && vars.PROTOTYPE_PAGES_DEPLOY_ENABLED == 'true'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: public-prototype/
+  deploy:
+    name: Publicar protótipo autorizado
+    needs: [gate, package]
+    if: github.ref == 'refs/heads/release/prototipo' && vars.PROTOTYPE_PAGES_DEPLOY_ENABLED == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+      - name: Impedir release superada
+        run: |
+          test "$(git ls-remote origin refs/heads/release/prototipo | cut -f1)" = "$GITHUB_SHA"
+      - name: Deploy GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

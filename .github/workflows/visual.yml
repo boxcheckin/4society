@@ -1,7 +1,6 @@
 name: 4Society - Regressao visual
 on:
-  push:
-    branches: [feature/automacao-e2e]
+  workflow_call:
   workflow_dispatch:
 permissions:
   contents: read
@@ -11,6 +10,10 @@ jobs:
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+      - name: Confirmar commit avaliado
+        run: test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
@@ -18,27 +21,16 @@ jobs:
         run: npm install --no-audit --no-fund
       - name: Instalar navegadores Playwright
         run: npx playwright install --with-deps chromium firefox webkit
-      - name: Definir modo visual
-        id: mode
-        shell: bash
+      - name: Exigir referências homologadas
+        run: node e2e/quality/verify.mjs --baseline
+      - name: Comparar referências sem atualização
+        run: npm run test:visual
+      - name: Garantir integridade das referências
         run: |
-          if [[ -f e2e/visual-baselines/APPROVED.json ]]; then
-            echo "mode=compare" >> "$GITHUB_OUTPUT"
-            echo "Modo: comparação com referências aprovadas" >> "$GITHUB_STEP_SUMMARY"
-          else
-            echo "mode=candidates" >> "$GITHUB_OUTPUT"
-            echo "Modo: captura de candidatas. NÃO significa aprovação visual." >> "$GITHUB_STEP_SUMMARY"
-          fi
-      - name: Capturar candidatas ou comparar referencias
-        run: node e2e/run-visual.mjs ${{ steps.mode.outputs.mode }}
-      - name: Publicar candidatas para revisao
-        if: always() && steps.mode.outputs.mode == 'candidates'
-        uses: actions/upload-artifact@v4
-        with:
-          name: visual-candidates
-          path: e2e/visual-candidates/
-          retention-days: 14
-          if-no-files-found: error
+          git diff --exit-code -- e2e/visual-baselines e2e/quality/policy.json
+          test -z "$(git status --porcelain -- e2e/visual-baselines e2e/quality/policy.json)"
+      - name: Exigir aprovação de todos os cenários
+        run: node e2e/quality/verify.mjs visual visual-results/results.json
       - name: Publicar relatorio visual
         if: always()
         uses: actions/upload-artifact@v4

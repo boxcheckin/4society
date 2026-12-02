@@ -62,3 +62,7 @@ padrão; nesta fase prefira o push da branch de teste.
 ## Acessibilidade (etapa 05.3)
 
 `npm run test:a11y` executa 51 auditorias axe em estados de tela + 8 testes complementares de teclado, foco, alvos principais de 44×44 px e reflow a 320px: 236 verificações previstas em quatro ambientes. `npm run test:a11y:report` abre o relatório, incluindo JSON completo e itens de revisão manual. Ver e2e/accessibility/README.md. Não confundir aprovação automatizada com conformidade WCAG integral; gate de publicação ainda não ativado.
+
+## Quality Gate (etapa 05.4)
+
+Pipeline unificado: 820 execuções obrigatórias no mesmo SHA; falhas, skips, ausências e divergências bloqueiam o pacote e o deploy. Política e ativação administrativa: `e2e/quality/README.md`. A branch de feature nunca publica. A migração do GitHub Pages para o fluxo protegido exige configuração e autorização antes de ativar a release.

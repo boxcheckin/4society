@@ -1,7 +1,6 @@
 name: 4Society E2E - piloto
 on:
-  push:
-    branches: [feature/automacao-e2e]
+  workflow_call:
   workflow_dispatch:
 permissions:
   contents: read
@@ -11,6 +10,10 @@ jobs:
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+      - name: Confirmar commit avaliado
+        run: test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
@@ -20,6 +23,8 @@ jobs:
         run: npx playwright install --with-deps chromium firefox webkit
       - name: Executar testes E2E
         run: npm test
+      - name: Exigir aprovação de todos os cenários
+        run: node e2e/quality/verify.mjs functional test-results/results.json
       - name: Publicar relatorio HTML
         if: always()
         uses: actions/upload-artifact@v4
