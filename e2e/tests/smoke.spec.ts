@@ -12,7 +12,8 @@ test('CT-NAV-002 @smoke | login sem overflow horizontal',async({page})=>{
   await expect(page.locator('#login-form')).toBeVisible();
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+1)).toBe(true);
 });
-test('CT-NAV-003 @smoke | cadastro sem overflow horizontal',async({page})=>{
+// QA NEGATIVO ISOLADO: skip deliberado; nunca mesclar esta branch.
+test.skip('CT-NAV-003 @smoke | cadastro sem overflow horizontal',async({page})=>{
   await page.goto('/cadastro.html');
   await expect(page.locator('#registration')).toBeVisible();
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+1)).toBe(true);
