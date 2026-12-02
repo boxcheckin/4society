@@ -1,0 +1,21 @@
+{
+  "name": "4society-e2e",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "serve": "node e2e/server.mjs",
+    "test": "playwright test",
+    "test:smoke": "playwright test --project=desktop-chromium --grep @smoke",
+    "test:login": "playwright test login.spec.ts",
+    "test:cadastro": "playwright test cadastro.spec.ts",
+    "test:mobile": "playwright test --project=iphone-webkit --project=android-chromium",
+    "test:headed": "playwright test --project=desktop-chromium --headed",
+    "test:ui": "playwright test --ui",
+    "test:report": "playwright show-report",
+    "test:record": "playwright codegen http://127.0.0.1:4173/"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.56.1"
+  }
+}

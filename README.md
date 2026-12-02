@@ -1,0 +1,52 @@
+# 4Society — Automação E2E (piloto)
+
+Branch isolada a partir do protótipo publicado em gh-pages, commit 4b5494de.
+Não publicar esta branch como GitHub Pages. main/develop e o protótipo público
+permanecem separados. Os testes rodam contra o HTML local da revisão em teste,
+não contra uma URL de produção. Nenhum teste usa conta ou dados reais.
+
+## Instalação local (Node.js 22)
+
+    npm install
+    npx playwright install
+
+No Linux, se faltarem bibliotecas de sistema: npx playwright install --with-deps.
+
+## Comandos
+
+    npm test                 # todos os projetos e cenários
+    npm run test:smoke       # smoke no Chromium desktop
+    npm run test:login       # Login em todos os projetos
+    npm run test:cadastro    # Cadastro em todos os projetos
+    npm run test:mobile      # iPhone/WebKit e Android/Chromium
+    npm run test:headed      # Chromium visível
+    npm run test:ui          # interface Playwright
+    npm run test:report      # abrir relatório HTML
+
+Para gravar ações, execute npm run serve em um terminal e npm run test:record
+em outro. Use dados fictícios. A gravação é ponto de partida para um teste;
+adicione verificações explícitas.
+
+## Escopo
+
+35 casos únicos: 11 Login, 21 Cadastro, 3 smoke de navegação/responsividade;
+4 projetos = 140 execuções planejadas. Os testes sociais, login, cadastro e
+recuperação validam fluxos simulados, não autenticação real. A data de referência
+é congelada para validar a regra de 18 anos de modo determinístico. Cada teste
+possui contexto de navegador independente; sem retries para ocultar falhas.
+Relatório HTML, JUnit, screenshots, vídeo e trace nas falhas.
+
+Requisitos de origem: documentos 02 (Login) e 03 (Cadastro) no Drive.
+IDs CT-LOG, CT-CAD e CT-NAV nos títulos. Page Objects em e2e/pages,
+dados em e2e/fixtures. Testes por função/nome acessível e IDs estáveis existentes.
+
+## Próximos passos
+
+Validar primeira execução do workflow, completar cobertura de Login/Cadastro,
+automatizar Home/Perfil/Grupos, definir baseline visual por navegador e ajustar
+fluxo para testar antes de publicar. Bloqueio de deploy ainda não implementado.
+WebKit emulado não equivale a um iPhone físico. A homologação humana continua.
+
+CI: push na branch feature/automacao-e2e. Relatórios na aba Actions, Artifacts.
+A execução manual via workflow_dispatch depende de o workflow existir na branch
+padrão; nesta fase prefira o push da branch de teste.
