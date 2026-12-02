@@ -17,7 +17,7 @@ test.describe("Área administrativa",()=>{
   });
   test("CV-ADM-003 | Modal Check-ins",async({page})=>{
     const h=new HomePage(page); await page.clock.setFixedTime(dataReferencia); await h.open(""); await h.mode('Admin');
-    await h.act('admin-checkins','').count().then(async n=>{if(n===1)await h.act('admin-checkins');else await h.content.getByRole('button',{name:'Gerenciar check-ins',exact:true}).click()}); await expect(h.dialog).toBeVisible();
+    await h.content.getByRole('button',{name:'Gerenciar check-ins',exact:true}).click(); await expect(h.dialog).toBeVisible();
     await captureVisual(page,"CV-ADM-003-checkins.png",false);
   });
   test("CV-ADM-004 | Agenda administrativa (prévia)",async({page})=>{

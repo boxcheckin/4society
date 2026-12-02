@@ -15,5 +15,5 @@ if(!candidates){
   const missing=browsers.flatMap(b=>catalog.map(c=>join(root,b,c.filename))).filter(p=>!existsSync(p));
   if(missing.length){console.error('Referências ausentes:',missing);process.exit(1)}
 }
-const result=spawnSync(process.execPath,['node_modules/@playwright/test/cli.js','test','--config=playwright.visual.config.ts',candidates?'--update-snapshots=all':'--update-snapshots=none',...process.argv.slice(3)],{stdio:'inherit',env:{...process.env,VISUAL_CANDIDATES:candidates?'1':'0'}});
+const result=spawnSync(process.execPath,['node_modules/@playwright/test/cli.js','test','--config=playwright.visual.config.ts',candidates?'--update-snapshots=all':'--update-snapshots=none'],{stdio:'inherit',env:{...process.env,VISUAL_CANDIDATES:candidates?'1':'0'}});
 process.exit(result.status??1);
