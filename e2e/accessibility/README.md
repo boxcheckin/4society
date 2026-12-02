@@ -1,0 +1,9 @@
+# Etapa 05.3 — Acessibilidade automatizada
+
+51 estados do catálogo visual, reaproveitados sem capturas nem alterações no HTML durante a auditoria. Cada cenário CV é auditado por axe-core 4.10.3 com tags WCAG 2.0/2.1 A e AA e 2.2 AA. Cada violação detectada reprova o caso, sem excluir regras ou seletores. JSON completo e itens incomplete ficam como evidência para revisão humana. As regras automatizadas não comprovam conformidade integral WCAG.
+
+Oito cenários adicionais: CA-KBD-001 login por teclado; CA-KBD-002 termos e foco; CA-KBD-003 modal de presença e foco; CA-UI-001 login e áreas de toque; CA-UI-002 cadastro e áreas de toque; CA-UI-003 check-in, lista e notificações; CA-UI-004 Perfil, Grupos e Admin; CA-UI-005 reflow 320px. Alvos de toque principais com política interna de 44×44 CSS px (mais exigente que o mínimo WCAG 2.2 AA em muitos casos). Testes de teclado em emuladores não equivalem a uso com leitor de tela/dispositivo físico.
+
+Total 59 cenários x 4 = 236 execuções previstas. Navegadores e viewports herdados da configuração E2E. Comando npm run test:a11y, relatório npm run test:a11y:report. Workflow independente; artefatos 14 dias. Os 95 casos funcionais e 51 casos visuais permanecem em suas suítes, sem alteração de referência. A primeira execução é diagnóstico estrito: não mascarar falhas nem alterar tolerâncias para aprovar. Distinguir falhas reais de acessibilidade, problema do teste e itens para revisão. A revisão manual deve verificar ordem de foco, foco visível, leitura com VoiceOver/NVDA/TalkBack, zoom, semântica e experiência com teclado e toque reais. Gate de publicação será fase posterior, após triagem.
+
+Fontes técnicas: https://github.com/dequelabs/axe-core/releases/tag/v4.10.3 ; https://dequeuniversity.com/rules/axe/4.10/ ; catálogo e2e/visual/catalog.json.

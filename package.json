@@ -19,9 +19,12 @@
     "test:grupos": "playwright test grupos.spec.ts",
     "test:visual": "node e2e/run-visual.mjs compare",
     "test:visual:candidates": "node e2e/run-visual.mjs candidates",
-    "test:visual:report": "playwright show-report visual-report"
+    "test:visual:report": "playwright show-report visual-report",
+    "test:a11y": "playwright test --config=playwright.a11y.config.ts",
+    "test:a11y:report": "playwright show-report a11y-report"
   },
   "devDependencies": {
-    "@playwright/test": "1.56.1"
+    "@playwright/test": "1.56.1",
+    "axe-core": "4.10.3"
   }
 }

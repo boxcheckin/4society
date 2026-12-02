@@ -58,3 +58,7 @@ padrão; nesta fase prefira o push da branch de teste.
 ## Regressão visual (etapa 05.2)
 
 51 cenários independentes, 204 capturas em quatro projetos. Separada dos 95 casos funcionais. `npm run test:visual:candidates` gera imagens candidatas sem tocar nas referências aprovadas. `npm run test:visual` compara somente com baselines completas e aprovadas; falha se faltarem referências. Ver e2e/visual-baselines/README.md. O workflow visual identifica explicitamente o modo de captura inicial, não é aprovação visual nem proteção de publicação nesta fase. `npm run test:visual:report` abre o relatório. Relógio fixo, fontes carregadas, animações e cursor desativados, toast oculto; demais elementos permanecem visíveis. Capturas de tela completa, exceto modais (viewport). Tolerância de cor 0.2, zero pixels divergentes acima do limiar. Reavaliar falsos positivos com evidência antes de mudar limites. Acessibilidade e medidas de toque terão verificações próprias; screenshot não comprova esses requisitos.
+
+## Acessibilidade (etapa 05.3)
+
+`npm run test:a11y` executa 51 auditorias axe em estados de tela + 8 testes complementares de teclado, foco, alvos principais de 44×44 px e reflow a 320px: 236 verificações previstas em quatro ambientes. `npm run test:a11y:report` abre o relatório, incluindo JSON completo e itens de revisão manual. Ver e2e/accessibility/README.md. Não confundir aprovação automatizada com conformidade WCAG integral; gate de publicação ainda não ativado.
