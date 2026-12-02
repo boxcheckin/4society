@@ -29,7 +29,7 @@ test.describe('grupos | requisitos 06',()=>{
   // Abrir Confraria; verificar card de desempenho. Resultado esperado: Quatro peladas e dados individuais disponíveis.
   test("CT-GRP-006 | Desempenho individual do grupo",async({page})=>{
     const h=new HomePage(page); await h.open("#grupos");
-    await h.group(); const stats=h.content.locator('section.card').filter({has: h.content.getByRole('heading',{name:'Meu desempenho no grupo'})}); await expect(stats).toContainText('Peladas'); await expect(stats.locator('.metric').first().locator('b')).toHaveText('4');
+    await h.group(); const stats=h.content.locator('section.card').filter({has: page.getByRole('heading',{name:'Meu desempenho no grupo'})}); await expect(stats).toContainText('Peladas'); await expect(stats.locator('.metric').first().locator('b')).toHaveText('4');
   });
   // Abrir Jogadores; buscar Juninho; buscar nome inexistente. Resultado esperado: 28 integrantes; um resultado para Juninho; estado vazio para busca sem resultado.
   test("CT-GRP-007 | Busca de jogadores",async({page})=>{
