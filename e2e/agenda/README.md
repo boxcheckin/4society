@@ -47,3 +47,7 @@ Configuração QA: capacidade protegida, categorias, filas, limite de convidados
 ## V1.10 — exceções complementares
 
 Oferta de terceiros respeita pré-pagamento; reservas são contabilizadas e convidados reservados contam no limite; abono e cobrança demonstrativos configuráveis; ajuste de frequência com motivo preserva snapshot; teste negativo de autorização de convite usa convidado de verdade no cenário. CT-AGE-050/051 e reforço CT-AGE-030. Percentual parcial inicial de 50% é exemplo editável, não nova regra comercial. Ainda não há cálculo de saldo real, ledger persistente ou ranking importado.
+
+## V1.11 — administração demonstrativa
+
+Validade padrão do grupo, relatório de ciência com demais membros fictícios, convidado que aceita ingresso refletido na lista de integrantes sem modificar sua vaga, disparo simulado e idempotente de lembretes, inclusão/remoção manual de membro com motivo e proteção de fila/capacidade. CT-AGE-052/053. Sem notificações reais ou vínculo persistente; contadores de integrantes permanecem fixtures no mockup. Ajustes visuais exigem revisão.
