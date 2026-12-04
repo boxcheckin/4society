@@ -66,3 +66,7 @@ padrão; nesta fase prefira o push da branch de teste.
 ## Quality Gate (etapa 05.4)
 
 Pipeline unificado: 820 execuções obrigatórias no mesmo SHA; falhas, skips, ausências e divergências bloqueiam o pacote e o deploy. Política e ativação administrativa: `e2e/quality/README.md`. A branch de feature nunca publica. A migração do GitHub Pages para o fluxo protegido exige configuração e autorização antes de ativar a release.
+
+## Smoke Test pré e pós-deploy
+
+40 testes no pacote estático servido em /4society/ antes do Quality Gate, e 40 no endereço público após deploy autorizado. Verifica também marcador de commit e bytes dos HTML; nunca usa dados reais. Total previsto: 880 verificações antes da publicação, 920 com pós-deploy. Consulte `e2e/smoke/README.md` para ampliar cobertura.

@@ -21,7 +21,10 @@
     "test:visual:candidates": "node e2e/run-visual.mjs candidates",
     "test:visual:report": "playwright show-report visual-report",
     "test:a11y": "playwright test --config=playwright.a11y.config.ts",
-    "test:a11y:report": "playwright show-report a11y-report"
+    "test:a11y:report": "playwright show-report a11y-report",
+    "test:smoke:preview": "node e2e/smoke/run.mjs preview",
+    "test:smoke:published": "node e2e/smoke/run.mjs published",
+    "test:smoke:report": "playwright show-report smoke-report"
   },
   "devDependencies": {
     "@playwright/test": "1.56.1",

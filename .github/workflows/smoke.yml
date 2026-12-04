@@ -1,0 +1,57 @@
+name: 4Society - Smoke
+on:
+  workflow_call:
+    inputs:
+      target:
+        required: true
+        type: string
+permissions:
+  contents: read
+jobs:
+  smoke:
+    name: Smoke ${{ inputs.target }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+      - name: Confirmar commit
+        run: test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Instalar dependências
+        run: npm install --no-audit --no-fund
+      - name: Instalar navegadores
+        run: npx playwright install --with-deps chromium firefox webkit
+      - name: Executar Smoke Test
+        env:
+          TARGET: ${{ inputs.target }}
+        run: node e2e/smoke/run.mjs "$TARGET"
+      - name: Publicar relatório
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: smoke-${{ inputs.target }}-report
+          path: smoke-report/
+          retention-days: 14
+          if-no-files-found: warn
+      - name: Publicar evidências
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: smoke-${{ inputs.target }}-results
+          path: smoke-results/
+          retention-days: 14
+          if-no-files-found: warn
+      - name: Resumo da validação
+        if: always()
+        env:
+          TARGET: ${{ inputs.target }}
+          RESULT: ${{ job.status }}
+        run: |
+          printf 'Smoke %s: %s\nCommit: %s\n' "$TARGET" "$RESULT" "$GITHUB_SHA" >> "$GITHUB_STEP_SUMMARY"
+          if [ "$TARGET" = published ] && [ "$RESULT" != success ]; then
+            echo 'ATENÇÃO: o deploy já ocorreu; investigar a falha no site e avaliar rollback protegido. Nenhum rollback automático.' >> "$GITHUB_STEP_SUMMARY"
+          fi

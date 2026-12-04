@@ -1,7 +1,7 @@
 import type { Page } from '@playwright/test';
 export class LoginPage {
   constructor(readonly page: Page) {}
-  async open() { await this.page.goto('/login.html'); }
+  async open() { await this.page.goto('./login.html'); }
   get form() { return this.page.locator('#login-form'); }
   get email() { return this.form.getByLabel('E-mail', { exact: true }); }
   get senha() { return this.form.locator('#password'); }
