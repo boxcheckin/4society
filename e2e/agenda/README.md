@@ -15,3 +15,7 @@ Modal da Agenda com LINHA, ESPERA GRUPO e ESPERA CONVIDADO na mesma rolagem, pos
 ## Ajuste V1.2
 
 Após a abertura geral, ocultar ESPERA GRUPO e seu contador quando não restarem membros na fila; manter se ainda houver membros aguardando, inclusive por categoria. O bloco de convidados continua visível. CT-AGE-025/026.
+
+## Ajuste V1.3 — etapas de abertura
+
+O cenário de prioridade agora contém convidados aguardando. Na abertura geral, promover apenas membros; convidados permanecem em espera mesmo com vaga livre ou desistência até a abertura própria (dia seguinte neste exemplo; horário configurado pelo ADM). Na abertura de convidados, promover automaticamente pela ordem, respeitando capacidade e prioridade de membros ainda em espera. CT-AGE-027.
