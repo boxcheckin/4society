@@ -49,7 +49,7 @@ test('CT-SMK-001 | Integridade do commit e navegação do portal',async({page,ba
     expect((await response.body()).equals(expected),name+' deve ser idêntico ao pacote aprovado').toBe(true);
   }
   await page.goto('./');
-  for(const [name,selector] of [['Login','#login-form'],['Cadastro do jogador','#registration'],['Home','#content'],['Perfil do jogador','.rating-radar'],['Meus grupos','.group-list-grid']]){
+  for(const [name,selector] of [['Login','#login-form'],['Cadastro do jogador','#registration'],['Home','#content'],['Perfil do jogador','.rating-radar'],['Meus grupos','.group-list-grid'],['Agenda e Check-in','.ag-layout']]){
     const link=page.getByRole('link',{name:new RegExp(name)});
     const href=await link.getAttribute('href');
     expect(href).toBeTruthy();
@@ -127,4 +127,20 @@ test('CT-SMK-010 | Acesso direto, responsividade e modal',async({page})=>{
   await h.open();await h.widthOK();await h.roster();await h.widthOK();
   await expect(h.body.locator('.roster-list')).toBeVisible();await expect(h.dialog.locator('.close')).toBeVisible();await h.close();
   await h.nav('Perfil');await h.widthOK();await h.nav('Grupos');await h.widthOK();
+});
+
+test('CT-SMK-011 | Agenda, filtros e calendário no site',async({page})=>{
+ const h=new HomePage(page);await h.open('#agenda');await expect(h.content.getByRole('heading',{name:'Minha agenda'})).toBeVisible();
+ await h.field('ag-group').selectOption('0');await expect(h.content.locator('.ag-card')).toHaveCount(1);
+ await h.content.getByRole('button',{name:'Calendário',exact:true}).click();
+ await h.content.locator('[data-day="2026-12-03"]').click();await h.confirmed(14);
+ await h.game().locator('button[data-action="ag-start"]').click();await h.confirmed(15);
+ await h.nav('Início');await h.confirmed(15);await h.widthOK();
+});
+test('CT-SMK-012 | Transição prioritária para geral no protótipo',async({page})=>{
+ const h=new HomePage(page);await h.open('#agenda');
+ await h.content.locator('#ag-demo-panel summary').click();await h.field('ag-demo').selectOption('priority-wait');
+ await h.game().locator('button[data-action="ag-start"]').click();await expect(h.game()).toContainText('Posição 3');
+ await h.content.locator('button[data-action="ag-advance"]').click();
+ await h.confirmed(17);await expect(h.game()).toContainText('Presença confirmada');
 });

@@ -238,7 +238,15 @@
       "CV-PER-007",
       "CV-PER-008",
       "CV-PER-009",
-      "CV-PER-010"
+      "CV-PER-010",
+      "CA-AGE-001",
+      "CA-AGE-002",
+      "CA-AGE-003",
+      "CA-AGE-004",
+      "CA-AGE-005",
+      "CA-AGE-006",
+      "CA-AGE-007",
+      "CA-AGE-008"
     ],
     "smoke": [
       "CT-SMK-001",
@@ -250,7 +258,9 @@
       "CT-SMK-007",
       "CT-SMK-008",
       "CT-SMK-009",
-      "CT-SMK-010"
+      "CT-SMK-010",
+      "CT-SMK-011",
+      "CT-SMK-012"
     ]
   },
   "approvedBaselineManifestSha256": "218213301c3fac67e1cf465c03a89750613c7ca3770b06ef80779c41f8782491"
