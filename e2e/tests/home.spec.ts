@@ -19,12 +19,12 @@ test.describe('home | requisitos 04',()=>{
   // Clicar no título do card; conferir modal e lista. Resultado esperado: 14 linhas de jogadores, nomes e avatares; modal claro.
   test("CT-HOM-004 | Lista de presença por clique no card",async({page})=>{
     const h=new HomePage(page); await h.open("");
-    await h.game().getByRole('heading',{name:'Confraria Monstra'}).click(); await expect(h.dialog).toBeVisible(); await expect(h.body.locator('.roster-row')).toHaveCount(14); await expect(h.body.locator('.roster-avatar')).toHaveCount(14); await expect(h.dialog).toHaveCSS('background-color','rgb(255, 255, 255)');
+    await h.game().getByRole('heading',{name:'Confraria Monstra'}).click(); await expect(h.dialog).toBeVisible(); await expect(h.body.locator('[data-roster-block="confirmed"] .roster-row')).toHaveCount(14); await expect(h.body.locator('.roster-avatar')).toHaveCount(14); await expect(h.dialog).toHaveCSS('background-color','rgb(255, 255, 255)');
   });
   // Confirmar g1; abrir lista; fechar; cancelar; abrir lista. Resultado esperado: 15 linhas e Você; depois 14 e sem Você.
   test("CT-HOM-005 | Lista de presença após confirmar e cancelar",async({page})=>{
     const h=new HomePage(page); await h.open("");
-    await h.gameAct('checkin'); await h.roster(); await expect(h.body.locator('.roster-row')).toHaveCount(15); await expect(h.body.locator('.roster-you')).toHaveText('Você'); await h.close(); await h.cancel(); await h.roster(); await expect(h.body.locator('.roster-row')).toHaveCount(14); await expect(h.body.locator('.roster-you')).toHaveCount(0);
+    await h.gameAct('checkin'); await h.roster(); await expect(h.body.locator('[data-roster-block="confirmed"] .roster-row')).toHaveCount(15); await expect(h.body.locator('[data-roster-block="confirmed"] .roster-you')).toHaveText('Você'); await h.close(); await h.cancel(); await h.roster(); await expect(h.body.locator('[data-roster-block="confirmed"] .roster-row')).toHaveCount(14); await expect(h.body.locator('[data-roster-block="confirmed"] .roster-you')).toHaveCount(0);
   });
   // Abrir segundo card. Resultado esperado: Aviso de abertura e ausência de botão de confirmar.
   test("CT-HOM-006 | Check-in fechado",async({page})=>{
@@ -34,7 +34,7 @@ test.describe('home | requisitos 04',()=>{
   // Selecionar cenário full; entrar na fila; consultar lista; sair da fila. Resultado esperado: 18 vagas ocupadas; fila posição 1; Você não consta na lista; após saída, lotada.
   test("CT-HOM-007 | Fila de espera sem ocupar vaga",async({page})=>{
     const h=new HomePage(page); await h.open("");
-    await h.scenario('full'); await h.confirmed(18); await h.gameAct('queue'); await expect(h.game()).toContainText('Posição 1'); await h.roster(); await expect(h.body.locator('.roster-row')).toHaveCount(18); await expect(h.body.locator('.roster-you')).toHaveCount(0); await h.close(); await h.cancel(); await expect(h.game()).toContainText('Lotada'); await h.confirmed(18);
+    await h.scenario('full'); await h.confirmed(18); await h.gameAct('queue'); await expect(h.game()).toContainText('Posição 1'); await h.roster(); await expect(h.body.locator('[data-roster-block="confirmed"] .roster-row')).toHaveCount(18); await expect(h.body.locator('[data-roster-block="confirmed"] .roster-you')).toHaveCount(0); await h.close(); await h.cancel(); await expect(h.game()).toContainText('Lotada'); await h.confirmed(18);
   });
   // Selecionar new; acessar Agenda. Resultado esperado: Estado vazio, busca disponível e nenhuma pelada agendada.
   test("CT-HOM-008 | Novo usuário sem convite",async({page})=>{
@@ -74,6 +74,6 @@ test.describe('home | requisitos 04',()=>{
   // Conferir largura da Home; abrir lista; conferir largura e conteúdo. Resultado esperado: Sem rolagem horizontal do documento; lista e fechamento visíveis.
   test("CT-HOM-015 | Responsividade Home e modal",async({page})=>{
     const h=new HomePage(page); await h.open("");
-    await h.widthOK(); await h.roster(); await h.widthOK(); await expect(h.body.locator('.roster-list')).toBeVisible(); await expect(h.dialog.locator('.close')).toBeVisible();
+    await h.widthOK(); await h.roster(); await h.widthOK(); await expect(h.body.locator('[data-roster-block="confirmed"] .roster-list').first()).toBeVisible(); await expect(h.dialog.locator('.close')).toBeVisible();
   });
 });

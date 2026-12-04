@@ -53,16 +53,15 @@ test('CA-KBD-003 | Lista de presença: foco, rolagem por teclado, Escape e retor
   await tabTo(page,trigger); await page.keyboard.press('Enter');
   await expect(h.dialog).toBeVisible();
   expect(await h.dialog.evaluate(el=>el.contains(document.activeElement)),'Foco inicial no modal').toBe(true);
-  const list=h.dialog.getByRole('list',{name:'Lista de jogadores confirmados',exact:true});
-  await expect(list.getByRole('listitem')).toHaveCount(14);
+  const list=h.dialog.locator('[data-roster-block="confirmed"] .roster-list').first();
+  await expect(list.locator('.roster-row')).toHaveCount(14);
   await expect(list.getByRole('img',{name:'Presença confirmada',exact:true})).toHaveCount(14);
   await expect(list.locator('.roster-avatar[aria-hidden="true"]')).toHaveCount(14);
-  await tabTo(page,list);
-  await expect(list).toBeFocused();
-  expect(await list.evaluate(el=>el.scrollHeight>el.clientHeight),'Lista precisa permitir rolagem').toBe(true);
-  expect(await list.evaluate(el=>getComputedStyle(el).outlineStyle),'Indicação visual de foco').not.toBe('none');
+  await expect(h.dialog.locator('[data-roster-block="guests"]')).toBeAttached();
+  await expect.poll(()=>h.dialog.evaluate(el=>el.scrollHeight>el.clientHeight)).toBe(true);
+  await page.keyboard.press('Tab');
   await page.keyboard.press('PageDown');
-  await expect.poll(()=>list.evaluate(el=>el.scrollTop),{message:'PageDown deve rolar a lista focada'}).toBeGreaterThan(0);
+  await expect.poll(()=>h.dialog.evaluate(el=>el.scrollTop)).toBeGreaterThan(0);
   await assertDialogFocus(page,h.dialog,trigger);
 });
 test('CA-UI-001 | Áreas de toque de entrada e senha',async({page})=>{

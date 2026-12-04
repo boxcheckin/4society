@@ -88,17 +88,17 @@ test('CT-SMK-004 | Check-in e sincronização com Agenda',async({page})=>{
 });
 test('CT-SMK-005 | Lista de presença e cancelamento',async({page})=>{
   const h=new HomePage(page);await h.open();await h.gameAct('checkin');await h.roster();
-  await expect(h.body.locator('.roster-row')).toHaveCount(15);
-  await expect(h.body.locator('.roster-you')).toHaveText('Você');
+  await expect(h.body.locator('[data-roster-block="confirmed"] .roster-row')).toHaveCount(15);
+  await expect(h.body.locator('[data-roster-block="confirmed"] .roster-you')).toHaveText('Você');
   await h.close();await h.cancel();await h.roster();
-  await expect(h.body.locator('.roster-row')).toHaveCount(14);
-  await expect(h.body.locator('.roster-you')).toHaveCount(0);
+  await expect(h.body.locator('[data-roster-block="confirmed"] .roster-row')).toHaveCount(14);
+  await expect(h.body.locator('[data-roster-block="confirmed"] .roster-you')).toHaveCount(0);
 });
 test('CT-SMK-006 | Fila de espera sem ocupar vaga',async({page})=>{
   const h=new HomePage(page);await h.open();await h.scenario('full');
   await h.confirmed(18);await h.gameAct('queue');await expect(h.game()).toContainText('Posição 1');
-  await h.roster();await expect(h.body.locator('.roster-row')).toHaveCount(18);
-  await expect(h.body.locator('.roster-you')).toHaveCount(0);await h.close();await h.cancel();
+  await h.roster();await expect(h.body.locator('[data-roster-block="confirmed"] .roster-row')).toHaveCount(18);
+  await expect(h.body.locator('[data-roster-block="confirmed"] .roster-you')).toHaveCount(0);await h.close();await h.cancel();
   await expect(h.game()).toContainText('Lotada');await h.confirmed(18);
 });
 test('CT-SMK-007 | Perfil e edição de dados fictícios',async({page})=>{
@@ -125,7 +125,7 @@ test('CT-SMK-010 | Acesso direto, responsividade e modal',async({page})=>{
   await l.open();await expect(l.form).toBeVisible();await h.widthOK();
   await c.open();await expect(c.campo('registration')).toBeVisible();await h.widthOK();
   await h.open();await h.widthOK();await h.roster();await h.widthOK();
-  await expect(h.body.locator('.roster-list')).toBeVisible();await expect(h.dialog.locator('.close')).toBeVisible();await h.close();
+  await expect(h.body.locator('[data-roster-block="confirmed"] .roster-list').first()).toBeVisible();await expect(h.dialog.locator('.close')).toBeVisible();await h.close();
   await h.nav('Perfil');await h.widthOK();await h.nav('Grupos');await h.widthOK();
 });
 
