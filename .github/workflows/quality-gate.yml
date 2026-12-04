@@ -4,6 +4,9 @@ on:
     branches:
       - 'feature/**'
       - 'release/prototipo'
+  pull_request:
+    branches: ['release/prototipo']
+    types: [opened, synchronize, reopened, ready_for_review]
   workflow_dispatch:
 permissions:
   contents: read
@@ -71,14 +74,14 @@ jobs:
           if-no-files-found: error
           retention-days: 14
       - name: Preparar Pages somente em release autorizada
-        if: github.ref == 'refs/heads/release/prototipo' && vars.PROTOTYPE_PAGES_DEPLOY_ENABLED == 'true'
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/release/prototipo' && vars.PROTOTYPE_PAGES_DEPLOY_ENABLED == 'true'
         uses: actions/upload-pages-artifact@v3
         with:
           path: public-prototype/
   deploy:
     name: Publicar protótipo autorizado
     needs: [gate, package]
-    if: github.ref == 'refs/heads/release/prototipo' && vars.PROTOTYPE_PAGES_DEPLOY_ENABLED == 'true'
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/release/prototipo' && vars.PROTOTYPE_PAGES_DEPLOY_ENABLED == 'true'
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     permissions:
