@@ -31,3 +31,7 @@ AUD-01/02/03/04/05/06/08/10/13/14/16: ações legadas Home/Grupos usam o mesmo e
 ## V1.6 — histórico, frequência e ofertas
 
 Registro de resultado/cancelamento em Agenda, Perfil e Grupos, sem inventar gols ou partidas. Consulta de frequência disponível em ranking do grupo nos cenários prioritários; classificação inicial/snapshot ilustrativos. Reserva de terceiro com aceite/expiração simulados. CT-AGE-039..041. Não promover referências visuais sem aprovação.
+
+## V1.7 — quadro de avisos
+
+Aproveita Avisos do grupo com publicação ADM, fixação, CIENTE, consulta demonstrativa de ciência do perfil, validade 7/15/30/45/60/90/personalizada/sem validade, arquivo, relógio fictício e acesso pela central. Preferências/silenciamento simulados preservam histórico. CT-AGE-042/043. Sem push real ou painel multiusuário de ciência. Referências visuais devem ser revisadas antes da promoção.
