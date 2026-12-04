@@ -1,0 +1,85 @@
+name: 4Society - Candidatas visuais Agenda
+on:
+  push:
+    branches: [feature/agenda-checkin]
+    paths: ['e2e/agenda/visual-candidates.spec.ts','.github/workflows/agenda-visual-candidates.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  candidates:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-audit --no-fund
+      - run: npx playwright install --with-deps chromium firefox webkit
+      - name: Capturar 14 estados nos quatro ambientes sem atualizar baselines
+        run: |
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          cat > playwright.agenda-candidates.config.ts <<'EOF'
+          import {defineConfig} from '@playwright/test';
+          import visual from './playwright.visual.config';
+          export default defineConfig({
+            ...visual,
+            testDir:'./e2e/agenda',
+            testMatch:'visual-candidates.spec.ts',
+            outputDir:'agenda-visual-results',
+            snapshotPathTemplate:'{testDir}/../visual-candidates-agenda/{projectName}/{arg}{ext}',
+            updateSnapshots:'all',
+            reporter:[['list'],['html',{outputFolder:'agenda-visual-report',open:'never'}],['json',{outputFile:'agenda-visual-results/results.json'}]]
+          });
+          EOF
+          VISUAL_CANDIDATES=1 npx playwright test --config=playwright.agenda-candidates.config.ts
+      - name: Validar cobertura e gerar inventario de candidatas
+        run: |
+          python3 - <<'PY'
+          import pathlib,json,hashlib,re
+          root=pathlib.Path('e2e/visual-candidates-agenda')
+          report=json.loads(pathlib.Path('agenda-visual-results/results.json').read_text())
+          policy=json.loads(pathlib.Path('e2e/quality/policy.json').read_text())
+          projects=policy['projects']
+          expected_ids={f'CV-AGE-{i:03d}' for i in range(1,15)}
+          seen=set()
+          def walk(suite):
+              for spec in suite.get('specs',[]):
+                  id=re.search(r'CV-AGE-\d{3}',spec['title']).group()
+                  assert id in expected_ids
+                  for t in spec['tests']:
+                      key=(t['projectName'],id)
+                      assert key not in seen and t['status']=='expected' and t['expectedStatus']=='passed'
+                      assert len(t['results'])==1 and t['results'][0]['status']=='passed' and t['results'][0]['retry']==0
+                      seen.add(key)
+              for child in suite.get('suites',[]):walk(child)
+          for suite in report['suites']:walk(suite)
+          assert seen=={(p,i) for p in projects for i in expected_ids}
+          assert not report['errors'] and report['stats']['expected']==56 and all(report['stats'][k]==0 for k in ['unexpected','flaky','skipped'])
+          files=sorted(root.rglob('*.png'))
+          assert len(files)==56
+          keys={(f.parent.name,re.match(r'CV-AGE-\d{3}',f.name).group()) for f in files}
+          assert keys==seen
+          manifest={str(f.relative_to(root)):hashlib.sha256(f.read_bytes()).hexdigest() for f in files}
+          (root/'CANDIDATES.json').write_text(json.dumps({'imageCount':56,'images':manifest,'approval':'PENDENTE — não homologadas'},indent=2)+'\n')
+          PY
+          git diff --exit-code -- e2e/visual-baselines e2e/quality/policy.json
+          test -z "$(git status --porcelain -- e2e/visual-baselines e2e/quality/policy.json)"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: agenda-visual-candidates
+          path: e2e/visual-candidates-agenda/
+          if-no-files-found: error
+          retention-days: 14
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: agenda-visual-report
+          path: |
+            agenda-visual-report/
+            agenda-visual-results/
+          retention-days: 14
