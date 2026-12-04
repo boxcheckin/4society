@@ -11,3 +11,7 @@ Abra o portal ou home.html#agenda. Em Minha agenda, abra “Simular regras e aç
 ## Ajuste V1.1
 
 Modal da Agenda com LINHA, ESPERA GRUPO e ESPERA CONVIDADO na mesma rolagem, posições numeradas por fila, destaque de Você, resumo e vagas reservadas separadas. Quando há goleiros exclusivos, subdividir cada bloco por categoria. Filas sem limite artificial de 5/2. Casos CT-AGE-023/024 e CA-AGE-009.
+
+## Ajuste V1.2
+
+Após a abertura geral, ocultar ESPERA GRUPO e seu contador quando não restarem membros na fila; manter se ainda houver membros aguardando, inclusive por categoria. O bloco de convidados continua visível. CT-AGE-025/026.
