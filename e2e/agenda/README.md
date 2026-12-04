@@ -51,3 +51,7 @@ Oferta de terceiros respeita pré-pagamento; reservas são contabilizadas e conv
 ## V1.11 — administração demonstrativa
 
 Validade padrão do grupo, relatório de ciência com demais membros fictícios, convidado que aceita ingresso refletido na lista de integrantes sem modificar sua vaga, disparo simulado e idempotente de lembretes, inclusão/remoção manual de membro com motivo e proteção de fila/capacidade. CT-AGE-052/053. Sem notificações reais ou vínculo persistente; contadores de integrantes permanecem fixtures no mockup. Ajustes visuais exigem revisão.
+
+## V1.12 — fechamento de rastreabilidade do pacote
+
+Candidatura e participação externa confirmada/cancelável; validade personalizada inicial; proteção de presença única; correção do identificador de convidado por pelada. Matriz AUD-01..18 em AUDITORIA.md. CT-AGE-054. As lacunas do protótipo foram endereçadas em graus diferentes, não todas as regras de produção. Executar regressão final e validar visual antes de release.
