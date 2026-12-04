@@ -1,10 +1,13 @@
 {
-  "reviewedBy": "Revisão visual assistida por ChatGPT, autorizada pelo responsável do projeto",
-  "sourceCommit": "085966a4bd07d2759d5a033375e1cf5fb33f2243",
-  "sourceRunId": 46912357015,
-  "sourceArtifactId": 15622961830,
-  "reviewDate": "2026-12-02",
+  "reviewedBy": "Responsável do projeto: aprovação expressa em conversa de 04/12/2026; revisão assistida por ChatGPT",
+  "sourceCommit": "a1691147cc3b2c87f69a44c968f61490af4686e5",
+  "sourceRunId": 47410522285,
+  "sourceArtifactId": 15881164850,
+  "reviewDate": "2026-12-04",
   "imageCount": 204,
-  "manifestSha256": "218213301c3fac67e1cf465c03a89750613c7ca3770b06ef80779c41f8782491",
-  "reviewRecord": "e2e/visual/review-002.md"
+  "manifestSha256": "5865b9b556d83f92cbf83bd27e06a3c6d04b18ac12b5ead7703c93b2cf97146c",
+  "reviewRecord": "e2e/visual/review-v112.md",
+  "previousManifestSha256": "218213301c3fac67e1cf465c03a89750613c7ca3770b06ef80779c41f8782491",
+  "changedImageCount": 60,
+  "reviewedSubsetSha256": "46f13086f948f2e1fbfaf0e7d88e6701b5200cdbf84df5f972840102735b280c"
 }
