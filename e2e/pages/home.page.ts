@@ -1,7 +1,7 @@
 import { expect, type Page } from '@playwright/test';
 export class HomePage {
   constructor(readonly page: Page) {}
-  async open(hash = '') { await this.page.goto('/home.html'+hash); }
+  async open(hash = '') { await this.page.goto('./home.html'+hash); }
   get content() { return this.page.locator('#content'); }
   get dialog() { return this.page.locator('#dialog'); }
   get body() { return this.page.locator('#dialog-body'); }

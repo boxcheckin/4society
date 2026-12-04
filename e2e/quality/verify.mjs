@@ -65,4 +65,4 @@ try{
     console.log(line);
     if(process.env.GITHUB_STEP_SUMMARY)appendFileSync(process.env.GITHUB_STEP_SUMMARY,'\n'+line+'\n');
   }
-}catch(error){console.error('PUBLICAÇÃO BLOQUEADA:',error.message);process.exit(1);}
+}catch(error){console.error(suite==='smoke'?'SMOKE REPROVADO:':'PUBLICAÇÃO BLOQUEADA:',error.message);process.exit(1);}

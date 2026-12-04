@@ -217,6 +217,18 @@
       "CV-PER-008",
       "CV-PER-009",
       "CV-PER-010"
+    ],
+    "smoke": [
+      "CT-SMK-001",
+      "CT-SMK-002",
+      "CT-SMK-003",
+      "CT-SMK-004",
+      "CT-SMK-005",
+      "CT-SMK-006",
+      "CT-SMK-007",
+      "CT-SMK-008",
+      "CT-SMK-009",
+      "CT-SMK-010"
     ]
   },
   "approvedBaselineManifestSha256": "218213301c3fac67e1cf465c03a89750613c7ca3770b06ef80779c41f8782491"
