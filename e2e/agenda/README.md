@@ -39,3 +39,7 @@ Aproveita Avisos do grupo com publicação ADM, fixação, CIENTE, consulta demo
 ## V1.8 — jornada e candidaturas
 
 Navegação integrada Login/Cadastro/Home, social com dados fictícios, transferência temporária por sessionStorage sem senha/foto, revalidação final de cadastro, cenário externo (sem acesso ao grupo), exclusão com código fictício. CT-AGE-044/045, CT-CAD-031, CT-LOG-012. Dados de cadastro podem não atravessar arquivos locais dependendo do navegador; teste via servidor estático. Não há autenticação, exclusão real, envio de convite ou candidatura real.
+
+## V1.9 — controles de regras e horários
+
+Configuração QA: capacidade protegida, categorias, filas, limite de convidados, diárias, prazos simulados, forma de pagamento, bloqueio por grupo, horário/local, observações, lembretes, motivo e histórico administrativo; preço acordado preservado; pagamento manual, devolução parcial/integral simuladas. CT-AGE-046..049. Ainda não há agendamento real, cobrança ou persistência. Configuração administrativa definitiva, políticas de ranking e eventuais decisões abertas ficam para módulos correspondentes. Referências visuais preservadas. Corrigidos os pontos funcionais observados em CT-AGE-032 e CT-HOM-014.
