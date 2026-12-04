@@ -43,3 +43,7 @@ Navegação integrada Login/Cadastro/Home, social com dados fictícios, transfer
 ## V1.9 — controles de regras e horários
 
 Configuração QA: capacidade protegida, categorias, filas, limite de convidados, diárias, prazos simulados, forma de pagamento, bloqueio por grupo, horário/local, observações, lembretes, motivo e histórico administrativo; preço acordado preservado; pagamento manual, devolução parcial/integral simuladas. CT-AGE-046..049. Ainda não há agendamento real, cobrança ou persistência. Configuração administrativa definitiva, políticas de ranking e eventuais decisões abertas ficam para módulos correspondentes. Referências visuais preservadas. Corrigidos os pontos funcionais observados em CT-AGE-032 e CT-HOM-014.
+
+## V1.10 — exceções complementares
+
+Oferta de terceiros respeita pré-pagamento; reservas são contabilizadas e convidados reservados contam no limite; abono e cobrança demonstrativos configuráveis; ajuste de frequência com motivo preserva snapshot; teste negativo de autorização de convite usa convidado de verdade no cenário. CT-AGE-050/051 e reforço CT-AGE-030. Percentual parcial inicial de 50% é exemplo editável, não nova regra comercial. Ainda não há cálculo de saldo real, ledger persistente ou ranking importado.
