@@ -124,7 +124,9 @@
       "CT-AGE-019",
       "CT-AGE-020",
       "CT-AGE-021",
-      "CT-AGE-022"
+      "CT-AGE-022",
+      "CT-AGE-023",
+      "CT-AGE-024"
     ],
     "visual": [
       "CV-ADM-001",
@@ -246,7 +248,8 @@
       "CA-AGE-005",
       "CA-AGE-006",
       "CA-AGE-007",
-      "CA-AGE-008"
+      "CA-AGE-008",
+      "CA-AGE-009"
     ],
     "smoke": [
       "CT-SMK-001",
