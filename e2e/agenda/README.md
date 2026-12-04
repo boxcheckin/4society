@@ -19,3 +19,7 @@ Após a abertura geral, ocultar ESPERA GRUPO e seu contador quando não restarem
 ## Ajuste V1.3 — etapas de abertura
 
 O cenário de prioridade agora contém convidados aguardando. Na abertura geral, promover apenas membros; convidados permanecem em espera mesmo com vaga livre ou desistência até a abertura própria (dia seguinte neste exemplo; horário configurado pelo ADM). Na abertura de convidados, promover automaticamente pela ordem, respeitando capacidade e prioridade de membros ainda em espera. CT-AGE-027.
+
+## Ajuste V1.4 — indicação de amigos
+
+Membro ativo indica convidado sem cadastro pelo nome e categoria (se habilitada), respeitando limite fictício de 2 por membro e pelada. Lista registra indicador, preserva vínculo ao promover e permite remover os próprios convidados na janela aberta. ADM autorizado pode gerar convite individual de cadastro e ingresso, simulado com código fictício e aceite. O ingresso não duplica nem altera a posição/vaga já obtida. Na implementação real: convite seguro, expiração, verificação de contato e aceite; vinculação do registro avulso à conta existente ou nova; deduplicação por identidade verificada, não apenas nome. Nenhum envio real, cobrança ou cadastro real. CT-AGE-028..030.
