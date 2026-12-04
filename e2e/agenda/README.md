@@ -27,3 +27,7 @@ Membro ativo indica convidado sem cadastro pelo nome e categoria (se habilitada)
 ## V1.5 — primeira correção da auditoria
 
 AUD-01/02/03/04/05/06/08/10/13/14/16: ações legadas Home/Grupos usam o mesmo estado e modal da Agenda; cancelamento antes do início mesmo após fechamento; alerta de conflito em check-in direto; recusa de oferta; fila e convidados desabilitáveis via cenário; respeitar fila existente; filtros e fase/lotação; chave de evento por operação, silenciamento demonstrativo sem apagar histórico; mapa de pesquisa ilustrativo; nome/foto atual do jogador nas listas e IDs nos convidados de teste. RC06: saída aplica cancelamento antes de remover vínculo. CT-AGE-031..038. Limites: reservas de terceiros com prazo ainda precisam de controle de aceite/expiração, histórico e auditoria compartilhados e novos cenários negativos; notificações de conflitos em promoção automática não alteram regra de promoção aprovada. As referências visuais antigas da lista devem apresentar diferenças intencionais; não atualizar automaticamente antes de revisão humana.
+
+## V1.6 — histórico, frequência e ofertas
+
+Registro de resultado/cancelamento em Agenda, Perfil e Grupos, sem inventar gols ou partidas. Consulta de frequência disponível em ranking do grupo nos cenários prioritários; classificação inicial/snapshot ilustrativos. Reserva de terceiro com aceite/expiração simulados. CT-AGE-039..041. Não promover referências visuais sem aprovação.
