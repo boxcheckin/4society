@@ -35,3 +35,7 @@ Registro de resultado/cancelamento em Agenda, Perfil e Grupos, sem inventar gols
 ## V1.7 — quadro de avisos
 
 Aproveita Avisos do grupo com publicação ADM, fixação, CIENTE, consulta demonstrativa de ciência do perfil, validade 7/15/30/45/60/90/personalizada/sem validade, arquivo, relógio fictício e acesso pela central. Preferências/silenciamento simulados preservam histórico. CT-AGE-042/043. Sem push real ou painel multiusuário de ciência. Referências visuais devem ser revisadas antes da promoção.
+
+## V1.8 — jornada e candidaturas
+
+Navegação integrada Login/Cadastro/Home, social com dados fictícios, transferência temporária por sessionStorage sem senha/foto, revalidação final de cadastro, cenário externo (sem acesso ao grupo), exclusão com código fictício. CT-AGE-044/045, CT-CAD-031, CT-LOG-012. Dados de cadastro podem não atravessar arquivos locais dependendo do navegador; teste via servidor estático. Não há autenticação, exclusão real, envio de convite ou candidatura real.

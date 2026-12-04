@@ -74,3 +74,5 @@ test.describe('Login | requisitos 02', () => {
     await expect(page.getByRole('heading',{name:'Cadastro simulado'})).toBeVisible();
   });
 });
+
+test('CT-LOG-012 | Login e cadastro levam às telas completas',async({page})=>{await page.goto('./login.html');await page.getByRole('link',{name:'Criar minha conta'}).click();await page.getByRole('button',{name:'Simular criação de conta'}).click();await page.locator('#continue-register').click();await expect(page).toHaveURL(/cadastro\.html\?entry=register/);await expect(page.locator('#wizard')).toBeVisible();});
