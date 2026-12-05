@@ -51,13 +51,32 @@ export async function captureVisual(page: Page, filename:string, fullPage=true) 
       const before=geometry();
       window.scrollTo({top:document.documentElement.scrollHeight,behavior:'instant'});
       await frames();
+      const panel=document.querySelector('.scenario');
+      if(!panel)throw new Error('Painel de cenário ausente');
+      const elements=[panel,...panel.querySelectorAll('select,option,small,p,label,span')];
+      const fontSpecs=[...new Set(elements.map(el=>{
+        const c=getComputedStyle(el);
+        return c.fontStyle+' '+c.fontWeight+' '+c.fontSize+' '+c.fontFamily;
+      }))];
+      await Promise.all(fontSpecs.map(font=>document.fonts.load(font,panel.textContent||' ')));
+      await document.fonts.ready;
+      const samples=[];
+      for(let i=0;i<8;i++){
+        await new Promise<void>(resolve=>requestAnimationFrame(()=>resolve()));
+        samples.push(JSON.stringify(elements.map(el=>{
+          const r=el.getBoundingClientRect();
+          return [r.x,r.y,r.width,r.height,getComputedStyle(el).fontFamily];
+        })));
+      }
+      const footerStable=samples.slice(-4).every(sample=>sample===samples[samples.length-1]);
       const reachedEnd=Math.abs(document.documentElement.scrollHeight-window.innerHeight-window.scrollY)<=1;
       await document.fonts.ready;
       window.scrollTo({top:0,behavior:'instant'});
       await frames();
       const after=geometry();
-      return {before,after,reachedEnd,scrollY:window.scrollY,scrollX:window.scrollX,fonts:document.fonts.status};
+      return {before,after,reachedEnd,footerStable,fontSpecs,samples,scrollY:window.scrollY,scrollX:window.scrollX,fonts:document.fonts.status};
     });
+    expect(settled.footerStable,'Geometria do rodapé estável').toBe(true);
     expect(settled.reachedEnd,'Pré-pintura alcançou o rodapé').toBe(true);
     expect(settled.scrollY,'Captura começa no topo').toBe(0);
     expect(settled.scrollX).toBe(0);
