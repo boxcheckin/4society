@@ -25,11 +25,17 @@ jobs:
         run: node e2e/quality/verify.mjs --baseline
       - name: Comparar referências sem atualização
         run: npm run test:visual
-      - name: Verificar estabilidade Android CV-PER-003 (5 execuções independentes)
+      - name: Verificar estabilidade Android CV-PER-003 (20 execuções independentes)
         env:
           VISUAL_CANDIDATES: '0'
         run: |
-          npx playwright test --config=playwright.visual.config.ts --project=android-chromium --grep='CV-PER-003' --repeat-each=5 --retries=0 --workers=2 --update-snapshots=none --output=visual-stability-results --reporter=list
+          npx playwright test --config=playwright.visual.config.ts --project=android-chromium --grep='CV-PER-003' --repeat-each=20 --retries=0 --workers=2 --update-snapshots=none --output=visual-stability-results --reporter=list
+      - name: Verificar estabilidade Firefox CV-CAD-003 (10 execuções independentes)
+        if: ${{ !cancelled() }}
+        env:
+          VISUAL_CANDIDATES: '0'
+        run: |
+          npx playwright test --config=playwright.visual.config.ts --project=desktop-firefox --grep='CV-CAD-003' --repeat-each=10 --retries=0 --workers=2 --update-snapshots=none --output=visual-firefox-stability-results --reporter=list
       - name: Garantir integridade das referências
         run: |
           git diff --exit-code -- e2e/visual-baselines e2e/quality/policy.json
@@ -58,5 +64,13 @@ jobs:
         with:
           name: visual-stability-results
           path: visual-stability-results/
+          retention-days: 14
+          if-no-files-found: warn
+      - name: Publicar evidencias da estabilidade Firefox
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: visual-firefox-stability-results
+          path: visual-firefox-stability-results/
           retention-days: 14
           if-no-files-found: warn
