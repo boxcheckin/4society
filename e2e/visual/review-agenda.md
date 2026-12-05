@@ -7,3 +7,7 @@ CV-AGE-001..014, quatro ambientes, 56 novas referências. As 204 anteriores fora
 Digest das candidatas: 0195454372d0bfc086e9dfdac8e063512463dd6414d7a845d6e2fdc9ef58480e
 
 Digest integral: 10fa38eec3ddd6dd3b54fec2d4a4afd68227ced666f6973e9d331b9778e4d3af
+
+## Regressão após promoção
+
+Commit de incorporação: 78d44650177e9703f43488f177eb6f6bfa23c020. Este registro dispara o Quality Gate completo sobre a árvore homologada, sem alterar o aplicativo, as imagens ou o comparador. Previsão: 604 funcionais, 260 visuais, 328 acessibilidade, 48 smoke preview, 100 estabilidade Android, 10 estabilidade Firefox e 15 self-tests de política (1.365 verificações). A aprovação depende dos resultados reais do novo SHA. Sem merge ou publicação.
