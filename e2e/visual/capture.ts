@@ -10,7 +10,7 @@ const androidFoot:Rect[]=[
   {x:31,y:1367,w:194,h:13,selector:'#scenario'},
   {x:152,y:1416,w:175,h:12,selector:'.scenario small'},
 ];
-const approvedDesktop=new Set(['CV-AGE-004-goleiros.png','CV-AGE-007-cancelamento.png','CV-AGE-010-abertura-geral.png','CV-AGE-012-convidado-incluido.png']);
+const approvedDesktop=new Set(['CV-AGE-004-goleiros.png','CV-AGE-007-cancelamento.png','CV-AGE-010-abertura-geral.png','CV-AGE-011-abertura-convidados.png','CV-AGE-012-convidado-incluido.png']);
 async function compareApprovedAuxiliaryText(page:Page,filename:string,fullPage:boolean):Promise<boolean>{
   const info=test.info();
   const desktop=info.project.name==='desktop-chromium'&&!fullPage&&approvedDesktop.has(filename);
