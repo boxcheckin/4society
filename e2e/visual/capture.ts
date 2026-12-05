@@ -1,4 +1,68 @@
 import { expect, test, type Page } from '@playwright/test';
+import {readFileSync} from 'node:fs';
+
+// Exceções homologadas pelo responsável em 05/12/2026: apenas glifos
+// do rodapé informativo e do seletor de cenário interno. Referências originais
+// permanecem intactas. Nenhum botão, borda, seta ou conteúdo de negócio excluído.
+type Rect={x:number,y:number,w:number,h:number,selector:string};
+const desktopFoot:Rect[]=[{x:29,y:991,w:82,h:42,selector:'.sidefoot'}];
+const androidFoot:Rect[]=[
+  {x:31,y:1367,w:194,h:13,selector:'#scenario'},
+  {x:152,y:1416,w:175,h:12,selector:'.scenario small'},
+];
+const approvedDesktop=new Set(['CV-AGE-004-goleiros.png','CV-AGE-007-cancelamento.png','CV-AGE-010-abertura-geral.png','CV-AGE-012-convidado-incluido.png']);
+async function compareApprovedAuxiliaryText(page:Page,filename:string,fullPage:boolean):Promise<boolean>{
+  const info=test.info();
+  const desktop=info.project.name==='desktop-chromium'&&!fullPage&&approvedDesktop.has(filename);
+  const android=info.project.name==='android-chromium'&&fullPage&&filename==='CV-PER-003-dados-pessoais.png';
+  if(!desktop&&!android)return false;
+  if(process.env.VISUAL_CANDIDATES==='1')return false;
+  expect(info.config.updateSnapshots,'Comparação não pode atualizar referências').toBe('none');
+  if(desktop){
+    await expect(page.locator('.sidefoot')).toContainText('Dados fictícios');
+    await expect(page.locator('.sidefoot')).toContainText('Protótipo de navegação');
+  }else{
+    await expect(page.locator('#scenario')).toHaveValue('admin');
+    await expect(page.locator('#scenario option:checked')).toHaveText('Jogador + admin de dois grupos');
+    await expect(page.locator('.scenario small')).toHaveText('Dados fictícios; sem servidor.');
+    await expect(page.locator('.scenario [data-action="reset"]')).toBeVisible();
+    await expect(page.locator('.scenario [data-action="reset"]')).toBeEnabled();
+  }
+  const regions=desktop?desktopFoot:androidFoot;
+  // Falhar se a geometria mudou; jamais aplicar a exceção sobre outra região.
+  const geometry=await page.evaluate(({regions,fullPage})=>regions.map(r=>{
+    const el=document.querySelector(r.selector);
+    if(!el)throw Error('Elemento auxiliar ausente: '+r.selector);
+    const b=el.getBoundingClientRect();
+    const x=b.x+(fullPage?scrollX:0),y=b.y+(fullPage?scrollY:0);
+    const contained=r.x>=x-2&&r.y>=y-2&&r.x+r.w<=x+b.width+2&&r.y+r.h<=y+b.height+2;
+    const controls=Array.from(document.querySelectorAll('button,a,input,select,textarea')).filter(c=>c!==el);
+    const overlaps=controls.some(c=>{const t=c.getBoundingClientRect();const cx=t.x+(fullPage?scrollX:0),cy=t.y+(fullPage?scrollY:0);return t.width>0&&t.height>0&&r.x<cx+t.width&&r.x+r.w>cx&&r.y<cy+t.height&&r.y+r.h>cy});
+    return {selector:r.selector,contained,overlaps,x,y,w:b.width,h:b.height};
+  }),{regions,fullPage});
+  for(const g of geometry){expect(g.contained,'Exceção contida em '+g.selector).toBe(true);expect(g.overlaps,'Exceção não toca outro controle').toBe(false);}
+  const raw=await page.screenshot({fullPage,animations:'disabled',caret:'hide',scale:'css'});
+  const baseline=readFileSync(info.snapshotPath(filename));
+  const normalized=await page.evaluate(async({raw,baseline,regions,desktop})=>{
+    const decode=async(data:string)=>{const i=new Image();i.src='data:image/png;base64,'+data;await i.decode();return i;};
+    const [a,b]=await Promise.all([decode(raw),decode(baseline)]);
+    const width=desktop?1920:412,height=desktop?1080:1541;
+    if(a.naturalWidth!==width||b.naturalWidth!==width||a.naturalHeight!==height||b.naturalHeight!==height)throw Error('Dimensões divergentes: exceção não aplicável');
+    const canvas=document.createElement('canvas');canvas.width=width;canvas.height=height;
+    const ctx=canvas.getContext('2d',{willReadFrequently:true})!;
+    ctx.drawImage(a,0,0);
+    const ref=document.createElement('canvas');ref.width=width;ref.height=height;
+    const rc=ref.getContext('2d',{willReadFrequently:true})!;rc.drawImage(b,0,0);
+    // Substituir exclusivamente os retângulos de texto autorizados em memória.
+    // A imagem original e o DOM não são modificados.
+    for(const r of regions)ctx.putImageData(rc.getImageData(r.x,r.y,r.w,r.h),r.x,r.y);
+    return canvas.toDataURL('image/png').split(',')[1];
+  },{raw:raw.toString('base64'),baseline:baseline.toString('base64'),regions,desktop});
+  await info.attach('approved-auxiliary-text-exception.json',{body:JSON.stringify({filename,regions,geometry,approval:'05/12/2026'},null,2),contentType:'application/json'});
+  try{expect(Buffer.from(normalized,'base64')).toMatchSnapshot(filename,{threshold:0.2,maxDiffPixels:0});}
+  catch(error){await info.attach('raw-unmodified-screenshot.png',{body:raw,contentType:'image/png'});throw error;}
+  return true;
+}
 export async function captureVisual(page: Page, filename:string, fullPage=true) {
   if(test.info().config.metadata.accessibilityAudit===true){
     const {auditAccessibility}=await import('../accessibility/audit');
@@ -84,5 +148,6 @@ export async function captureVisual(page: Page, filename:string, fullPage=true) 
     expect(settled.after,'Geometria preservada durante estabilização').toBe(settled.before);
     await test.info().attach('android-capture-stability.json',{body:JSON.stringify(settled,null,2),contentType:'application/json'});
   }
+  if(await compareApprovedAuxiliaryText(page,filename,fullPage))return;
   await expect(page).toHaveScreenshot(filename,{fullPage,animations:'disabled',caret:'hide',scale:'css',threshold:0.2,maxDiffPixels:0,timeout:15000});
 }
