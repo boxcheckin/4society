@@ -11,7 +11,7 @@ export async function captureVisual(page: Page, filename:string, fullPage=true) 
   await page.addStyleTag({content:'#toast { visibility: hidden !important; }'});
   // Firefox: o painel sticky pode conservar a posição anterior após o blur
   // dos campos inferiores. Confirmar a geometria no topo antes da captura.
-  if(fullPage && test.info().project.name==='desktop-firefox' && filename==='CV-CAD-003-menor-idade.png'){
+  if(fullPage && test.info().project.name==='desktop-firefox' && ['CV-CAD-003-menor-idade.png','CV-CAD-004-pessoais-preenchido.png'].includes(filename)){
     const settled=await page.evaluate(async()=>{
       await document.fonts.ready;
       window.scrollTo({top:0,left:0,behavior:'instant'});
