@@ -47,6 +47,6 @@ if(readdirSync(blobs).filter(n=>n.endsWith('.zip')).length!==groups.length){
 }
 const merged=run(['merge-reports','--config='+config,blobs]);
 if(merged!==0)failed=true;
-// Exigir os 204 resultados únicos, sem skips, retries ou falhas.
+// Exigir todos os resultados únicos catalogados, sem skips, retries ou falhas.
 const verified=spawnSync(process.execPath,['e2e/quality/verify.mjs','visual',join(root,'results.json')],{stdio:'inherit',env}).status??1;
 process.exit(failed||verified!==0?1:0);

@@ -211,7 +211,21 @@
       "CV-PER-007",
       "CV-PER-008",
       "CV-PER-009",
-      "CV-PER-010"
+      "CV-PER-010",
+      "CV-AGE-001",
+      "CV-AGE-002",
+      "CV-AGE-003",
+      "CV-AGE-004",
+      "CV-AGE-005",
+      "CV-AGE-006",
+      "CV-AGE-007",
+      "CV-AGE-008",
+      "CV-AGE-009",
+      "CV-AGE-010",
+      "CV-AGE-011",
+      "CV-AGE-012",
+      "CV-AGE-013",
+      "CV-AGE-014"
     ],
     "accessibility": [
       "CA-KBD-001",
@@ -281,7 +295,21 @@
       "CA-AGE-006",
       "CA-AGE-007",
       "CA-AGE-008",
-      "CA-AGE-009"
+      "CA-AGE-009",
+      "CV-AGE-001",
+      "CV-AGE-002",
+      "CV-AGE-003",
+      "CV-AGE-004",
+      "CV-AGE-005",
+      "CV-AGE-006",
+      "CV-AGE-007",
+      "CV-AGE-008",
+      "CV-AGE-009",
+      "CV-AGE-010",
+      "CV-AGE-011",
+      "CV-AGE-012",
+      "CV-AGE-013",
+      "CV-AGE-014"
     ],
     "smoke": [
       "CT-SMK-001",
@@ -298,5 +326,5 @@
       "CT-SMK-012"
     ]
   },
-  "approvedBaselineManifestSha256": "5865b9b556d83f92cbf83bd27e06a3c6d04b18ac12b5ead7703c93b2cf97146c"
+  "approvedBaselineManifestSha256": "10fa38eec3ddd6dd3b54fec2d4a4afd68227ced666f6973e9d331b9778e4d3af"
 }
