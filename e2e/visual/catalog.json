@@ -508,5 +508,145 @@
     "expected": "Estado indicado no título visível, sem alteração visual não aprovada; comparar com referência do mesmo ambiente.",
     "filename": "CV-GRP-012-grupo-anterior.png",
     "mode": "fullPage"
+  },
+  {
+    "id": "CV-AGE-001",
+    "module": "Agenda",
+    "requirement": "06",
+    "title": "Agenda em lista e controles acessíveis",
+    "steps": "Executar estado e verificar asserções em agenda.visual.spec.ts.",
+    "expected": "Estado homologado no mesmo ambiente; nenhuma diferença visual não aprovada.",
+    "filename": "CV-AGE-001-lista.png",
+    "mode": "fullPage"
+  },
+  {
+    "id": "CV-AGE-002",
+    "module": "Agenda",
+    "requirement": "06",
+    "title": "Calendário e seleção acessível",
+    "steps": "Executar estado e verificar asserções em agenda.visual.spec.ts.",
+    "expected": "Estado homologado no mesmo ambiente; nenhuma diferença visual não aprovada.",
+    "filename": "CV-AGE-002-calendario.png",
+    "mode": "fullPage"
+  },
+  {
+    "id": "CV-AGE-003",
+    "module": "Agenda",
+    "requirement": "06",
+    "title": "Histórico e filtros",
+    "steps": "Executar estado e verificar asserções em agenda.visual.spec.ts.",
+    "expected": "Estado homologado no mesmo ambiente; nenhuma diferença visual não aprovada.",
+    "filename": "CV-AGE-003-historico.png",
+    "mode": "fullPage"
+  },
+  {
+    "id": "CV-AGE-004",
+    "module": "Agenda",
+    "requirement": "06",
+    "title": "Escolha de categoria no modal",
+    "steps": "Executar estado e verificar asserções em agenda.visual.spec.ts.",
+    "expected": "Estado homologado no mesmo ambiente; nenhuma diferença visual não aprovada.",
+    "filename": "CV-AGE-004-goleiros.png",
+    "mode": "viewport"
+  },
+  {
+    "id": "CV-AGE-005",
+    "module": "Agenda",
+    "requirement": "06",
+    "title": "Fila prioritária e transição",
+    "steps": "Executar estado e verificar asserções em agenda.visual.spec.ts.",
+    "expected": "Estado homologado no mesmo ambiente; nenhuma diferença visual não aprovada.",
+    "filename": "CV-AGE-005-fila.png",
+    "mode": "fullPage"
+  },
+  {
+    "id": "CV-AGE-006",
+    "module": "Agenda",
+    "requirement": "06",
+    "title": "Vaga reservada e status de pagamento",
+    "steps": "Executar estado e verificar asserções em agenda.visual.spec.ts.",
+    "expected": "Estado homologado no mesmo ambiente; nenhuma diferença visual não aprovada.",
+    "filename": "CV-AGE-006-pagamento.png",
+    "mode": "viewport"
+  },
+  {
+    "id": "CV-AGE-007",
+    "module": "Agenda",
+    "requirement": "06",
+    "title": "Informações de cancelamento",
+    "steps": "Executar estado e verificar asserções em agenda.visual.spec.ts.",
+    "expected": "Estado homologado no mesmo ambiente; nenhuma diferença visual não aprovada.",
+    "filename": "CV-AGE-007-cancelamento.png",
+    "mode": "viewport"
+  },
+  {
+    "id": "CV-AGE-008",
+    "module": "Agenda",
+    "requirement": "06",
+    "title": "Notificação com grupo e acesso aos detalhes",
+    "steps": "Executar estado e verificar asserções em agenda.visual.spec.ts.",
+    "expected": "Estado homologado no mesmo ambiente; nenhuma diferença visual não aprovada.",
+    "filename": "CV-AGE-008-notificacao.png",
+    "mode": "viewport"
+  },
+  {
+    "id": "CV-AGE-009",
+    "module": "Agenda",
+    "requirement": "06",
+    "title": "Lista unificada com rolagem única",
+    "steps": "Executar estado e verificar asserções em agenda.visual.spec.ts.",
+    "expected": "Estado homologado no mesmo ambiente; nenhuma diferença visual não aprovada.",
+    "filename": "CV-AGE-009-lista-unificada.png",
+    "mode": "viewport"
+  },
+  {
+    "id": "CV-AGE-010",
+    "module": "Agenda",
+    "requirement": "06",
+    "title": "Abertura geral promove membros e preserva convidados",
+    "steps": "Executar estado e verificar asserções em agenda.visual.spec.ts.",
+    "expected": "Estado homologado no mesmo ambiente; nenhuma diferença visual não aprovada.",
+    "filename": "CV-AGE-010-abertura-geral.png",
+    "mode": "viewport"
+  },
+  {
+    "id": "CV-AGE-011",
+    "module": "Agenda",
+    "requirement": "06",
+    "title": "Abertura de convidados promove por ordem",
+    "steps": "Executar estado e verificar asserções em agenda.visual.spec.ts.",
+    "expected": "Estado homologado no mesmo ambiente; nenhuma diferença visual não aprovada.",
+    "filename": "CV-AGE-011-abertura-convidados.png",
+    "mode": "viewport"
+  },
+  {
+    "id": "CV-AGE-012",
+    "module": "Agenda",
+    "requirement": "06",
+    "title": "Membro inclui amigo sem cadastro",
+    "steps": "Executar estado e verificar asserções em agenda.visual.spec.ts.",
+    "expected": "Estado homologado no mesmo ambiente; nenhuma diferença visual não aprovada.",
+    "filename": "CV-AGE-012-convidado-incluido.png",
+    "mode": "viewport"
+  },
+  {
+    "id": "CV-AGE-013",
+    "module": "Agenda",
+    "requirement": "06",
+    "title": "ADM abre convite de cadastro e ingresso",
+    "steps": "Executar estado e verificar asserções em agenda.visual.spec.ts.",
+    "expected": "Estado homologado no mesmo ambiente; nenhuma diferença visual não aprovada.",
+    "filename": "CV-AGE-013-convite-cadastro.png",
+    "mode": "viewport"
+  },
+  {
+    "id": "CV-AGE-014",
+    "module": "Agenda",
+    "requirement": "06",
+    "title": "Oferta de vaga com prazo e reserva",
+    "steps": "Executar estado e verificar asserções em agenda.visual.spec.ts.",
+    "expected": "Estado homologado no mesmo ambiente; nenhuma diferença visual não aprovada.",
+    "filename": "CV-AGE-014-oferta-vaga.png",
+    "mode": "fullPage"
   }
 ]

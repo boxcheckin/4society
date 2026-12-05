@@ -8,6 +8,8 @@ test.describe('Login | requisitos 02', () => {
     await new LoginPage(page).login(jogador.email,jogador.senha);
     await expect(page.getByRole('heading',{name:'Entrada simulada'})).toBeVisible();
     await expect(page.getByText('Área do jogador',{exact:true})).toBeVisible();
+    await expect(page.locator('#continue-player')).toBeVisible();
+    await expect(page.locator('#continue-register')).toBeHidden();
     await page.getByRole('button',{name:'Voltar ao login'}).click();
     await expect(page.locator('#login')).toBeVisible();
   });
@@ -44,6 +46,8 @@ test.describe('Login | requisitos 02', () => {
       await page.getByRole('button',{name:'Entrar com '+provider}).click();
       await expect(page.getByRole('heading',{name:'Entrada com '+provider+' simulada'})).toBeVisible();
       await expect(page.getByText(/Nenhuma conta externa foi acessada/)).toBeVisible();
+      await expect(page.locator('#continue-player')).toBeVisible();
+      await expect(page.locator('#continue-register')).toBeHidden();
     });
   }
   test('CT-LOG-008 | recuperação de senha',async({page})=>{
@@ -57,6 +61,8 @@ test.describe('Login | requisitos 02', () => {
     await expect(page.getByRole('heading',{name:'Acesso Master'})).toBeVisible();
     await page.getByRole('button',{name:'Simular acesso Master'}).click();
     await expect(page.getByRole('heading',{name:'Acesso Master simulado'})).toBeVisible();
+    await expect(page.locator('#continue-player')).toBeHidden();
+    await expect(page.locator('#continue-register')).toBeHidden();
   });
   test('CT-LOG-010 | termos e privacidade',async({page})=>{
     for(const name of ['Termos de uso','Política de privacidade']){
@@ -72,5 +78,9 @@ test.describe('Login | requisitos 02', () => {
     await expect(page.getByRole('heading',{name:'Criar minha conta'})).toBeVisible();
     await page.getByRole('button',{name:'Simular criação de conta'}).click();
     await expect(page.getByRole('heading',{name:'Cadastro simulado'})).toBeVisible();
+    await expect(page.locator('#continue-player')).toBeHidden();
+    await expect(page.locator('#continue-register')).toBeVisible();
   });
 });
+
+test('CT-LOG-012 | Login e cadastro levam às telas completas',async({page})=>{await page.goto('./login.html');await page.getByRole('link',{name:'Criar minha conta'}).click();await page.getByRole('button',{name:'Simular criação de conta'}).click();await expect(page.locator('#continue-player')).toBeHidden();await expect(page.locator('#continue-register')).toBeVisible();await page.locator('#continue-register').click();await expect(page).toHaveURL(/cadastro\.html\?entry=register/);await expect(page.locator('#wizard')).toBeVisible();});

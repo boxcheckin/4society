@@ -1,0 +1,115 @@
+name: 4Society - Promocao visual V1.12
+on:
+  push:
+    branches: [feature/agenda-checkin]
+    paths: ['.github/workflows/visual-approval-v112.yml']
+permissions:
+  contents: read
+jobs:
+  promote:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - name: Vincular revisao a origem e verificar integridade anterior
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REF" = refs/heads/feature/agenda-checkin
+          test "$(git rev-parse HEAD^)" = a1691147cc3b2c87f69a44c968f61490af4686e5
+          test "$(git diff --name-only HEAD^ HEAD)" = .github/workflows/visual-approval-v112.yml
+          gh api repos/boxcheckin/4society/actions/runs/47410522285 > /tmp/review-run.json
+          gh api repos/boxcheckin/4society/actions/artifacts/15881164850 > /tmp/review-artifact.json
+          python3 - <<'PY'
+          import json
+          r=json.load(open('/tmp/review-run.json'))
+          a=json.load(open('/tmp/review-artifact.json'))
+          assert r['head_sha']=='a1691147cc3b2c87f69a44c968f61490af4686e5'
+          assert r['head_branch']=='feature/agenda-checkin' and r['status']=='completed'
+          assert a['id']==15881164850 and a['name']=='visual-results' and not a['expired']
+          assert a['workflow_run']['id']==47410522285
+          PY
+      - uses: actions/download-artifact@v4
+        with:
+          name: visual-results
+          path: reviewed-images
+          github-token: ${{ github.token }}
+          repository: boxcheckin/4society
+          run-id: 47410522285
+      - name: Promover somente as 60 imagens aprovadas e atualizar manifesto
+        run: |
+          python3 - <<'PY'
+          import pathlib,json,hashlib,re,shutil
+          root=pathlib.Path('e2e/visual-baselines')
+          src=pathlib.Path('reviewed-images')
+          policy_path=pathlib.Path('e2e/quality/policy.json')
+          manifest_path=root/'APPROVED.json'
+          policy=json.loads(policy_path.read_text())
+          previous=json.loads(manifest_path.read_text())
+          catalog=json.loads(pathlib.Path('e2e/visual/catalog.json').read_text())
+          projects=policy['projects']
+          approved_ids={*[f'CV-CAD-{i:03d}' for i in range(1,9)],'CV-GRP-008','CV-GRP-009','CV-GRP-010','CV-HOM-006','CV-HOM-007','CV-HOM-008','CV-LOG-006'}
+          paths=sorted(f"{p}/{c['filename']}" for p in projects for c in catalog)
+          targets={f"{p}/{c['filename']}" for p in projects for c in catalog if c['id'] in approved_ids}
+          assert len(paths)==204 and len(set(paths))==204 and len(targets)==60
+          assert set(paths)=={str(p.relative_to(root)) for p in root.rglob('*.png')}
+          def sha(p): return hashlib.sha256(p.read_bytes()).hexdigest()
+          def digest(hashes):
+              return hashlib.sha256(''.join(hashes[p]+'  '+p+'\n' for p in sorted(hashes)).encode()).hexdigest()
+          old={p:sha(root/p) for p in paths}
+          assert digest(old)==previous['manifestSha256']==policy['approvedBaselineManifestSha256']=='218213301c3fac67e1cf465c03a89750613c7ca3770b06ef80779c41f8782491'
+          found={}
+          for kind in ['actual','expected']:
+              mapped={}
+              for path in src.rglob(f'*-{kind}.png'):
+                  rel=path.relative_to(src)
+                  assert len(rel.parts)==2
+                  matches=[p for p in projects if rel.parts[0].endswith('-'+p)]
+                  assert len(matches)==1
+                  dest=matches[0]+'/'+path.name.removesuffix('-'+kind+'.png')+'.png'
+                  assert dest not in mapped
+                  mapped[dest]=path
+              assert set(mapped)==targets
+              found[kind]=mapped
+          actual_hashes={p:sha(f) for p,f in found['actual'].items()}
+          expected_hashes={p:sha(f) for p,f in found['expected'].items()}
+          assert digest(actual_hashes)=='46f13086f948f2e1fbfaf0e7d88e6701b5200cdbf84df5f972840102735b280c'
+          assert digest(expected_hashes)=='7eb0abec0c066508d03d7e1809aa3e4b8d041f8f16435c1275046d4b4dc14ca0'
+          assert all(old[p]==expected_hashes[p] for p in targets)
+          report=json.loads((src/'results.json').read_text())
+          assert not report['errors']
+          stats=report['stats']
+          assert (stats['expected'],stats['unexpected'],stats['skipped'],stats['flaky'])==(144,60,0,0)
+          for p in targets:
+              assert found['actual'][p].read_bytes()[:8]==b'\x89PNG\r\n\x1a\n'
+              shutil.copyfile(found['actual'][p],root/p)
+          new={p:sha(root/p) for p in paths}
+          assert {p for p in paths if new[p]!=old[p]}==targets
+          assert all(new[p]==actual_hashes[p] for p in targets)
+          full_digest=digest(new)
+          record='e2e/visual/review-v112.md'
+          manifest={'reviewedBy':'Responsável do projeto: aprovação expressa em conversa de 04/12/2026; revisão assistida por ChatGPT','sourceCommit':'a1691147cc3b2c87f69a44c968f61490af4686e5','sourceRunId':47410522285,'sourceArtifactId':15881164850,'reviewDate':'2026-12-04','imageCount':204,'manifestSha256':full_digest,'reviewRecord':record,'previousManifestSha256':previous['manifestSha256'],'changedImageCount':60,'reviewedSubsetSha256':digest(actual_hashes)}
+          manifest_path.write_text(json.dumps(manifest,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+          policy['approvedBaselineManifestSha256']=full_digest
+          policy_path.write_text(json.dumps(policy,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+          pathlib.Path(record).write_text('# Revisão visual V1.12 — 04/12/2026\n\nAprovação expressa do responsável (\"aprovadas\") após entrega do comparativo HTML das 60 divergências. Origem: run 47410522285, artefato 15881164850, SHA a1691147cc3b2c87f69a44c968f61490af4686e5. Resultado prévio: 604 funcionais, 272 acessibilidade, 48 smoke aprovados; 144/204 visuais.\n\nSomente CV-CAD-001..008 (texto informativo), CV-GRP-008..010 (ranking e avisos), CV-HOM-006..008 (notificações e lista), CV-LOG-006 (destinos corrigidos) nos quatro ambientes. 60 imagens substituídas e 144 preservadas byte a byte. Comparador, tolerância e cobertura existentes intactos. Não equivale a homologação manual ou autorização de publicação. A Agenda ainda requer novas candidatas visuais próprias e aprovação separada.\n\nDigest anterior: '+previous['manifestSha256']+'\n\nDigest das 60 candidatas: '+digest(actual_hashes)+'\n\nDigest integral atualizado: '+full_digest+'\n',encoding='utf-8')
+          print('204 referências íntegras; 60 aprovadas substituídas; 144 preservadas; SHA256 '+full_digest)
+          PY
+          node e2e/quality/verify.mjs --baseline
+          node e2e/quality/verify.mjs --self-test
+      - name: Registrar somente referencias e politica aprovadas
+        run: |
+          set -euo pipefail
+          test "$(git ls-remote origin refs/heads/feature/agenda-checkin | cut -f1)" = "$GITHUB_SHA"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add e2e/visual-baselines e2e/quality/policy.json e2e/visual/review-v112.md
+          git commit -m "test(visual): promove 60 referencias V1.12 aprovadas pelo responsavel"
+          git push origin HEAD:refs/heads/feature/agenda-checkin
+          git rev-parse HEAD | tee -a "$GITHUB_STEP_SUMMARY"

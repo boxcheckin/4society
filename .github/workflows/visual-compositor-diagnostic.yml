@@ -1,0 +1,79 @@
+name: 4Society - Diagnostico compositor Chromium
+on:
+  push:
+    branches: [feature/agenda-checkin]
+    paths: ['.github/workflows/visual-compositor-diagnostic.yml']
+permissions:
+  contents: read
+jobs:
+  experiment:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        mode: [control, compositor, grayscale-probe]
+    env:
+      MODE: ${{ matrix.mode }}
+      VISUAL_CANDIDATES: '0'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-audit --no-fund
+      - run: npx playwright install --with-deps chromium
+      - run: node e2e/quality/verify.mjs --baseline
+      - name: Configuracao isolada, mesmas referencias e tolerancia
+        run: |
+          cat > playwright.compositor-diagnostic.config.ts <<'EOF'
+          import {defineConfig} from '@playwright/test';
+          import visual from './playwright.visual.config';
+          const mode=process.env.MODE;
+          const args=mode==='compositor'?['--run-all-compositor-stages-before-draw','--disable-threaded-scrolling']:mode==='grayscale-probe'?['--disable-lcd-text']:[];
+          export default defineConfig({
+            ...visual,
+            projects:visual.projects!.filter(p=>['desktop-chromium','android-chromium'].includes(p.name!)).map(p=>({...p,use:{...p.use,launchOptions:{...p.use?.launchOptions,args:[...(p.use?.launchOptions?.args??[]),...args]}}})),
+            updateSnapshots:'none',
+            reporter:[['list'],['json',{outputFile:'diagnostic/results.json'}]],
+          });
+          EOF
+      - name: Comparar estados afetados em paralelo, sem retries
+        run: |
+          mkdir -p diagnostic
+          set +e
+          npx playwright test --config=playwright.compositor-diagnostic.config.ts --project=desktop-chromium --grep='CV-AGE-00[79]|CV-AGE-01[023]' --repeat-each=20 --workers=2 --retries=0 --update-snapshots=none --output=diagnostic/desktop > diagnostic/desktop.log 2>&1
+          desktop=$?
+          cp diagnostic/results.json diagnostic/desktop.json
+          npx playwright test --config=playwright.compositor-diagnostic.config.ts --project=android-chromium --grep='CV-PER-003' --repeat-each=30 --workers=1 --retries=0 --update-snapshots=none --output=diagnostic/android > diagnostic/android.log 2>&1
+          android=$?
+          cp diagnostic/results.json diagnostic/android.json
+          echo "desktop=$desktop android=$android" | tee diagnostic/status.txt
+          # Status do experimento, não aprovação automática.
+          python3 - <<'PY'
+          import json,pathlib
+          for group,total in [('desktop',100),('android',30)]:
+              report=json.loads(pathlib.Path(f'diagnostic/{group}.json').read_text())
+              stats=report['stats']
+              print(group,stats)
+              assert not report['errors'] and stats['expected']+stats['unexpected']==total and not stats['skipped'] and not stats['flaky']
+          PY
+      - name: Garantir que nenhuma referencia foi alterada
+        if: always()
+        run: |
+          git diff --exit-code -- e2e/visual-baselines e2e/quality/policy.json
+          test -z "$(git status --porcelain -- e2e/visual-baselines e2e/quality/policy.json)"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: compositor-diagnostic-${{ matrix.mode }}
+          path: |
+            diagnostic/*.json
+            diagnostic/*.log
+            diagnostic/status.txt
+            diagnostic/**/*-actual.png
+            diagnostic/**/*-expected.png
+            diagnostic/**/*-diff.png
+          retention-days: 14

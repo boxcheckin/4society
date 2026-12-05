@@ -49,7 +49,7 @@ test.describe('grupos | requisitos 06',()=>{
   // Abrir Agenda da Confraria; consultar lista. Resultado esperado: Modal com 14 jogadores confirmados.
   test("CT-GRP-010 | Lista de presença no grupo",async({page})=>{
     const h=new HomePage(page); await h.open("#grupos");
-    await h.group(); await h.groupTab('Agenda'); await h.roster(); await expect(h.body.locator('.roster-row')).toHaveCount(14);
+    await h.group(); await h.groupTab('Agenda'); await h.roster(); await expect(h.body.locator('[data-roster-block="confirmed"] .roster-row')).toHaveCount(14);
   });
   // Comparar seletores de categoria nos dois grupos. Resultado esperado: Confraria possui quatro categorias e Resenha duas.
   test("CT-GRP-011 | Ranking configurável por grupo",async({page})=>{

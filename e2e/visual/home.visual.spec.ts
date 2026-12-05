@@ -42,7 +42,7 @@ test.describe("Home do jogador",()=>{
   });
   test("CV-HOM-008 | Modal lista de presença",async({page})=>{
     const h=new HomePage(page); await page.clock.setFixedTime(dataReferencia); await h.open("");
-    await h.roster(); await expect(h.body.locator('.roster-row')).toHaveCount(14);
+    await h.roster(); await expect(h.body.locator('[data-roster-block="confirmed"] .roster-row')).toHaveCount(14);
     await captureVisual(page,"CV-HOM-008-lista-presenca.png",false);
   });
   test("CV-HOM-009 | Candidatura e pagamento pendentes",async({page})=>{

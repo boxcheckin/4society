@@ -148,3 +148,5 @@ test.describe('Cadastro | requisitos 03',()=>{
     await expect(cad.campo('finish')).toBeDisabled();
   });
 });
+
+test('CT-CAD-031 | Cadastro integrado à Home sem papel administrativo',async({page})=>{const c=new CadastroPage(page);await c.open();await c.privacidade();await c.campo('terms').check();await c.campo('finish').click();await c.campo('go-home').click();await c.campo('open-integrated-home').click();await expect(page).toHaveURL(/home\.html\?entry=registered/);await expect(page.locator('#greeting')).toContainText(jogador.apelido);await expect(page.locator('#tabs')).toBeHidden();});
