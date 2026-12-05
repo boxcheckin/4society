@@ -1,5 +1,5 @@
 import { spawnSync } from 'node:child_process';
-import { existsSync,readFileSync } from 'node:fs';
+import { existsSync,readFileSync,mkdirSync,rmSync,readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { createHash } from 'node:crypto';
 const mode=process.argv[2];
@@ -20,5 +20,33 @@ if(!candidates){
   const digest=hash(paths.map(p=>hash(readFileSync(join(root,p)))+'  '+p+'\n').join(''));
   if(manifest.imageCount!==paths.length||manifest.manifestSha256!==digest){console.error('Referências não correspondem ao manifesto de aprovação.');process.exit(1)}
 }
-const result=spawnSync(process.execPath,['node_modules/@playwright/test/cli.js','test','--config=playwright.visual.config.ts',candidates?'--update-snapshots=all':'--update-snapshots=none'],{stdio:'inherit',env:{...process.env,VISUAL_CANDIDATES:candidates?'1':'0'}});
-process.exit(result.status??1);
+const cli='node_modules/@playwright/test/cli.js';
+const config='playwright.visual.config.ts';
+const env={...process.env,VISUAL_CANDIDATES:candidates?'1':'0'};
+const run=(args,extraEnv={})=>spawnSync(process.execPath,[cli,...args],{stdio:'inherit',env:{...env,...extraEnv}}).status??1;
+if(candidates)process.exit(run(['test','--config='+config,'--update-snapshots=all']));
+// Separar somente o cenário Android CV-PER-003: em 120 execuções isoladas
+// não houve divergências, enquanto a concorrência produziu 13 falhas.
+const root='visual-results';
+rmSync(root,{recursive:true,force:true});
+const blobs=join(root,'blobs');
+mkdirSync(blobs,{recursive:true});
+const groups=[
+  {name:'other-browsers',args:['--project=desktop-chromium','--project=desktop-firefox','--project=iphone-webkit']},
+  {name:'android-parallel',args:['--project=android-chromium','--grep-invert=CV-PER-003']},
+  {name:'android-isolated',args:['--project=android-chromium','--grep=CV-PER-003','--workers=1']}
+];
+let failed=false;
+for(const group of groups){
+  console.log('Visual group:',group.name);
+  const status=run(['test','--config='+config,'--update-snapshots=none','--retries=0','--reporter=list,blob','--output='+join(root,group.name),...group.args],{PLAYWRIGHT_BLOB_OUTPUT_FILE:join(blobs,group.name+'.zip')});
+  if(status!==0)failed=true;
+}
+if(readdirSync(blobs).filter(n=>n.endsWith('.zip')).length!==groups.length){
+  console.error('Relatórios visuais incompletos');process.exit(1);
+}
+const merged=run(['merge-reports','--config='+config,blobs]);
+if(merged!==0)failed=true;
+// Exigir os 204 resultados únicos, sem skips, retries ou falhas.
+const verified=spawnSync(process.execPath,['e2e/quality/verify.mjs','visual',join(root,'results.json')],{stdio:'inherit',env}).status??1;
+process.exit(failed||verified!==0?1:0);
