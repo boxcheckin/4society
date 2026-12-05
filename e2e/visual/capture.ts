@@ -9,6 +9,33 @@ export async function captureVisual(page: Page, filename:string, fullPage=true) 
   // O toast é efêmero; seu estado é validado nos testes funcionais.
   // Não mascarar mensagens de erro, botões, texto ou regiões de negócio.
   await page.addStyleTag({content:'#toast { visibility: hidden !important; }'});
+  // Firefox: o painel sticky pode conservar a posição anterior após o blur
+  // dos campos inferiores. Confirmar a geometria no topo antes da captura.
+  if(fullPage && test.info().project.name==='desktop-firefox' && filename==='CV-CAD-003-menor-idade.png'){
+    const settled=await page.evaluate(async()=>{
+      await document.fonts.ready;
+      window.scrollTo({top:0,left:0,behavior:'instant'});
+      const hero=document.querySelector('.hero');
+      if(!hero)throw new Error('Painel lateral ausente');
+      const samples=[];
+      for(let i=0;i<5;i++){
+        await new Promise<void>(resolve=>requestAnimationFrame(()=>resolve()));
+        const r=hero.getBoundingClientRect();
+        samples.push({scrollX:window.scrollX,scrollY:window.scrollY,top:r.top,left:r.left,width:r.width,height:r.height,documentHeight:document.documentElement.scrollHeight});
+      }
+      return {samples,fonts:document.fonts.status,position:getComputedStyle(hero).position};
+    });
+    await test.info().attach('firefox-cadastro-capture-stability.json',{body:JSON.stringify(settled,null,2),contentType:'application/json'});
+    expect(settled.fonts).toBe('loaded');
+    expect(settled.position).toBe('sticky');
+    const last=settled.samples.slice(-3);
+    for(const sample of last){
+      expect(sample.scrollX).toBe(0);
+      expect(sample.scrollY).toBe(0);
+      expect(Math.abs(sample.top),'Painel sticky no topo').toBeLessThanOrEqual(1);
+      expect(sample).toEqual(last[0]);
+    }
+  }
   // Em Chromium móvel, o formulário longo pode deixar o rodapé fora dos tiles
   // já pintados após a navegação. Pré-pintar a região e restaurar o scroll
   // estabiliza a captura sem alterar DOM, estilos, escala ou referência.
