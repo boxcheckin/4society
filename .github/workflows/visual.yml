@@ -25,17 +25,17 @@ jobs:
         run: node e2e/quality/verify.mjs --baseline
       - name: Comparar referências sem atualização
         run: npm run test:visual
-      - name: Verificar estabilidade Android CV-PER-003 (20 execuções independentes)
+      - name: Verificar estabilidade Android CV-PER-003 (100 execuções independentes)
         env:
           VISUAL_CANDIDATES: '0'
         run: |
-          npx playwright test --config=playwright.visual.config.ts --project=android-chromium --grep='CV-PER-003' --repeat-each=20 --retries=0 --workers=2 --update-snapshots=none --output=visual-stability-results --reporter=list
-      - name: Diagnostico Android CV-PER-003 (20 execucoes sequenciais)
+          npx playwright test --config=playwright.visual.config.ts --project=android-chromium --grep='CV-PER-003' --repeat-each=100 --retries=0 --workers=2 --update-snapshots=none --output=visual-stability-results --reporter=list
+      - name: Diagnostico Android CV-PER-003 (100 execucoes sequenciais)
         if: ${{ !cancelled() }}
         env:
           VISUAL_CANDIDATES: '0'
         run: |
-          npx playwright test --config=playwright.visual.config.ts --project=android-chromium --grep='CV-PER-003' --repeat-each=20 --retries=0 --workers=1 --update-snapshots=none --output=visual-android-sequential-results --reporter=list
+          npx playwright test --config=playwright.visual.config.ts --project=android-chromium --grep='CV-PER-003' --repeat-each=100 --retries=0 --workers=1 --update-snapshots=none --output=visual-android-sequential-results --reporter=list
       - name: Verificar estabilidade Firefox CV-CAD-003 (10 execuções independentes)
         if: ${{ !cancelled() }}
         env:
