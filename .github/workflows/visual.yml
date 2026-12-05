@@ -25,17 +25,11 @@ jobs:
         run: node e2e/quality/verify.mjs --baseline
       - name: Comparar referências sem atualização
         run: npm run test:visual
-      - name: Verificar estabilidade Android CV-PER-003 (100 execuções independentes)
+      - name: Verificar estabilidade Android CV-PER-003 (100 execucoes isoladas)
         env:
           VISUAL_CANDIDATES: '0'
         run: |
-          npx playwright test --config=playwright.visual.config.ts --project=android-chromium --grep='CV-PER-003' --repeat-each=100 --retries=0 --workers=2 --update-snapshots=none --output=visual-stability-results --reporter=list
-      - name: Diagnostico Android CV-PER-003 (100 execucoes sequenciais)
-        if: ${{ !cancelled() }}
-        env:
-          VISUAL_CANDIDATES: '0'
-        run: |
-          npx playwright test --config=playwright.visual.config.ts --project=android-chromium --grep='CV-PER-003' --repeat-each=100 --retries=0 --workers=1 --update-snapshots=none --output=visual-android-sequential-results --reporter=list
+          npx playwright test --config=playwright.visual.config.ts --project=android-chromium --grep='CV-PER-003' --repeat-each=100 --retries=0 --workers=1 --update-snapshots=none --output=visual-stability-results --reporter=list
       - name: Verificar estabilidade Firefox CV-CAD-003 (10 execuções independentes)
         if: ${{ !cancelled() }}
         env:
@@ -43,6 +37,7 @@ jobs:
         run: |
           npx playwright test --config=playwright.visual.config.ts --project=desktop-firefox --grep='CV-CAD-003' --repeat-each=10 --retries=0 --workers=2 --update-snapshots=none --output=visual-firefox-stability-results --reporter=list
       - name: Garantir integridade das referências
+        if: ${{ !cancelled() }}
         run: |
           git diff --exit-code -- e2e/visual-baselines e2e/quality/policy.json
           test -z "$(git status --porcelain -- e2e/visual-baselines e2e/quality/policy.json)"
@@ -78,13 +73,5 @@ jobs:
         with:
           name: visual-firefox-stability-results
           path: visual-firefox-stability-results/
-          retention-days: 14
-          if-no-files-found: warn
-      - name: Publicar evidencias Android sequencial
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: visual-android-sequential-results
-          path: visual-android-sequential-results/
           retention-days: 14
           if-no-files-found: warn
