@@ -1,0 +1,101 @@
+name: 4Society - Diagnostico pintura serial
+on:
+  push:
+    branches: [feature/agenda-checkin]
+    paths: ['.github/workflows/visual-paint-diagnostic.yml']
+permissions:
+  contents: read
+jobs:
+  experiment:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix:
+        mode: [serial-original, serial-paint, parallel-paint]
+    env:
+      MODE: ${{ matrix.mode }}
+      VISUAL_CANDIDATES: '0'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm ci --no-audit --no-fund
+      - run: npx playwright install --with-deps chromium
+      - run: node e2e/quality/verify.mjs --baseline
+      - name: Preparar experimento temporario sem alterar referencias
+        run: |
+          python3 - <<'PY'
+          import os,pathlib
+          if os.environ['MODE']=='serial-original':exit()
+          p=pathlib.Path('e2e/visual/capture.ts')
+          s=p.read_text()
+          anchor='  await expect(page).toHaveScreenshot(filename,'
+          assert s.count(anchor)==1
+          preparation="""  // Diagnóstico: aguardar frames reais, sem mudar estilo ou conteúdo.
+            if(test.info().project.name==='desktop-chromium' && /^CV-AGE-/.test(filename) && !fullPage){
+              const samples=await page.evaluate(async()=>{
+                const el=document.querySelector('.sidefoot');
+                if(!el)throw new Error('Rodapé ausente');
+                await document.fonts.ready;
+                const range=document.createRange();range.selectNodeContents(el);
+                const samples=[];
+                for(let i=0;i<12;i++){
+                  await new Promise<void>(r=>requestAnimationFrame(()=>r()));
+                  const rect=el.getBoundingClientRect();
+                  samples.push(JSON.stringify({x:rect.x,y:rect.y,w:rect.width,h:rect.height,scrollX,scrollY,rects:Array.from(range.getClientRects(),r=>[r.x,r.y,r.width,r.height])}));
+                }
+                return samples;
+              });
+              expect(samples.slice(-5).every(s=>s===samples.at(-1)),'Geometria estável antes da captura').toBe(true);
+            }
+          """
+          p.write_text(s.replace(anchor,preparation+anchor))
+          PY
+      - name: Comparar com as referencias vigentes
+        run: |
+          mkdir -p diagnostic
+          workers=1
+          if [ "$MODE" = parallel-paint ]; then workers=2; fi
+          set +e
+          npx playwright test --config=playwright.visual.config.ts --project=desktop-chromium --grep='CV-AGE-00[79]|CV-AGE-01[023]' --repeat-each=20 --workers="$workers" --retries=0 --update-snapshots=none --output=diagnostic/desktop --reporter=list,json > diagnostic/desktop.log 2>&1
+          desktop=$?
+          npx playwright test --config=playwright.visual.config.ts --project=android-chromium --grep='CV-PER-003' --repeat-each=100 --workers=1 --retries=0 --update-snapshots=none --output=diagnostic/android --reporter=list,json > diagnostic/android.log 2>&1
+          android=$?
+          echo "desktop=$desktop android=$android" | tee diagnostic/status.txt
+          python3 - <<'PY'
+          import pathlib,json
+          for group,total in [('desktop',100),('android',100)]:
+              t=pathlib.Path(f'diagnostic/{group}.log').read_text()
+              decoder=json.JSONDecoder()
+              report=None
+              for i in range(len(t)):
+                  if t[i]=='{' and t[i:i+30].find('"config"')!=-1:
+                      try:
+                          candidate,_=decoder.raw_decode(t[i:])
+                          if 'stats' in candidate:report=candidate
+                      except ValueError:pass
+              assert report is not None, 'Relatório ausente'
+              stats=report['stats']
+              print(group,stats)
+              assert not report['errors'] and stats['expected']+stats['unexpected']==total and not stats['skipped'] and not stats['flaky']
+              pathlib.Path(f'diagnostic/{group}.json').write_text(json.dumps(report))
+          PY
+      - name: Garantir integridade
+        if: always()
+        run: |
+          git diff --exit-code -- e2e/visual-baselines e2e/quality/policy.json
+          test -z "$(git status --porcelain -- e2e/visual-baselines e2e/quality/policy.json)"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: paint-diagnostic-${{ matrix.mode }}
+          path: |
+            diagnostic/*.json
+            diagnostic/*.log
+            diagnostic/status.txt
+            diagnostic/**/*-actual.png
+            diagnostic/**/*-expected.png
+            diagnostic/**/*-diff.png
+          retention-days: 14
