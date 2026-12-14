@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test';
 import { HomePage } from '../pages/home.page';
-test.describe('grupos | requisitos 06',()=>{
+test.describe('grupos | requisitos 05',()=>{
   // Abrir Meus grupos. Resultado esperado: Dois cards, proprietário e administrador, número de jogadores.
   test("CT-GRP-001 | Listagem, papéis e dados dos grupos",async({page})=>{
     const h=new HomePage(page); await h.open("#grupos");
