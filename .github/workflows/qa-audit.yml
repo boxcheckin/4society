@@ -1,0 +1,14 @@
+name: 4Society - Auditoria QA
+on:
+  push:
+    branches:
+      - 'qa/auditoria-requisitos-16-telas'
+permissions:
+  contents: read
+concurrency:
+  group: qa-audit-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  functional:
+    if: github.ref == 'refs/heads/qa/auditoria-requisitos-16-telas'
+    uses: ./.github/workflows/e2e.yml
