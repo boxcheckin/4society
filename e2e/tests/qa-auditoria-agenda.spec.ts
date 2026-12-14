@@ -12,7 +12,17 @@ test('QA-AUD-008 | convidante identificado junto ao nome na fila', async ({ page
   await h.body.getByRole('button', { name: 'Adicionar à lista', exact: true }).click();
   const row = h.body.locator('[data-roster-block="guests"] .roster-row').filter({ hasText: 'Amigo Auditoria' });
   await expect(row).toHaveCount(1);
-  // Known discrepancy in prototype; unexpected pass requires reviewing this marker.
-  test.fail(true, 'QA-AUD-008: current prototype renders inviter in a separate note');
-  await expect(row.locator('.roster-name')).toHaveText(/^Amigo Auditoria\s*\([^()]+\)$/);
+  const name = row.locator('.roster-name');
+  await expect(name).toHaveCount(1);
+  await expect(name).toBeVisible();
+  await expect(row).toContainText('Convidado por você');
+  // Only the exact formatting discrepancy is expected to fail; setup and functional assertions remain mandatory.
+  const actual = (await name.innerText()).trim();
+  const expected = /^Amigo Auditoria\s*\([^()]+\)$/;
+  if (!expected.test(actual)) {
+    expect(actual).toBe('Amigo Auditoria');
+    test.info().annotations.push({ type: 'known-discrepancy', description: 'QA-AUD-008: inviter rendered separately' });
+  } else {
+    throw new Error('QA-AUD-008: formatting now matches; remove temporary discrepancy allowance');
+  }
 });
