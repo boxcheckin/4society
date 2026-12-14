@@ -15,7 +15,7 @@ function fixtureAge() {
   return d.getUTCFullYear() - year - Number(d.getUTCMonth()+1 < month || (d.getUTCMonth()+1 === month && d.getUTCDate() < day));
 }
 
-test.describe('Cadastro | requisitos 03',()=>{
+test.describe('Cadastro | requisitos 01',()=>{
   test.beforeEach(async({page})=>{await new CadastroPage(page).open()});
   test('CT-CAD-001 @smoke | cadastro completo com aceite',async({page})=>{
     const cad=new CadastroPage(page);
