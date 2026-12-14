@@ -12,3 +12,30 @@ jobs:
   functional:
     if: github.ref == 'refs/heads/qa/auditoria-requisitos-16-telas'
     uses: ./.github/workflows/e2e.yml
+  visual:
+    if: github.ref == 'refs/heads/qa/auditoria-requisitos-16-telas'
+    uses: ./.github/workflows/visual.yml
+  accessibility:
+    if: github.ref == 'refs/heads/qa/auditoria-requisitos-16-telas'
+    uses: ./.github/workflows/a11y.yml
+  smoke-preview:
+    if: github.ref == 'refs/heads/qa/auditoria-requisitos-16-telas'
+    uses: ./.github/workflows/smoke.yml
+    with:
+      target: preview
+  gate:
+    if: always() && github.ref == 'refs/heads/qa/auditoria-requisitos-16-telas'
+    needs: [functional, visual, accessibility, smoke-preview]
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Require all audit suites
+        env:
+          FUNCTIONAL: ${{ needs.functional.result }}
+          VISUAL: ${{ needs.visual.result }}
+          ACCESSIBILITY: ${{ needs.accessibility.result }}
+          SMOKE: ${{ needs.smoke-preview.result }}
+        run: |
+          test "$FUNCTIONAL" = success
+          test "$VISUAL" = success
+          test "$ACCESSIBILITY" = success
+          test "$SMOKE" = success
