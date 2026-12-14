@@ -6,7 +6,7 @@
 "QA-AUD-005";"04";"Perfil";"Dados pessoais e visibilidade";"Alterar nascimento duas vezes, e-mail e telefone";"Limitar nascimento; exigir confirmação dos contatos";"CT-PER-007/009/010/013";"parcial"
 "QA-AUD-006";"05";"Meus grupos";"Saída e retorno";"Sair e solicitar retorno";"Preservar histórico; exigir novo aceite";"CT-GRP-016/017";"existente"
 "QA-AUD-007";"06";"Agenda";"Três filas e promoção";"Avançar prioridade para geral";"Promover membros e ocultar bloco vazio; convidados aguardam fase autorizada";"CT-AGE-023/025/027";"existente"
-"QA-AUD-008";"06";"Agenda";"Nome do convidante";"Adicionar convidado direto";"Mostrar nome do jogador convidante entre parênteses na lista de convidados";"CT-AGE-055";"correção em QA; validação pendente"
+"QA-AUD-008";"06";"Agenda";"Nome do convidante";"Adicionar convidado direto";"Mostrar nome do jogador convidante entre parênteses na lista de convidados";"CT-AGE-055";"funcional aprovado QA #6 e #7; visual CV-AGE-011 em investigação QA #8"
 "QA-AUD-009";"06";"Agenda";"Concorrência de última vaga";"Dois clientes disputam única vaga";"Somente um confirma; sem saldo ou reserva duplicados";"";"backend pendente"
 "QA-AUD-010";"07";"Busca";"Visibilidade e filtros";"Buscar grupos privados/ocultos e peladas públicas";"Respeitar visibilidade e autorização externa independente";"";"novo"
 "QA-AUD-011";"07";"Busca";"Localização";"Negar GPS e selecionar cidade";"Busca manual funcional; filtros de vagas e modalidade";"";"novo"
