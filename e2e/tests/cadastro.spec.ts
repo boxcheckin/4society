@@ -1,6 +1,19 @@
 import { test, expect } from '@playwright/test';
 import { CadastroPage } from '../pages/cadastro.page';
-import { jogador } from '../fixtures/jogadores';
+import { jogador, dataReferencia } from '../fixtures/jogadores';
+
+// Derive boundary inputs from the same frozen clock used by CadastroPage.
+function referenceBirth(yearOffset: number, dayOffset = 0) {
+  const d = new Date(dataReferencia);
+  d.setUTCFullYear(d.getUTCFullYear() + yearOffset);
+  d.setUTCDate(d.getUTCDate() + dayOffset);
+  return d.toISOString().slice(0,10).split('-').reverse().join('/');
+}
+function fixtureAge() {
+  const [day, month, year] = jogador.nascimento.split('/').map(Number);
+  const d = dataReferencia;
+  return d.getUTCFullYear() - year - Number(d.getUTCMonth()+1 < month || (d.getUTCMonth()+1 === month && d.getUTCDate() < day));
+}
 
 test.describe('Cadastro | requisitos 03',()=>{
   test.beforeEach(async({page})=>{await new CadastroPage(page).open()});
@@ -26,18 +39,18 @@ test.describe('Cadastro | requisitos 03',()=>{
   });
   test('CT-CAD-003 | menor de 18 anos por um dia',async({page})=>{
     const cad=new CadastroPage(page);
-    await cad.pessoais({birth:'03/12/2008'});
+    await cad.pessoais({birth:referenceBirth(-18,1)});
     await expect(cad.erro('birth')).toContainText('18 anos completos');
     await cad.continuar();
     await expect(cad.campo('step0')).toBeVisible();
   });
   test('CT-CAD-004 | exatamente 18 anos',async({page})=>{
     const cad=new CadastroPage(page);
-    await cad.pessoais({birth:'02/12/2008'});
+    await cad.pessoais({birth:referenceBirth(-18)});
     await cad.continuar();
     await expect(cad.campo('step1')).toBeVisible();
   });
-  for(const [id,date,message] of [['005','32/05/1987','Dia inválido'],['006','18/13/1987','Mês inválido'],['007','29/02/2001','28 dias'],['008','01/01/1899','Ano inválido'],['009','03/12/2026','futuro']]){
+  for(const [id,date,message] of [['005','32/05/1987','Dia inválido'],['006','18/13/1987','Mês inválido'],['007','29/02/2001','28 dias'],['008','01/01/1899','Ano inválido'],['009',referenceBirth(0,1),'futuro']]){
     test('CT-CAD-'+id+' | data inválida '+date,async({page})=>{
       const cad=new CadastroPage(page);
       await cad.preencherCampo('birth',date);
@@ -125,7 +138,7 @@ test.describe('Cadastro | requisitos 03',()=>{
     await cad.campo('showcity').check();
     await cad.campo('showage').check();
     await expect(cad.campo('preview-location')).toContainText('Teresópolis');
-    await expect(cad.campo('preview-location')).toContainText('39 anos');
+    await expect(cad.campo('preview-location')).toContainText(fixtureAge()+' anos');
     await cad.campo('showcity').uncheck();
     await cad.campo('showage').uncheck();
     await expect(cad.campo('preview-location')).toBeEmpty();
