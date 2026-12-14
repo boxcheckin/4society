@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test';
 import { HomePage } from '../pages/home.page';
 
-test('QA-AUD-008 | convidante identificado junto ao nome na fila', async ({ page }) => {
+test('CT-AGE-055 | QA-AUD-008 | convidante identificado junto ao nome na fila', async ({ page }) => {
   const h = new HomePage(page);
   await h.open('#agenda');
   await h.page.locator('#ag-demo-panel summary').click();
