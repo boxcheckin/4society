@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test';
 import { HomePage } from '../pages/home.page';
-test.describe('perfil | requisitos 05',()=>{
+test.describe('perfil | requisitos 04',()=>{
   // Abrir Perfil; verificar gráfico e atributos. Resultado esperado: Seis atributos, três critérios de convivência e gráfico acessível.
   test("CT-PER-001 | Atributos esportivos e convivência",async({page})=>{
     const h=new HomePage(page); await h.open("#perfil");
