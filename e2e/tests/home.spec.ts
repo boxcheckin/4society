@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test';
 import { HomePage } from '../pages/home.page';
-test.describe('home | requisitos 04',()=>{
+test.describe('home | requisitos 03',()=>{
   // Abrir Home; confirmar g1; abrir Agenda. Resultado esperado: 14→15 confirmados, estado confirmado e mesma contagem na Agenda.
   test("CT-HOM-001 | Confirmação de presença e sincronização com Agenda",async({page})=>{
     const h=new HomePage(page); await h.open("");
