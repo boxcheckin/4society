@@ -1,0 +1,34 @@
+# Cruzamento QA-AUD — 15/12/2026
+
+Base: ecaa2fdea45ab856ce9a288ca3aa5a84ce1adf4a; pipeline anterior 49528028286. Protótipo estático sem API real. Casos novos aguardam CI. Matrizes originais preservadas.
+
+| QA-AUD | Cobertura ou bloqueio |
+|---|---|
+| 001 | CT-CAD-003/004/010: interface. |
+| 002–003 | CT-CAD-011/012/019, CT-LOG-005/008: simulação; verificação/recuperação real pendentes. |
+| 004 | CT-HOM-009/012/013: simulação. |
+| 005 | CT-PER-007/009/010/013 + CT-AUD-001: confirmação conjunta e cancelamento. |
+| 006–008 | CT-GRP-016/017, CT-AGE-023/025/027/055; convidante em linha inferior na interface atual. |
+| 009 | Backend transacional pendente. |
+| 010–011 | Buscar é prévia; filtros e localização pendentes. |
+| 012 | CT-AGE-011/017/018/044 + CT-AUD-002: reserva simulada; aprovação externa e saldo real pendentes. |
+| 013 | CT-AGE-033/054: alerta e cancelamento; conflito ainda permite prosseguir, não cobre bloqueio requerido. |
+| 014–015 | Avaliação completa, prazo e agregação não implementados. |
+| 016 | CT-AGE-022/043: controles UI; autorização real e exportação pendentes. |
+| 017 | CT-AGE-050 + CT-AUD-005: snapshot e proteção de fila; modelos completos pendentes. |
+| 018 | Recorrência não implementada; CT-AGE-047 cobre alteração isolada. |
+| 019 | CT-AGE-042/043 + CT-AUD-004: validade, ciência e isolamento simulados. |
+| 020 | CT-GRP-022/023/024: estados simulados; pausa/encerramento administrativo pendentes. |
+| 021–030 | Times, partidas, rodízio, offline, foto e sincronização não implementados; 026 também depende de decisão. |
+| 031–033 | CT-GRP-011/012: filtros e posição; temporadas e autorização real pendentes. |
+| 034 | Rateio não implementado. |
+| 035 | CT-AGE-049 + CT-AUD-003: devolução, limite e auditoria simulados; idempotência real pendente. |
+| 036–037 | CT-AGE-048/051, CT-GRP-015: restrição/privacidade simuladas; exportação real pendente. |
+| 038–043 | Assinaturas, lotes, cobrança, cupom e concorrência não implementados; 040 também depende de decisão. |
+| 044–049 | Área Master real não implementada; CT-LOG-009 cobre entrada separada. |
+| 050 | CT-AUD-006: campos nativos da Agenda, não componente QuantityStepper completo. |
+| 051 | CT-AGE-016/CT-PER-020/CT-GRP-025 e quatro projetos; não substitui iPhone físico. |
+| 052–058 | Assinaturas/cupom/indicação/contestação/saldo não implementados; CT-AGE-020/021 cobre cancelamento/ausência da Agenda. |
+| 059–070 | Master não implementada; CT-AGE-045 e CT-PER-017 são apenas simulações de exclusão/denúncia. |
+
+CT-AUD-001 a 006 incluídos na política obrigatória, sem skips ou alteração de tolerância visual.
