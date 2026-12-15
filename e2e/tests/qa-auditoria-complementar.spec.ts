@@ -19,7 +19,7 @@ test('CT-AUD-001 | QA-AUD-005 | dois contatos exigem dois códigos; cancelar pre
  async function change(){await h.edit('p-email','auditoria@example.invalid');await h.edit('p-phone','21988887777');await h.save();await expect(h.field('p-email-code')).toBeVisible();await expect(h.field('p-phone-code')).toBeVisible();}
  await change();await h.edit('p-email-code','123456');await h.edit('p-phone-code','000000');await h.save();
  await expect(h.field('p-phone-code')).toHaveAttribute('aria-invalid','true');
- await h.profile('main');await h.profile('personal');await expect(h.field('p-email')).toHaveValue(email);await expect(h.field('p-phone')).toHaveValue(phone);
+ await h.content.locator('#profile-form').getByRole('button',{name:'Voltar',exact:true}).click();await h.profile('personal');await expect(h.field('p-email')).toHaveValue(email);await expect(h.field('p-phone')).toHaveValue(phone);
  await change();await h.edit('p-email-code','000000');await h.edit('p-phone-code','123456');await h.save();
  await expect(h.field('p-email-code')).toHaveAttribute('aria-invalid','true');
  await h.edit('p-email-code','123456');await h.save();await h.profile('personal');
