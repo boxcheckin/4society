@@ -322,8 +322,7 @@ function agGuestActions(g,p){
  const attr='data-guest="'+pe(p.guestId)+'"';
  const remove=p.invitedByMe&&(agInPhase(g)||g.ag.phase==='finished')?agBtn('Remover convidado','guest-remove',g,'secondary',attr):'';
  const invite=agGuestAdmin(g)&&!p.joined?agBtn(p.inviteCode?'Ver convite de cadastro':'ADM: convidar para o grupo','guest-invite',g,'secondary',attr):'';
- const status=p.joined?'Cadastro e ingresso simulados':p.inviteCode?'Convite gerado':'';
- return status||remove||invite?'<div class="ag-guest-actions">'+(status?'<small>'+status+'</small>':'')+remove+invite+'</div>':'';
+ return '<div class="ag-guest-actions"><small>Convidado por '+pe(p.invitedByMe?'você':p.invitedBy||'um membro')+(p.joined?' · Cadastro e ingresso simulados':p.inviteCode?' · Convite gerado':'')+'</small>'+remove+invite+'</div>';
 }
 function agGuestInvite(g,p){
  if(!agGuestAdmin(g)||!p||p.joined)return;
@@ -348,7 +347,7 @@ function agRoster(g){
  const rows=(items,kind,label,c)=>{
   const isConfirmed=kind==='confirmed',n=items.length,free=isConfirmed?agFree(g,c):0;
   if(!n&&!free)return '<p class="ag-roster-empty">Nenhum jogador '+(isConfirmed?'confirmado.':'na fila.')+'</p>';
-  const names=items.map((p,i)=>'<li class="roster-row'+(p.you?' is-you':'')+'"><span class="ag-roster-no">'+String(i+1).padStart(2,'0')+'</span>'+rosterAvatar(p)+'<div class="grow"><span class="roster-name">'+pe((p.you?profileName():p.name)+(p.guestId&&(p.invitedByMe||p.invitedBy)?' ('+(p.invitedByMe?profileName():p.invitedBy)+')':''))+'</span>'+(p.you?'<span class="roster-you">Você</span>':'')+agGuestActions(g,p)+'</div>'+(isConfirmed?'<span class="roster-check" role="img" aria-label="Presença confirmada">'+icon('check')+'</span>':'<span class="ag-queue-icon" role="img" aria-label="Aguardando vaga">'+icon('clock')+'</span>')+'</li>').join('');
+  const names=items.map((p,i)=>'<li class="roster-row'+(p.you?' is-you':'')+'"><span class="ag-roster-no">'+String(i+1).padStart(2,'0')+'</span>'+rosterAvatar(p)+'<div class="grow"><span class="roster-name">'+pe(p.you?profileName():p.name)+'</span>'+(p.you?'<span class="roster-you">Você</span>':'')+agGuestActions(g,p)+'</div>'+(isConfirmed?'<span class="roster-check" role="img" aria-label="Presença confirmada">'+icon('check')+'</span>':'<span class="ag-queue-icon" role="img" aria-label="Aguardando vaga">'+icon('clock')+'</span>')+'</li>').join('');
   const empty=free?'<li class="ag-roster-free is-free"><span class="ag-roster-no">'+String(n+agReserved(g,c)+1).padStart(2,'0')+(free>1?'–'+String(n+agReserved(g,c)+free).padStart(2,'0'):'')+'</span><div class="grow">'+free+' vaga(s) livre(s)</div></li>':'';
   return '<ul class="roster-list" role="list" aria-label="'+label+(a.keeperMax?' — '+(c==='line'?'Linha':'Goleiros'):'')+'">'+names+empty+'</ul>';
  };
