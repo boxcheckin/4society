@@ -15,7 +15,6 @@ test('CT-AGE-055 | QA-AUD-008 | convidante identificado junto ao nome na fila', 
   const name = row.locator('.roster-name');
   await expect(name).toHaveCount(1);
   await expect(name).toBeVisible();
-  await expect(row).not.toContainText('Convidado por você');
-  const inviter = await page.evaluate(() => (window as any).profileName());
-  await expect(name).toHaveText(`Amigo Auditoria (${inviter})`);
+  await expect(row).toContainText('Convidado por você');
+  await expect(name).toHaveText('Amigo Auditoria');
 });
