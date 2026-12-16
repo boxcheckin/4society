@@ -188,7 +188,10 @@
       "CT-AVA-003",
       "CT-AVA-004",
       "CT-AVA-005",
-      "CT-AVA-006"
+      "CT-AVA-006",
+      "CT-ADM-001",
+      "CT-ADM-002",
+      "CT-ADM-003"
     ],
     "visual": [
       "CV-ADM-001",
