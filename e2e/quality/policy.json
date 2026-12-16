@@ -179,7 +179,10 @@
       "CT-CAN-004",
       "CT-CAN-005",
       "CT-CAN-006",
-      "CT-CAN-007"
+      "CT-CAN-007",
+      "CT-EST-001",
+      "CT-EST-002",
+      "CT-EST-003"
     ],
     "visual": [
       "CV-ADM-001",
