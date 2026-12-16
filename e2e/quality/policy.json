@@ -172,7 +172,10 @@
       "CT-EXP-004",
       "CT-EXP-005",
       "CT-EXP-006",
-      "CT-EXP-007"
+      "CT-EXP-007",
+      "CT-CAN-001",
+      "CT-CAN-002",
+      "CT-CAN-003"
     ],
     "visual": [
       "CV-ADM-001",
