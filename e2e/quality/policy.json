@@ -165,7 +165,11 @@
       "CT-AUD-003",
       "CT-AUD-004",
       "CT-AUD-005",
-      "CT-AUD-006"
+      "CT-AUD-006",
+      "CT-EXP-001",
+      "CT-EXP-002",
+      "CT-EXP-003",
+      "CT-EXP-004"
     ],
     "visual": [
       "CV-ADM-001",
