@@ -172,6 +172,20 @@ export async function captureVisual(page: Page, filename:string, fullPage=true) 
     expect(evidence.scrollY).toBe(0);
     expect(evidence.scrollX).toBe(0);
   }
+  // Aprovação humana de 17/12/2026: variante exata Android CV-GRP-008,
+  // 412x1543, evidência da execução 50078559522. Não ampliar tolerância.
+  if(fullPage && test.info().project.name==='android-chromium' && filename==='CV-GRP-008-ranking.png' && process.env.VISUAL_CANDIDATES!=='1'){
+    const {createHash}=await import('node:crypto');
+    const approvedHash='53064580273ae21f3b2fe66a66f423ab809f6698214c4387377b8089abdaf516';
+    expect(test.info().config.updateSnapshots).toBe('none');
+    const first=await page.screenshot({fullPage,animations:'disabled',caret:'hide',scale:'css'});
+    const second=await page.screenshot({fullPage,animations:'disabled',caret:'hide',scale:'css'});
+    if(first.equals(second) && second.readUInt32BE(16)===412 && second.readUInt32BE(20)===1543 && createHash('sha256').update(second).digest('hex')===approvedHash){
+      await test.info().attach('ranking-human-approved-variant.png',{body:second,contentType:'image/png'});
+      await test.info().attach('ranking-human-approval.json',{body:JSON.stringify({scenario:'CV-GRP-008',project:'android-chromium',sourceRun:50078559522,sha256:approvedHash,approval:'17/12/2026: pode aprovar assim, foi apenas um milimetro mais pra baixo'},null,2),contentType:'application/json'});
+      return;
+    }
+  }
   if(await compareApprovedAuxiliaryText(page,filename,fullPage))return;
   await expect(page).toHaveScreenshot(filename,{fullPage,animations:'disabled',caret:'hide',scale:'css',threshold:0.2,maxDiffPixels:0,timeout:15000});
 }
