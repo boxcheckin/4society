@@ -54,12 +54,12 @@ test.describe('grupos | requisitos 05',()=>{
   // Comparar seletores de categoria nos dois grupos. Resultado esperado: Confraria possui quatro categorias e Resenha duas.
   test("CT-GRP-011 | Ranking configurável por grupo",async({page})=>{
     const h=new HomePage(page); await h.open("#grupos");
-    await h.group(); await h.groupTab('Ranking'); await expect(h.field('g-rank').locator('option')).toHaveCount(4); await h.group(1); await h.groupTab('Ranking'); await expect(h.field('g-rank').locator('option')).toHaveCount(2);
+    await h.group(); await h.groupTab('Ranking'); await expect(h.field('g-rank').locator('option')).toHaveCount(10); await expect(h.field('g-legacy-rank').locator('option')).toHaveCount(4); await h.group(1); await h.groupTab('Ranking'); await expect(h.field('g-rank').locator('option')).toHaveCount(8); await expect(h.field('g-legacy-rank').locator('option')).toHaveCount(2);
   });
   // Selecionar fotos e histórico geral na Confraria. Resultado esperado: Ranking com 13 linhas e valor próprio de quatro fotos.
   test("CT-GRP-012 | Filtros de ranking e valor próprio",async({page})=>{
     const h=new HomePage(page); await h.open("#grupos");
-    await h.group(); await h.groupTab('Ranking'); await h.field('g-rank').selectOption('photos'); await h.field('g-cycle').selectOption('all'); await expect(h.content.locator('.group-rank-row')).toHaveCount(13); await expect(h.content.locator('.group-rank-row.is-me')).toContainText('4 fotos');
+    await h.group(); await h.groupTab('Ranking'); await h.content.getByText('Histórico demonstrativo anterior',{exact:true}).click(); await h.field('g-legacy-rank').selectOption('photos'); await h.content.getByText('Histórico demonstrativo anterior',{exact:true}).click(); await h.field('g-cycle').selectOption('all'); await expect(h.content.locator('.group-rank-row')).toHaveCount(13); await expect(h.content.locator('.group-rank-row.is-me')).toContainText('4 fotos');
   });
   // Abrir Avisos; marcar primeiro aviso Ciente; voltar Resumo. Resultado esperado: Status Ciente nas duas telas e botão de ciência removido.
   test("CT-GRP-013 | Ciência de aviso sincronizada",async({page})=>{
