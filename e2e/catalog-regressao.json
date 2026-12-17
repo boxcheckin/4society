@@ -622,5 +622,37 @@
     "title": "Lembretes e quitação",
     "steps": "Executar fluxo de inadimplência.",
     "expected": "Regras e isolamento preservados; lembretes sem duplicidade."
+  },
+  {
+    "id": "CT-FIN-018",
+    "module": "financeiro",
+    "req": "14",
+    "title": "Relatório de caixa",
+    "steps": "Executar fluxo de relatório financeiro.",
+    "expected": "Valores e filtros corretos, auditoria e acesso por grupo preservados."
+  },
+  {
+    "id": "CT-FIN-019",
+    "module": "financeiro",
+    "req": "14",
+    "title": "Filtros financeiros",
+    "steps": "Executar fluxo de relatório financeiro.",
+    "expected": "Valores e filtros corretos, auditoria e acesso por grupo preservados."
+  },
+  {
+    "id": "CT-FIN-020",
+    "module": "financeiro",
+    "req": "14",
+    "title": "Auditoria persistente",
+    "steps": "Executar fluxo de relatório financeiro.",
+    "expected": "Valores e filtros corretos, auditoria e acesso por grupo preservados."
+  },
+  {
+    "id": "CT-FIN-021",
+    "module": "financeiro",
+    "req": "14",
+    "title": "Exportação CSV",
+    "steps": "Executar fluxo de relatório financeiro.",
+    "expected": "Valores e filtros corretos, auditoria e acesso por grupo preservados."
   }
 ]
