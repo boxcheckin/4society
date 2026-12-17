@@ -486,5 +486,45 @@
     "title": "Recarga com lease residual sem liberar outra aba",
     "steps": "Pausar com gol; abrir outra aba; simular lease residual na recarga; retomar.",
     "expected": "Outra aba somente leitura; mesma aba recupera controle e placar; retomada habilitada."
+  },
+  {
+    "id": "CT-FIN-001",
+    "module": "financeiro",
+    "req": "14",
+    "title": "Acesso e subabas",
+    "steps": "Executar cenário automatizado de configuração financeira.",
+    "expected": "Modelo e autorização respeitados; sem alteração de outros grupos."
+  },
+  {
+    "id": "CT-FIN-002",
+    "module": "financeiro",
+    "req": "14",
+    "title": "Cinco modelos e valores",
+    "steps": "Executar cenário automatizado de configuração financeira.",
+    "expected": "Modelo e autorização respeitados; sem alteração de outros grupos."
+  },
+  {
+    "id": "CT-FIN-003",
+    "module": "financeiro",
+    "req": "14",
+    "title": "Validação monetária",
+    "steps": "Executar cenário automatizado de configuração financeira.",
+    "expected": "Modelo e autorização respeitados; sem alteração de outros grupos."
+  },
+  {
+    "id": "CT-FIN-004",
+    "module": "financeiro",
+    "req": "14",
+    "title": "Persistência e isolamento",
+    "steps": "Executar cenário automatizado de configuração financeira.",
+    "expected": "Modelo e autorização respeitados; sem alteração de outros grupos."
+  },
+  {
+    "id": "CT-FIN-005",
+    "module": "financeiro",
+    "req": "14",
+    "title": "Permissão e responsividade",
+    "steps": "Executar cenário automatizado de configuração financeira.",
+    "expected": "Modelo e autorização respeitados; sem alteração de outros grupos."
   }
 ]

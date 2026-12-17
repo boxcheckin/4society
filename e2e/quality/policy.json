@@ -226,7 +226,12 @@
       "CT-RAN-003",
       "CT-RAN-004",
       "CT-RAN-005",
-      "CT-RAN-006"
+      "CT-RAN-006",
+      "CT-FIN-001",
+      "CT-FIN-002",
+      "CT-FIN-003",
+      "CT-FIN-004",
+      "CT-FIN-005"
     ],
     "visual": [
       "CV-ADM-001",
