@@ -590,5 +590,37 @@
     "title": "Recorrências e comprovantes",
     "steps": "Executar fluxo de movimentação financeira.",
     "expected": "Saldo, limites e histórico preservados; sem duplicidade."
+  },
+  {
+    "id": "CT-FIN-014",
+    "module": "financeiro",
+    "req": "14",
+    "title": "Políticas e tolerância monetária",
+    "steps": "Executar fluxo de inadimplência.",
+    "expected": "Regras e isolamento preservados; lembretes sem duplicidade."
+  },
+  {
+    "id": "CT-FIN-015",
+    "module": "financeiro",
+    "req": "14",
+    "title": "Tolerância por prazo",
+    "steps": "Executar fluxo de inadimplência.",
+    "expected": "Regras e isolamento preservados; lembretes sem duplicidade."
+  },
+  {
+    "id": "CT-FIN-016",
+    "module": "financeiro",
+    "req": "14",
+    "title": "Liberação excepcional",
+    "steps": "Executar fluxo de inadimplência.",
+    "expected": "Regras e isolamento preservados; lembretes sem duplicidade."
+  },
+  {
+    "id": "CT-FIN-017",
+    "module": "financeiro",
+    "req": "14",
+    "title": "Lembretes e quitação",
+    "steps": "Executar fluxo de inadimplência.",
+    "expected": "Regras e isolamento preservados; lembretes sem duplicidade."
   }
 ]
