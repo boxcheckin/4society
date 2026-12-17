@@ -654,5 +654,21 @@
     "title": "Exportação CSV",
     "steps": "Executar fluxo de relatório financeiro.",
     "expected": "Valores e filtros corretos, auditoria e acesso por grupo preservados."
+  },
+  {
+    "id": "CT-FIN-022",
+    "module": "financeiro",
+    "req": "14",
+    "title": "Ciclo integrado de caixa",
+    "steps": "Cobrar, pagar parcialmente, usar crédito, reembolsar, registrar despesa e recarregar.",
+    "expected": "Saldo de R$ 70, sem dívida ou crédito residual; outro grupo intacto."
+  },
+  {
+    "id": "CT-FIN-023",
+    "module": "financeiro",
+    "req": "14",
+    "title": "Navegação e responsividade",
+    "steps": "Abrir as quatro subabas financeiras.",
+    "expected": "Aba ativa identificada e sem overflow horizontal."
   }
 ]
