@@ -25,9 +25,9 @@ test.describe("Área administrativa",()=>{
     await h.nav('Agenda'); await expect(h.content).toContainText('Prévia de navegação');
     await captureVisual(page,"CV-ADM-004-agenda-admin.png",true);
   });
-  test("CV-ADM-005 | Gestão administrativa (prévia)",async({page})=>{
+  test("CV-ADM-005 | Gestão administrativa de candidaturas",async({page})=>{
     const h=new HomePage(page); await page.clock.setFixedTime(dataReferencia); await h.open(""); await h.mode('Admin');
-    await h.nav('Gestão'); await expect(h.content).toContainText('Prévia de navegação');
+    await h.nav('Gestão'); await expect(h.content.getByRole('heading',{name:'Candidaturas externas',exact:true})).toBeVisible(); await expect(h.field('ca-event')).toBeVisible();
     await captureVisual(page,"CV-ADM-005-gestao-admin.png",true);
   });
 });
