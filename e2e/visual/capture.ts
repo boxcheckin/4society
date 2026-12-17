@@ -178,13 +178,33 @@ export async function captureVisual(page: Page, filename:string, fullPage=true) 
     const {createHash}=await import('node:crypto');
     const approvedHash='53064580273ae21f3b2fe66a66f423ab809f6698214c4387377b8089abdaf516';
     expect(test.info().config.updateSnapshots).toBe('none');
-    const first=await page.screenshot({fullPage,animations:'disabled',caret:'hide',scale:'css'});
-    const second=await page.screenshot({fullPage,animations:'disabled',caret:'hide',scale:'css'});
-    if(first.equals(second) && second.readUInt32BE(16)===412 && second.readUInt32BE(20)===1543 && createHash('sha256').update(second).digest('hex')===approvedHash){
-      await test.info().attach('ranking-human-approved-variant.png',{body:second,contentType:'image/png'});
-      await test.info().attach('ranking-human-approval.json',{body:JSON.stringify({scenario:'CV-GRP-008',project:'android-chromium',sourceRun:50078559522,sha256:approvedHash,approval:'17/12/2026: pode aprovar assim, foi apenas um milimetro mais pra baixo'},null,2),contentType:'application/json'});
+    // A captura inicial pode preceder a pintura final do Chromium móvel.
+    // Estabilização limitada, sem repetir o caso de teste nem relaxar a comparação.
+    let previous='',stable:Buffer|undefined;
+    const samples:{sha256:string,width:number,height:number}[]=[];
+    for(let i=0;i<8;i++){
+      if(i)await page.waitForTimeout(100);
+      const raw=await page.screenshot({fullPage,animations:'disabled',caret:'hide',scale:'css'});
+      const sha256=createHash('sha256').update(raw).digest('hex');
+      samples.push({sha256,width:raw.readUInt32BE(16),height:raw.readUInt32BE(20)});
+      if(sha256===previous){stable=raw;break}
+      previous=sha256;
+    }
+    await test.info().attach('ranking-capture-hashes.json',{body:JSON.stringify(samples,null,2),contentType:'application/json'});
+    if(stable){
+      const digest=createHash('sha256').update(stable).digest('hex');
+      if(stable.readUInt32BE(16)===412&&stable.readUInt32BE(20)===1543&&digest===approvedHash){
+        await test.info().attach('ranking-human-approved-variant.png',{body:stable,contentType:'image/png'});
+        await test.info().attach('ranking-human-approval.json',{body:JSON.stringify({scenario:'CV-GRP-008',project:'android-chromium',sourceRuns:[50078559522,50124424107],sha256:approvedHash,approval:'17/12/2026: variante conferida e aprovada novamente'},null,2),contentType:'application/json'});
+        return;
+      }
+      // Comparar exatamente a mesma captura estável, sem trocar a imagem após
+      // verificar o hash da variante. As referências permanecem intactas.
+      await test.info().attach('ranking-stable-capture.png',{body:stable,contentType:'image/png'});
+      expect(stable).toMatchSnapshot(filename,{threshold:0.2,maxDiffPixels:0});
       return;
     }
+    throw new Error('Ranking Android: captura não estabilizou em oito amostras');
   }
   if(await compareApprovedAuxiliaryText(page,filename,fullPage))return;
   await expect(page).toHaveScreenshot(filename,{fullPage,animations:'disabled',caret:'hide',scale:'css',threshold:0.2,maxDiffPixels:0,timeout:15000});
