@@ -526,5 +526,37 @@
     "title": "Permissão e responsividade",
     "steps": "Executar cenário automatizado de configuração financeira.",
     "expected": "Modelo e autorização respeitados; sem alteração de outros grupos."
+  },
+  {
+    "id": "CT-FIN-006",
+    "module": "financeiro",
+    "req": "14",
+    "title": "Lote e isenção",
+    "steps": "Executar fluxo financeiro correspondente.",
+    "expected": "Valores em centavos e estados corretos, sem duplicidade."
+  },
+  {
+    "id": "CT-FIN-007",
+    "module": "financeiro",
+    "req": "14",
+    "title": "Rateio exato",
+    "steps": "Executar fluxo financeiro correspondente.",
+    "expected": "Valores em centavos e estados corretos, sem duplicidade."
+  },
+  {
+    "id": "CT-FIN-008",
+    "module": "financeiro",
+    "req": "14",
+    "title": "Pagamento parcial e integral",
+    "steps": "Executar fluxo financeiro correspondente.",
+    "expected": "Valores em centavos e estados corretos, sem duplicidade."
+  },
+  {
+    "id": "CT-FIN-009",
+    "module": "financeiro",
+    "req": "14",
+    "title": "Mensalidade e confirmação em lote",
+    "steps": "Executar fluxo financeiro correspondente.",
+    "expected": "Valores em centavos e estados corretos, sem duplicidade."
   }
 ]
