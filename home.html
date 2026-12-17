@@ -779,9 +779,12 @@ else if(z.extra==='sub'){mtSubDialog(c);return}
 else if(z.extra==='sub-confirm'){let row;try{row=JSON.parse($('extra-out').value)}catch{return}if(!mtApplySub(c,row[0],row[1],$('extra-in').value)){toast('Selecione uma substituição válida.');return}close()}else return;render()});
 /* Checkpoint local, lease cooperativa de aba e cache do HTML autocontido. */
 const mtStorePrefix='4society.qa.partidas.v1.',mtOwner=String(crypto.randomUUID?.()||Math.random()),mtLeaseMs=15000;
+// Uma recarga da mesma aba pode recuperar exclusivamente o lease do documento anterior.
+// Uma navegação nova (inclusive aba duplicada com sessionStorage copiado) não herda o controle.
+let mtPreviousOwner=null;try{const k=mtStorePrefix+'document-owner';if(performance.getEntriesByType('navigation')[0]?.type==='reload')mtPreviousOwner=sessionStorage.getItem(k);sessionStorage.setItem(k,mtOwner)}catch{}
 let mtStorageError=false,mtCacheReady=false;
 function mtLockKey(id){return mtStorePrefix+'lock.'+id}
-function mtOwns(id){try{const x=JSON.parse(localStorage.getItem(mtLockKey(id))||'null');return !x||x.owner===mtOwner||x.until<Date.now()}catch{return true}}
+function mtOwns(id){try{const x=JSON.parse(localStorage.getItem(mtLockKey(id))||'null');return !x||x.owner===mtOwner||Boolean(mtPreviousOwner&&x.owner===mtPreviousOwner)||x.until<Date.now()}catch{return true}}
 function mtLease(id){if(mode!=='Admin')return false;try{if(!mtOwns(id))return false;localStorage.setItem(mtLockKey(id),JSON.stringify({owner:mtOwner,until:Date.now()+mtLeaseMs}));return JSON.parse(localStorage.getItem(mtLockKey(id))).owner===mtOwner}catch{mtStorageError=true;return true}}
 function mtCheckpoint(){if(mode!=='Admin')return;for(const [id,d] of mtDays){if(!mtOwns(id))continue;const g=games.find(g=>g.id===id),tm=tmGames.get(id);if(!g||!tm||!mtAllowed(g)||!mtLease(id))continue;try{localStorage.setItem(mtStorePrefix+'day.'+id,JSON.stringify({day:d,tm,agenda:g.ag,group:g.group,scenario}));mtStorageError=false}catch{mtStorageError=true}}}
 function mtRecover(){if(location.hash!=='#partidas')return;for(const g of games){try{const x=JSON.parse(localStorage.getItem(mtStorePrefix+'day.'+g.id)||'null');if(!x||x.group!==g.group||x.scenario!==scenario||!gCanRead(g.group)||!x.day?.match||!x.tm?.published)continue;mtDays.set(g.id,x.day);tmGames.set(g.id,x.tm);g.ag=x.agenda;agSync(g);if(mtEvent===null){mtEvent=g.id;selectedGroup=g.group}}catch{mtStorageError=true}}}

@@ -478,5 +478,13 @@
     "title": "Responsividade da lista e das abas",
     "steps": "Abrir Grupos; abrir Confraria; abrir Jogadores.",
     "expected": "Sem overflow horizontal do documento."
+  },
+  {
+    "id": "CT-PAR-011",
+    "module": "partidas",
+    "req": "12",
+    "title": "Recarga com lease residual sem liberar outra aba",
+    "steps": "Pausar com gol; abrir outra aba; simular lease residual na recarga; retomar.",
+    "expected": "Outra aba somente leitura; mesma aba recupera controle e placar; retomada habilitada."
   }
 ]
