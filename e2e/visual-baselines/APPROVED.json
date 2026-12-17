@@ -1,13 +1,13 @@
 {
-  "reviewedBy": "Responsável do projeto: aprovação expressa em conversa de 05/12/2026; revisão assistida por ChatGPT",
-  "sourceCommit": "df6e1c850543b13a6d58871596906d8617ce6a8c",
-  "sourceRunId": 47419569403,
-  "sourceArtifactId": 15887045205,
-  "reviewDate": "2026-12-05",
+  "reviewedBy": "Responsável do projeto: aprovação expressa na conversa de 16/12/2026; revisão assistida por ChatGPT",
+  "sourceCommit": "59f2e8efcc548551809e7c041b1fb2e3893e5fb0",
+  "sourceRunId": 49941599323,
+  "sourceArtifactId": 17065827214,
+  "reviewDate": "2026-12-16",
   "imageCount": 260,
-  "manifestSha256": "10fa38eec3ddd6dd3b54fec2d4a4afd68227ced666f6973e9d331b9778e4d3af",
-  "reviewRecord": "e2e/visual/review-agenda.md",
-  "previousManifestSha256": "5865b9b556d83f92cbf83bd27e06a3c6d04b18ac12b5ead7703c93b2cf97146c",
-  "addedImageCount": 56,
-  "reviewedSubsetSha256": "0195454372d0bfc086e9dfdac8e063512463dd6414d7a845d6e2fdc9ef58480e"
+  "manifestSha256": "20b2586ab5a6388758f7feeb4482fba1e2e526e6e659e0d741c9c747939c819f",
+  "reviewRecord": "e2e/visual/review-auditoria-20261216.md",
+  "previousManifestSha256": "10fa38eec3ddd6dd3b54fec2d4a4afd68227ced666f6973e9d331b9778e4d3af",
+  "changedImageCount": 34,
+  "reviewedSubsetSha256": "174079d0b43b4df7f45c2449fce09caa898691688daa3251bf78794529260285"
 }
