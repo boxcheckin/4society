@@ -209,7 +209,10 @@
       "CT-TIM-004",
       "CT-TIM-005",
       "CT-TIM-006",
-      "CT-TIM-007"
+      "CT-TIM-007",
+      "CT-PAR-001",
+      "CT-PAR-002",
+      "CT-PAR-003"
     ],
     "visual": [
       "CV-ADM-001",
