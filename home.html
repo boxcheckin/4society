@@ -779,12 +779,42 @@ else if(z.extra==='sub'){mtSubDialog(c);return}
 else if(z.extra==='sub-confirm'){let row;try{row=JSON.parse($('extra-out').value)}catch{return}if(!mtApplySub(c,row[0],row[1],$('extra-in').value)){toast('Selecione uma substituição válida.');return}close()}else return;render()});
 /* Checkpoint local, lease cooperativa de aba e cache do HTML autocontido. */
 const mtStorePrefix='4society.qa.partidas.v1.',mtOwner=String(crypto.randomUUID?.()||Math.random()),mtLeaseMs=15000;
-// Uma recarga da mesma aba pode recuperar exclusivamente o lease do documento anterior.
-// Uma navegação nova (inclusive aba duplicada com sessionStorage copiado) não herda o controle.
-let mtPreviousOwner=null;try{const k=mtStorePrefix+'document-owner';if(performance.getEntriesByType('navigation')[0]?.type==='reload')mtPreviousOwner=sessionStorage.getItem(k);sessionStorage.setItem(k,mtOwner)}catch{}
+// O tipo de navegação pode ser "navigate" após reload sob service worker.
+// O identificador de sessão é apenas candidato: outra aba pode copiá-lo.
+// Web Locks prova que o documento anterior não está ativo antes da transferência.
+let mtPreviousOwner=null,mtCandidateOwner=null,mtOwnerGuardReady=Promise.resolve(),mtGuardRelease=null;
+try{
+  const k=mtStorePrefix+'document-owner';
+  mtCandidateOwner=sessionStorage.getItem(k);
+  sessionStorage.setItem(k,mtOwner);
+  if(navigator.locks){
+    mtOwnerGuardReady=new Promise(resolve=>{
+      navigator.locks.request(mtStorePrefix+'document.'+mtOwner,{mode:'exclusive'},()=>{resolve();return new Promise(release=>{mtGuardRelease=release})}).catch(()=>resolve());
+    });
+  }
+}catch{}
+async function mtRecoverResidual(){
+  if(!mtCandidateOwner||!navigator.locks||location.hash!=='#partidas'||mode!=='Admin')return;
+  await mtOwnerGuardReady;
+  try{
+    await navigator.locks.request(mtStorePrefix+'document.'+mtCandidateOwner,{ifAvailable:true},lock=>{
+      if(!lock||location.hash!=='#partidas'||mode!=='Admin')return;
+      let changed=false;
+      for(const [id] of mtDays){
+        const g=games.find(g=>g.id===id);
+        const x=JSON.parse(localStorage.getItem(mtLockKey(id))||'null');
+        if(!g||!mtAllowed(g)||x?.owner!==mtCandidateOwner)continue;
+        // Transferência sob guarda exclusiva: não aceitar o proprietário antigo depois.
+        localStorage.setItem(mtLockKey(id),JSON.stringify({owner:mtOwner,until:Date.now()+mtLeaseMs}));
+        changed=true;
+      }
+      if(changed){mtPreviousOwner=mtCandidateOwner;render();mtCheckpoint()}
+    });
+  }catch{mtStorageError=true}
+}
 let mtStorageError=false,mtCacheReady=false;
 function mtLockKey(id){return mtStorePrefix+'lock.'+id}
-function mtOwns(id){try{const x=JSON.parse(localStorage.getItem(mtLockKey(id))||'null');return !x||x.owner===mtOwner||Boolean(mtPreviousOwner&&x.owner===mtPreviousOwner)||x.until<Date.now()}catch{return true}}
+function mtOwns(id){try{const x=JSON.parse(localStorage.getItem(mtLockKey(id))||'null');return !x||x.owner===mtOwner||x.until<Date.now()}catch{return true}}
 function mtLease(id){if(mode!=='Admin')return false;try{if(!mtOwns(id))return false;localStorage.setItem(mtLockKey(id),JSON.stringify({owner:mtOwner,until:Date.now()+mtLeaseMs}));return JSON.parse(localStorage.getItem(mtLockKey(id))).owner===mtOwner}catch{mtStorageError=true;return true}}
 function mtCheckpoint(){if(mode!=='Admin')return;for(const [id,d] of mtDays){if(!mtOwns(id))continue;const g=games.find(g=>g.id===id),tm=tmGames.get(id);if(!g||!tm||!mtAllowed(g)||!mtLease(id))continue;try{localStorage.setItem(mtStorePrefix+'day.'+id,JSON.stringify({day:d,tm,agenda:g.ag,group:g.group,scenario}));mtStorageError=false}catch{mtStorageError=true}}}
 function mtRecover(){if(location.hash!=='#partidas')return;for(const g of games){try{const x=JSON.parse(localStorage.getItem(mtStorePrefix+'day.'+g.id)||'null');if(!x||x.group!==g.group||x.scenario!==scenario||!gCanRead(g.group)||!x.day?.match||!x.tm?.published)continue;mtDays.set(g.id,x.day);tmGames.set(g.id,x.tm);g.ag=x.agenda;agSync(g);if(mtEvent===null){mtEvent=g.id;selectedGroup=g.group}}catch{mtStorageError=true}}}
@@ -840,5 +870,5 @@ function rkProfileTrophies(pub){if(profileDeleted||pub&&!player.showStats)return
 function rkAwardNotice(id,s,v,reopened){const key='rk-award-'+id+'-'+s.id+'-'+v.version+'-'+(reopened?'reopen':'close');if(agNotices.some(n=>n.key===key))return;const muted=groupMuted.includes(id)||player.notifications.notices===false,privateRanking=rkData(id).rules.visibility!=='members';const title=reopened?'Temporada reaberta':'Temporada encerrada',body=reopened?s.name+' foi reaberta. Premiações da versão '+v.version+' estão em revisão.':s.name+' foi encerrada.'+(!privateRanking&&v.awards?.length?' Campeões: '+v.awards.map(a=>a.label+': '+a.winners.map(w=>w.name).join(', ')).join(' · '):' Consulte o ranking do grupo.');agNotices.unshift({key,group:id,game:null,title,body,read:muted,muted})}
 document.addEventListener('click',e=>{const b=e.target.closest('button[data-award="share"]');if(!b||b.disabled||tab!=='Grupos'||groupTab!=='Ranking'||groupPageId===null)return;const id=groupPageId;if(!rkReadable(id))return;const s=rkData(id).seasons.find(x=>x.id===b.dataset.sid);if(!s?.closed?.awards?.length)return;const text='🏆 '+groups[id].name+' — '+(s.closed.seasonName||s.name)+'\n'+s.closed.awards.map(a=>a.label+': '+a.winners.map(w=>w.name+' ('+w.display+')').join(', ')).join('\n');if(navigator.share)navigator.share({title:'Campeões 4Society',text}).catch(()=>{});else if(navigator.clipboard)navigator.clipboard.writeText(text).then(()=>toast('Campeões copiados.')).catch(()=>modal('Compartilhar campeões','<textarea readonly rows="10">'+pe(text)+'</textarea>'));else modal('Compartilhar campeões','<textarea readonly rows="10">'+pe(text)+'</textarea>')});
 
-const entry=new URLSearchParams(location.search).get('entry');reset(entry==='registered'?'new':entry==='player'?'player':'admin');if(entry==='registered'){try{const data=JSON.parse(sessionStorage.getItem('4society-demo-registration')||'null');sessionStorage.removeItem('4society-demo-registration');if(data&&typeof data.name==='string'){for(const key of ['name','nickname','birth','email','phone','gender','uf','city','district','position','secondary','foot','level','bio','display','showAge','showCity','showPhoto'])if(Object.hasOwn(data,key))player[key]=data[key];render()}}catch{}}if(location.hash==='#perfil')navigate('Perfil');if(location.hash==='#grupos')navigate('Grupos');if(location.hash==='#agenda')navigate('Agenda');if(location.hash==='#explorar')navigate('Buscar');function exOpenHash(){const m=location.hash.match(/^#pelada=(\d+)$/);if(m){const g=exPublic(m[1]);mode='Jogador';if(g){ex.city=g.city;ex.full=g.occupied===g.total;navigate('Buscar');exDetail(g.id)}else navigate('Buscar')}else if(location.hash==='#explorar'){mode='Jogador';navigate('Buscar')}else if(location.hash==='#estatisticas'){mode='Jogador';navigate('Desempenho')}else if(location.hash==='#avisos-admin'&&isAdmin()){mode='Admin';navigate('Avisos ADM')}else if(location.hash==='#meus-avisos'){mode='Jogador';navigate('Meus avisos')}else if(location.hash==='#prioridade'&&isAdmin()){mode='Admin';navigate('Prioridade')}else if(location.hash==='#configuracoes'&&isAdmin()){mode='Admin';navigate('Configurações')}else if(location.hash==='#administracao'&&isAdmin()){mode='Admin';navigate('Jogadores')}else if(location.hash==='#partidas'&&isAdmin()){mode='Admin';mtRecover();navigate('Partidas');mtCacheShell()}else if(location.hash==='#times'&&isAdmin()){mode='Admin';navigate('Montagem de times')}else if(location.hash==='#candidaturas'&&isAdmin()){mode='Admin';navigate('Gestão')}}exOpenHash();window.addEventListener('hashchange',exOpenHash);
+const entry=new URLSearchParams(location.search).get('entry');reset(entry==='registered'?'new':entry==='player'?'player':'admin');if(entry==='registered'){try{const data=JSON.parse(sessionStorage.getItem('4society-demo-registration')||'null');sessionStorage.removeItem('4society-demo-registration');if(data&&typeof data.name==='string'){for(const key of ['name','nickname','birth','email','phone','gender','uf','city','district','position','secondary','foot','level','bio','display','showAge','showCity','showPhoto'])if(Object.hasOwn(data,key))player[key]=data[key];render()}}catch{}}if(location.hash==='#perfil')navigate('Perfil');if(location.hash==='#grupos')navigate('Grupos');if(location.hash==='#agenda')navigate('Agenda');if(location.hash==='#explorar')navigate('Buscar');function exOpenHash(){const m=location.hash.match(/^#pelada=(\d+)$/);if(m){const g=exPublic(m[1]);mode='Jogador';if(g){ex.city=g.city;ex.full=g.occupied===g.total;navigate('Buscar');exDetail(g.id)}else navigate('Buscar')}else if(location.hash==='#explorar'){mode='Jogador';navigate('Buscar')}else if(location.hash==='#estatisticas'){mode='Jogador';navigate('Desempenho')}else if(location.hash==='#avisos-admin'&&isAdmin()){mode='Admin';navigate('Avisos ADM')}else if(location.hash==='#meus-avisos'){mode='Jogador';navigate('Meus avisos')}else if(location.hash==='#prioridade'&&isAdmin()){mode='Admin';navigate('Prioridade')}else if(location.hash==='#configuracoes'&&isAdmin()){mode='Admin';navigate('Configurações')}else if(location.hash==='#administracao'&&isAdmin()){mode='Admin';navigate('Jogadores')}else if(location.hash==='#partidas'&&isAdmin()){mode='Admin';mtRecover();navigate('Partidas');mtCacheShell();void mtRecoverResidual()}else if(location.hash==='#times'&&isAdmin()){mode='Admin';navigate('Montagem de times')}else if(location.hash==='#candidaturas'&&isAdmin()){mode='Admin';navigate('Gestão')}}exOpenHash();window.addEventListener('hashchange',exOpenHash);
 </script></body></html>
