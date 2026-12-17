@@ -1,0 +1,101 @@
+name: QA - Referencias ranking aprovadas
+on:
+  push:
+    branches: [qa/auditoria-requisitos-16-telas]
+    paths: ['.github/workflows/qa-visual-ranking-20261217.yml']
+permissions:
+  contents: read
+jobs:
+  promote:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - name: Conferir escopo autorizado
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REF" = refs/heads/qa/auditoria-requisitos-16-telas
+          test "$(git rev-parse HEAD^)" = 039142acd2ee1f0acae541d00139f02dcc93c973
+          test "$(git diff --name-only HEAD^ HEAD)" = .github/workflows/qa-visual-ranking-20261217.yml
+          node e2e/quality/verify.mjs --baseline
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-audit --no-fund
+      - run: npx playwright install --with-deps chromium firefox webkit
+      - name: Capturar apenas ranking aprovado na versao consolidada
+        env:
+          VISUAL_CANDIDATES: '1'
+        run: |
+          npx playwright test --config=playwright.visual.config.ts --grep='CV-GRP-008' --workers=2 --retries=0
+      - name: Validar candidatas e atualizar manifesto
+        run: |
+          python3 - <<'PY'
+          import pathlib,json,hashlib,shutil,os
+          root=pathlib.Path('e2e/visual-baselines')
+          src=pathlib.Path('e2e/visual-candidates')
+          pp=pathlib.Path('e2e/quality/policy.json')
+          mp=root/'APPROVED.json'
+          policy=json.loads(pp.read_text())
+          prev=json.loads(mp.read_text())
+          catalog=json.loads(pathlib.Path('e2e/visual/catalog.json').read_text())
+          paths={f"{p}/{c['filename']}" for p in policy['projects'] for c in catalog}
+          targets={f"{p}/{c['filename']}" for p in policy['projects'] for c in catalog if c['id']=='CV-GRP-008'}
+          assert len(paths)==260 and len(targets)==4
+          assert paths=={str(p.relative_to(root)) for p in root.rglob('*.png')}
+          assert targets=={str(p.relative_to(src)) for p in src.rglob('*.png')}
+          def sha(p): return hashlib.sha256(p.read_bytes()).hexdigest()
+          def digest(h): return hashlib.sha256(''.join(h[p]+'  '+p+'\n' for p in sorted(h)).encode()).hexdigest()
+          old={p:sha(root/p) for p in paths}
+          assert digest(old)==prev['manifestSha256']==policy['approvedBaselineManifestSha256']=='20b2586ab5a6388758f7feeb4482fba1e2e526e6e659e0d741c9c747939c819f'
+          report=json.loads(pathlib.Path('visual-results/results.json').read_text())
+          assert not report['errors']
+          stats=report['stats']
+          assert (stats['expected'],stats['unexpected'],stats['skipped'],stats['flaky'])==(4,0,0,0),stats
+          for p in targets:
+              assert (src/p).read_bytes()[:8]==b'\x89PNG\r\n\x1a\n'
+              shutil.copyfile(src/p,root/p)
+          new={p:sha(root/p) for p in paths}
+          assert {p for p in paths if new[p]!=old[p]}==targets
+          actual={p:new[p] for p in targets}
+          full=digest(new)
+          record='e2e/visual/review-ranking-20261217.md'
+          manifest={'reviewedBy':'Responsável do projeto: autorização expressa em 17/12/2026 para atualizar as quatro referências CV-GRP-008; capturas individuais não inspecionadas pelo assistente','sourceCommit':os.environ['GITHUB_SHA'],'sourceRunId':int(os.environ['GITHUB_RUN_ID']),'reviewDate':'2026-12-17','imageCount':260,'manifestSha256':full,'reviewRecord':record,'previousManifestSha256':prev['manifestSha256'],'changedImageCount':4,'reviewedSubsetSha256':digest(actual)}
+          mp.write_text(json.dumps(manifest,ensure_ascii=False,indent=2)+'\n')
+          policy['approvedBaselineManifestSha256']=full
+          pp.write_text(json.dumps(policy,ensure_ascii=False,indent=2)+'\n')
+          pathlib.Path(record).write_text('# Referências do ranking — Tela 13\n\nAutorização expressa do responsável: "Pode arualizar com as movas referencias e seguimos". Apenas CV-GRP-008 nos quatro ambientes, gerados a partir da versão consolidada de ranking, temporadas e premiações. A autorização se refere à mudança aprovada de layout; as capturas individuais não foram inspecionadas pelo assistente. As outras 256 referências são preservadas byte a byte. Nenhuma tolerância alterada.\n\nManifesto anterior: '+prev['manifestSha256']+'\nManifesto novo: '+full+'\nDigest das quatro candidatas: '+digest(actual)+'\n')
+          print('4 referências substituídas; 256 preservadas')
+          PY
+          node e2e/quality/verify.mjs --baseline
+          node e2e/quality/verify.mjs --self-test
+      - name: Comparar todas as referencias apos atualizacao
+        env:
+          VISUAL_CANDIDATES: '0'
+        run: npm run test:visual
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ranking-visual-candidates
+          path: e2e/visual-candidates/
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ranking-visual-report
+          path: visual-report/
+      - name: Commit restrito a branch de auditoria
+        run: |
+          set -euo pipefail
+          test "$(git ls-remote origin refs/heads/qa/auditoria-requisitos-16-telas | cut -f1)" = "$GITHUB_SHA"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add e2e/visual-baselines e2e/quality/policy.json e2e/visual/review-ranking-20261217.md
+          test "$(git diff --cached --name-only | grep -c '\.png$')" = 4
+          git commit -m "test(visual): atualiza quatro referencias de ranking autorizadas"
+          git push origin HEAD:refs/heads/qa/auditoria-requisitos-16-telas
+          git rev-parse HEAD | tee -a "$GITHUB_STEP_SUMMARY"
