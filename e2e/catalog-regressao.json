@@ -558,5 +558,37 @@
     "title": "Mensalidade e confirmação em lote",
     "steps": "Executar fluxo financeiro correspondente.",
     "expected": "Valores em centavos e estados corretos, sem duplicidade."
+  },
+  {
+    "id": "CT-FIN-010",
+    "module": "financeiro",
+    "req": "14",
+    "title": "Despesas e categorias",
+    "steps": "Executar fluxo de movimentação financeira.",
+    "expected": "Saldo, limites e histórico preservados; sem duplicidade."
+  },
+  {
+    "id": "CT-FIN-011",
+    "module": "financeiro",
+    "req": "14",
+    "title": "Créditos e descontos",
+    "steps": "Executar fluxo de movimentação financeira.",
+    "expected": "Saldo, limites e histórico preservados; sem duplicidade."
+  },
+  {
+    "id": "CT-FIN-012",
+    "module": "financeiro",
+    "req": "14",
+    "title": "Reembolsos",
+    "steps": "Executar fluxo de movimentação financeira.",
+    "expected": "Saldo, limites e histórico preservados; sem duplicidade."
+  },
+  {
+    "id": "CT-FIN-013",
+    "module": "financeiro",
+    "req": "14",
+    "title": "Recorrências e comprovantes",
+    "steps": "Executar fluxo de movimentação financeira.",
+    "expected": "Saldo, limites e histórico preservados; sem duplicidade."
   }
 ]
