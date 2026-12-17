@@ -22,7 +22,7 @@ jobs:
         run: |
           set -euo pipefail
           test "$GITHUB_REF" = refs/heads/qa/auditoria-requisitos-16-telas
-          test "$(git rev-parse HEAD^)" = 59f2e8efcc548551809e7c041b1fb2e3893e5fb0
+          test "$(git rev-parse HEAD^)" = b0dea2c05b1648e6b297e61196165885fda34c0e
           test "$(git diff --name-only HEAD^ HEAD)" = .github/workflows/qa-visual-approved-20261216.yml
           gh api repos/boxcheckin/4society/actions/runs/49941599323 > /tmp/review-run.json
           gh api repos/boxcheckin/4society/actions/artifacts/17065827214 > /tmp/review-artifact.json
@@ -67,19 +67,26 @@ jobs:
           assert not report['errors']
           stats=report['stats']
           assert (stats['expected'],stats['unexpected'],stats['skipped'],stats['flaky'])==(226,34,0,0)
-          found={}
-          for kind in ['actual','expected']:
-              mapped={}
-              for path in src.rglob(f'*-{kind}.png'):
-                  rel=path.relative_to(src)
-                  if len(rel.parts)!=2: continue
-                  matches=[p for p in projects if rel.parts[0].endswith('-'+p)]
-                  assert len(matches)==1, str(rel)
-                  dest=matches[0]+'/'+path.name.removesuffix('-'+kind+'.png')+'.png'
-                  assert dest not in mapped
-                  mapped[dest]=path
-              assert set(mapped)==targets, (kind,sorted(set(mapped)-targets),sorted(targets-set(mapped)))
-              found[kind]=mapped
+          found={'actual':{},'expected':{}}
+          def walk(s):
+              for spec in s.get('specs',[]):
+                  for t in spec['tests']:
+                      if t['status']!='unexpected': continue
+                      assert len(t['results'])==1
+                      for a in t['results'][0]['attachments']:
+                          for kind in found:
+                              if not a['name'].endswith('-'+kind+'.png'): continue
+                              dest=t['projectName']+'/'+a['name'].removesuffix('-'+kind+'.png')+'.png'
+                              assert dest not in found[kind]
+                              rel=pathlib.PurePosixPath(a['path'])
+                              assert rel.parent.name=='resources' and rel.parent.parent.name=='blobs'
+                              f=src/'blobs'/'resources'/rel.name
+                              assert f.is_file()
+                              found[kind][dest]=f
+              for c in s.get('suites',[]): walk(c)
+          for s in report['suites']: walk(s)
+          for kind,mapped in found.items():
+              assert set(mapped)==targets, (kind, sorted(set(mapped)-targets),sorted(targets-set(mapped)))
           actual={p:sha(f) for p,f in found['actual'].items()}
           expected={p:sha(f) for p,f in found['expected'].items()}
           assert all(old[p]==expected[p] for p in targets)
