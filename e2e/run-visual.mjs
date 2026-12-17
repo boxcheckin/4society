@@ -25,7 +25,9 @@ const config='playwright.visual.config.ts';
 const env={...process.env,VISUAL_CANDIDATES:candidates?'1':'0'};
 const run=(args,extraEnv={})=>spawnSync(process.execPath,[cli,...args],{stdio:'inherit',env:{...env,...extraEnv}}).status??1;
 if(candidates)process.exit(run(['test','--config='+config,'--update-snapshots=all']));
-// Separar somente o cenário Android CV-PER-003: em 120 execuções isoladas
+// Isolar Android CV-GRP-008 e CV-PER-003, sem reduzir cobertura.
+// CV-GRP-008: divergência observada de 5px na altura sob concorrência.
+// CV-PER-003: em 120 execuções isoladas
 // não houve divergências, enquanto a concorrência produziu 13 falhas.
 const root='visual-results';
 rmSync(root,{recursive:true,force:true});
@@ -33,8 +35,8 @@ const blobs=join(root,'blobs');
 mkdirSync(blobs,{recursive:true});
 const groups=[
   {name:'other-browsers',args:['--project=desktop-chromium','--project=desktop-firefox','--project=iphone-webkit']},
-  {name:'android-parallel',args:['--project=android-chromium','--grep-invert=CV-PER-003']},
-  {name:'android-isolated',args:['--project=android-chromium','--grep=CV-PER-003','--workers=1']}
+  {name:'android-parallel',args:['--project=android-chromium','--grep-invert=CV-PER-003|CV-GRP-008']},
+  {name:'android-isolated',args:['--project=android-chromium','--grep=CV-PER-003|CV-GRP-008','--workers=1']}
 ];
 let failed=false;
 for(const group of groups){

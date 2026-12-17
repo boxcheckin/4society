@@ -148,6 +148,30 @@ export async function captureVisual(page: Page, filename:string, fullPage=true) 
     expect(settled.after,'Geometria preservada durante estabilização').toBe(settled.before);
     await test.info().attach('android-capture-stability.json',{body:JSON.stringify(settled,null,2),contentType:'application/json'});
   }
+  // Ranking Android: conferir altura, fontes e pintura em frames consecutivos.
+  // Sem mascarar regiões, alterar tolerância ou substituir pixels.
+  if(fullPage && test.info().project.name==='android-chromium' && filename==='CV-GRP-008-ranking.png'){
+    const evidence=await page.evaluate(async()=>{
+      const frame=()=>new Promise<void>(resolve=>requestAnimationFrame(()=>resolve()));
+      const panel=document.querySelector('.rk-page');
+      if(!panel)throw Error('Ranking ausente');
+      const nodes=[panel,...panel.querySelectorAll('select,input,button,summary,h2,h3,p,small')];
+      const fonts=[...new Set(nodes.map(el=>{const c=getComputedStyle(el);return c.fontStyle+' '+c.fontWeight+' '+c.fontSize+' '+c.fontFamily}))];
+      await Promise.all(fonts.map(f=>document.fonts.load(f,'Ranking esportivo 0123456789')));
+      await document.fonts.ready;
+      window.scrollTo({top:document.documentElement.scrollHeight,behavior:'instant'});
+      for(let i=0;i<5;i++)await frame();
+      window.scrollTo({top:0,left:0,behavior:'instant'});
+      const samples=[];
+      for(let i=0;i<10;i++){await frame();samples.push(JSON.stringify({height:document.documentElement.scrollHeight,width:document.documentElement.scrollWidth,scrollY,scrollX,rects:nodes.map(el=>{const r=el.getBoundingClientRect();return [r.x,r.y,r.width,r.height]})}))}
+      return {fonts:document.fonts.status,samples,stable:samples.slice(-5).every(x=>x===samples.at(-1)),scrollY,scrollX};
+    });
+    await test.info().attach('android-ranking-stability.json',{body:JSON.stringify(evidence,null,2),contentType:'application/json'});
+    expect(evidence.stable,'Geometria do ranking estável').toBe(true);
+    expect(evidence.fonts).toBe('loaded');
+    expect(evidence.scrollY).toBe(0);
+    expect(evidence.scrollX).toBe(0);
+  }
   if(await compareApprovedAuxiliaryText(page,filename,fullPage))return;
   await expect(page).toHaveScreenshot(filename,{fullPage,animations:'disabled',caret:'hide',scale:'css',threshold:0.2,maxDiffPixels:0,timeout:15000});
 }

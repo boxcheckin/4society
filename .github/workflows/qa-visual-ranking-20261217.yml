@@ -20,8 +20,8 @@ jobs:
         run: |
           set -euo pipefail
           test "$GITHUB_REF" = refs/heads/qa/auditoria-requisitos-16-telas
-          test "$(git rev-parse HEAD^)" = 039142acd2ee1f0acae541d00139f02dcc93c973
-          test "$(git diff --name-only HEAD^ HEAD)" = .github/workflows/qa-visual-ranking-20261217.yml
+          test "$(git rev-parse HEAD^)" = b3bbbcbf11225cb7d703ad210e2c2b86e8462205
+          test "$(git diff --name-only HEAD^ HEAD | sort)" = "$(printf '%s\n' .github/workflows/qa-visual-ranking-20261217.yml e2e/run-visual.mjs e2e/visual/capture.ts home.html | sort)"
           node e2e/quality/verify.mjs --baseline
       - uses: actions/setup-node@v4
         with:
@@ -32,7 +32,7 @@ jobs:
         env:
           VISUAL_CANDIDATES: '1'
         run: |
-          npx playwright test --config=playwright.visual.config.ts --grep='CV-GRP-008' --workers=2 --retries=0
+          npx playwright test --config=playwright.visual.config.ts --grep='CV-GRP-008' --workers=1 --retries=0
       - name: Validar candidatas e atualizar manifesto
         run: |
           python3 - <<'PY'
@@ -74,6 +74,10 @@ jobs:
           PY
           node e2e/quality/verify.mjs --baseline
           node e2e/quality/verify.mjs --self-test
+      - name: Verificar estabilidade do ranking Android (20 execucoes)
+        env:
+          VISUAL_CANDIDATES: '0'
+        run: npx playwright test --config=playwright.visual.config.ts --project=android-chromium --grep='CV-GRP-008' --repeat-each=20 --workers=1 --retries=0 --update-snapshots=none --output=ranking-stability-results --reporter=list
       - name: Comparar todas as referencias apos atualizacao
         env:
           VISUAL_CANDIDATES: '0'
@@ -88,6 +92,8 @@ jobs:
         with:
           name: ranking-visual-report
           path: visual-report/
+      - name: Validar frequencia e rankings nos quatro ambientes
+        run: npx playwright test --grep='CT-AGE-041|CT-RAN-00[1-6]' --retries=0
       - name: Commit restrito a branch de auditoria
         run: |
           set -euo pipefail
