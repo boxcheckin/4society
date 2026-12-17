@@ -22,7 +22,9 @@ test('CT-PAR-011 | recarga com lease residual sem liberar outra aba',async({page
   const other=await page.context().newPage();
   try{await other.goto(page.url());const o=new HomePage(other);await expect(o.content).toContainText('Outra aba está controlando a pelada');await expect(o.button('Retomar')).toHaveCount(0);await expect(o.content.locator('[data-mt-score="0"]')).toHaveText('1');await expect(h.button('Retomar')).toBeEnabled()}finally{await other.close()}
   await page.addInitScript(owner=>{localStorage.setItem('4society.qa.partidas.v1.lock.g1',JSON.stringify({owner,until:Date.now()+15000}))},previous.owner);
-  await page.reload();await expect(h.content.locator('[data-mt-score="0"]')).toHaveText('1');await expect(h.button('Retomar')).toBeEnabled();
+  const diagnose=async(label:string)=>{const state=await page.evaluate(`JSON.stringify({navigation:performance.getEntriesByType('navigation')[0]?.type,legacyNavigation:performance.navigation?.type,owner:mtOwner,previousOwner:mtPreviousOwner,sessionOwner:sessionStorage.getItem(mtStorePrefix+'document-owner'),lock:JSON.parse(localStorage.getItem(mtLockKey('g1'))||'null'),owns:mtOwns('g1'),state:mtDays.get('g1')?.match?.state,mode,tab,now:Date.now()})`);console.log('LEASE-DIAG '+label+' '+state);await test.info().attach('lease-'+label+'.json',{body:state,contentType:'application/json'})};
+  await diagnose('before-reload');
+  await page.reload();await expect(h.content.locator('[data-mt-score="0"]')).toHaveText('1');await diagnose('after-reload');try{await expect(h.button('Retomar')).toBeEnabled()}catch(error){await diagnose('failure');throw error}
   expect(await page.evaluate(()=>JSON.parse(localStorage.getItem('4society.qa.partidas.v1.lock.g1')!).owner)).not.toBe(previous.owner);
   await h.button('Retomar').click();await expect(h.button('Pausar')).toBeEnabled();
 });

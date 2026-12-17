@@ -1,0 +1,26 @@
+name: QA - Diagnostico Firefox partidas
+on:
+  push:
+    branches: ['qa/diagnostico-firefox-partidas']
+permissions:
+  contents: read
+jobs:
+  diagnose:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-audit --no-fund
+      - run: npx playwright install --with-deps firefox
+      - name: Reproduzir CT-PAR-011 vinte vezes sem retries
+        run: npx playwright test --project=desktop-firefox --grep='CT-PAR-011' --repeat-each=20 --workers=1 --retries=0
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: firefox-lease-diagnostics
+          path: |
+            test-results/
+            playwright-report/
