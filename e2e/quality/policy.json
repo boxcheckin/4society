@@ -400,7 +400,11 @@
       "CV-AGE-011",
       "CV-AGE-012",
       "CV-AGE-013",
-      "CV-AGE-014"
+      "CV-AGE-014",
+      "CA-FIN-001",
+      "CA-FIN-002",
+      "CA-FIN-003",
+      "CA-FIN-004"
     ],
     "smoke": [
       "CT-SMK-001",
