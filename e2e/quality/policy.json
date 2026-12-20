@@ -279,7 +279,27 @@
       "CT-PLA-022",
       "CT-PLA-023",
       "CT-PLA-024",
-      "CT-PLA-025"
+      "CT-PLA-025",
+      "CT-PLA-026",
+      "CT-PLA-027",
+      "CT-PLA-028",
+      "CT-PLA-029",
+      "CT-PLA-030",
+      "CT-PLA-031",
+      "CT-PLA-032",
+      "CT-PLA-033",
+      "CT-PLA-034",
+      "CT-PLA-035",
+      "CT-PLA-036",
+      "CT-PLA-037",
+      "CT-PLA-038",
+      "CT-PLA-039",
+      "CT-PLA-040",
+      "CT-PLA-041",
+      "CT-PLA-042",
+      "CT-PLA-043",
+      "CT-PLA-044",
+      "CT-PLA-045"
     ],
     "visual": [
       "CV-ADM-001",
@@ -438,7 +458,10 @@
       "CA-PLA-001",
       "CA-PLA-002",
       "CA-PLA-003",
-      "CA-PLA-004"
+      "CA-PLA-004",
+      "CA-PLA-005",
+      "CA-PLA-006",
+      "CA-PLA-007"
     ],
     "smoke": [
       "CT-SMK-001",

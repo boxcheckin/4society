@@ -1,11 +1,11 @@
 "ID";"Tela";"Módulo";"Regra";"Ação";"Resultado esperado";"Estado"
 "QA-AUD-052";"15";"Cupons";"Acúmulo e preço normal";"Aplicar dois cupons sem autorização e contratar promoção";"Bloquear acúmulo; mostrar preço normal e data antes do aceite";"documentado; execução depende de implementação"
 "QA-AUD-053";"15";"Cupons";"Seis benefícios e elegibilidade";"Testar cada tipo com plano público validade e duração incompatíveis";"Aceitar somente combinações elegíveis";"documentado; execução depende de implementação"
-"QA-AUD-054";"15";"Participações";"Desistência e no show";"Desistir antes e depois do prazo; registrar ausência e exceção";"Restituir conforme condições; ausência sem devolução salvo exceção auditada";"documentado; execução depende de implementação"
+"QA-AUD-054";"15";"Participações";"Desistência e no show";"Desistir antes e depois do prazo; registrar ausência e exceção";"Restituir conforme condições; ausência sem devolução salvo exceção auditada";"implementado na etapa 15.3; CT-PLA-037 a CT-PLA-039; validação CI pendente"
 "QA-AUD-055";"15";"Pagamentos";"Contestação";"Receber contestação e resolver";"Restringir apenas benefícios afetados; preservar dados e histórico";"documentado; execução depende de implementação"
 "QA-AUD-056";"15";"Preços";"Vigência futura";"Agendar novo preço para assinante existente";"Notificar previamente e respeitar contrato";"documentado; execução depende de implementação"
 "QA-AUD-057";"15";"Indicação";"Fraude e benefício";"Tentar autoindicação e reutilizar código indevidamente";"Bloquear e auditar; benefício sem coins";"documentado; execução depende de implementação"
-"QA-AUD-058";"15";"Saldo";"Histórico completo";"Comprar reservar consumir devolver conceder e vencer lote";"Exibir cada movimento e saldo conciliado";"documentado; execução depende de implementação"
+"QA-AUD-058";"15";"Saldo";"Histórico completo";"Comprar reservar consumir devolver conceder e vencer lote";"Exibir cada movimento e saldo conciliado";"implementado na etapa 15.3; CT-PLA-026 a CT-PLA-045; validação CI pendente"
 "QA-AUD-059";"16";"Master";"Convite administrativo";"Convidar administrador sem permissão e com Super Master autorizado";"Negar primeiro; exigir aceite no segundo";"documentado; execução depende de implementação"
 "QA-AUD-060";"16";"Master";"Recuperação e suspensão";"Recuperar acesso suspender e reativar usuário";"Não revelar senha; notificar e auditar justificativas";"documentado; execução depende de implementação"
 "QA-AUD-061";"16";"Master";"Privacidade e exclusão";"Solicitar exclusão com registros sujeitos a retenção";"Anonimizar ou preservar conforme obrigação aplicável";"documentado; execução depende de implementação"
@@ -18,3 +18,4 @@
 "QA-AUD-068";"16";"Master";"Logs";"Consultar logs com credencial limitada";"Mascarar dados e aplicar retenção por categoria";"documentado; execução depende de implementação"
 "QA-AUD-069";"16";"Master";"Indicadores";"Filtrar e exportar sem permissão";"Aplicar filtros e negar exportação não autorizada";"documentado; execução depende de implementação"
 "QA-AUD-070";"16";"Master";"QA";"Acionar pipeline não autorizado e smoke pós publicação";"Negar primeiro; registrar resultado do smoke autorizado";"documentado; execução depende de implementação"
+

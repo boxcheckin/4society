@@ -1,6 +1,6 @@
 # Tela 15 — Matriz aprovada (20/12/2026)
 
-Base: cdb1c8adf4b9da2377b5cbdce1c1d59c333723b8. Protótipo HTML/JS local; sem cobrança real. Modelo de coins descartado. Regras 30, 36 e 37 aguardam decisão; demais aprovadas. Aprovação da regra não implica homologação da implementação.
+Base: cdb1c8adf4b9da2377b5cbdce1c1d59c333723b8. Protótipo HTML/JS local; sem cobrança real. Modelo de coins descartado. Regras 36 e 37 aguardam decisão; demais aprovadas. Aprovação da regra não implica homologação da implementação.
 
 | ID | Etapa | Regra | Decisão |
 |---|---|---|---|
@@ -33,7 +33,7 @@ Base: cdb1c8adf4b9da2377b5cbdce1c1d59c333723b8. Protótipo HTML/JS local; sem co
 | RN15-27 | 15.3 | No Show não restitui, salvo exceção autorizada e auditada. | Aprovada |
 | RN15-28 | 15.3 | Histórico de aquisição, reserva, consumo, devolução, concessão e vencimento. | Aprovada |
 | RN15-29 | 15.3 | Proteção contra consumo duplicado. | Aprovada |
-| RN15-30 | 15.3 | Consumo dos lotes por vencimento; detalhe pendente de confirmação. | Pendente de confirmação |
+| RN15-30 | 15.3 | Vencimento mais próximo primeiro; empate pela aquisição mais antiga; sem vencimento por último. | Aprovada em 20/12/2026 |
 | RN15-31 | 15.4 | Até 50 jogadores: R$ 49,90/mês. | Aprovada |
 | RN15-32 | 15.4 | 51 a 100: R$ 69,90/mês. | Aprovada |
 | RN15-33 | 15.4 | 101 a 200: R$ 99,90/mês. | Aprovada |
@@ -63,3 +63,8 @@ Base: cdb1c8adf4b9da2377b5cbdce1c1d59c333723b8. Protótipo HTML/JS local; sem co
 - Mobile-first, cinco itens na navegação inferior, alvos de 44 px, componentes existentes, subabas conforme necessário.
 - Quality Gate: quatro projetos, sem retries, skips nem mudança de tolerância; referências anteriores preservadas. CT-PLA-001 em diante.
 - Cruzar QA-AUD-038–043 e 050–058 conforme aplicabilidade.
+
+
+## Decisões complementares da etapa 15.3 — 20/12/2026
+
+RN15-30 confirmada pelo usuário: vencimento mais próximo; empate pela aquisição mais antiga; lotes sem vencimento por último. Quando um lote reservado vence, realocar automaticamente para outro lote válido nessa ordem. Sem saldo válido, preservar candidatura aprovada e bloquear confirmação até regularização. Ambas as decisões foram confirmadas explicitamente na conversa.
