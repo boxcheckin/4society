@@ -7,7 +7,9 @@ permissions:
   contents: read
 concurrency:
   group: qa-audit-${{ github.ref }}
-  cancel-in-progress: false
+  # Cada revisão substitui somente execuções antigas da mesma branch QA.
+  # A revisão mais recente ainda deve aprovar todas as suítes abaixo.
+  cancel-in-progress: true
 jobs:
   functional:
     if: github.ref == 'refs/heads/qa/auditoria-requisitos-16-telas'
