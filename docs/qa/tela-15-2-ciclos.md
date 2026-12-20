@@ -36,3 +36,10 @@ CT-PLA-023 verifica falha de armazenamento sem falsa confirmação. CT-PLA-025 r
 QA-AUD-040: cobertura parcial de upgrade/downgrade e preservação do uso já feito; reservas e capacidade dependem das etapas seguintes. QA-AUD-038–039 e 042 (convites, lotes, restituições e reservas) continuam na 15.3. QA-AUD-041 (experiência de grupo) fica na 15.4; QA-AUD-043 e 052–057 dependem dos respectivos cupons, concorrência, indicação e contestações. QA-AUD-050–051: quantidade existente, reflow, toque e quatro projetos. QA-AUD-058: integração do saldo compartilhado com candidaturas ainda pendente. As regras RN15-30, 36 e 37 continuam aguardando decisão e não foram presumidas.
 
 Nenhuma tolerância visual, referência homologada, retry, skip ou critério de gate foi alterado. A submissão deste código à regressão não equivale à homologação dos seus resultados.
+
+
+## Revisão das evidências
+
+A primeira regressão da 15.2 encontrou apenas CT-PLA-009 no Firefox: uma medida de 43,99997 px. A correção aumenta os botões locais para 46 px, mantendo a exigência dos testes em 44 px. A revisão das capturas também levou a subabas que cabem em 320 px, remoção do título duplicado no modal e aplicação do botão escuro no escopo da assinatura.
+
+O axe registrou revisão manual de contraste em elementos do modal porque não conseguiu determinar o fundo por sobreposição. Nas capturas inspecionadas de iPhone e Android, os textos estão legíveis e sem obstrução: texto #3f544a sobre branco tem contraste 8,14:1; título e consentimento usam #0b0d0c sobre branco. Nenhuma regra automática foi suprimida e o toast foi mantido nas auditorias.
