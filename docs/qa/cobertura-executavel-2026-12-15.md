@@ -39,3 +39,8 @@ CT-AUD-001 a 006 incluídos na política obrigatória, sem skips ou alteração 
 RN15-01–10: CT-PLA-001–011 + CT-PER-019; CA-PLA-001–002. QA-AUD-038/039/050/051/058: cobertura parcial da contratação local, quantidade, navegação, acessibilidade e barreira Free já existente na fixture da Tela 08. A integração transacional com o saldo da candidatura real do protótipo fica para 15.3 (não confundir com a fixture de jogadores da Tela 08). QA-AUD-040–043 e 052–057 continuam pendentes segundo seu escopo.
 
 Preço avulso: sem valor inicial. Configuração exclusivamente para QA via localStorage, chave `4society.qa.plans.avulsa.priceCents`, inteiro positivo em centavos. Não é autorização comercial; Área Master deverá fornecer o controle autorizado. Teste usa 123 centavos fictícios. Ciclo/renovação exibidos como previsão inicial; gestão e alterações de planos serão feitas em 15.2. Persistência isolada por cenário fictício, sem backend. Nenhuma referência visual anterior foi substituída. Novas capturas nos anexos de acessibilidade aguardam revisão; não são baseline homologado.
+
+
+## 20/12/2026 — Tela 15.2
+
+A base da 15.1 foi aprovada no pipeline 50640907095: 1.032 funcionais, 260 visuais, 352 de acessibilidade e 48 smoke. RN15-11–20: CT-PLA-012–025 e CA-PLA-003–004, obrigatórios na política. Detalhes, decisões de simulação, migração e limitações em `docs/qa/tela-15-2-ciclos.md`. Os testes desta etapa aguardam o novo CI.

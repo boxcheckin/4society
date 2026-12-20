@@ -798,5 +798,117 @@
     "title": "Isolamento e prevenção de repetição",
     "steps": "Contratar, reabrir, tentar nova contratação e alternar cenários.",
     "expected": "Não duplica compra nem mistura cenários."
+  },
+  {
+    "id": "CT-PLA-012",
+    "module": "planos",
+    "req": "15.2",
+    "title": "Ciclo e meses curtos",
+    "steps": "Contratar em 31/01; renovar em 28/02.",
+    "expected": "Ciclo inicia na compra; preserva dia 31 na renovação de março."
+  },
+  {
+    "id": "CT-PLA-013",
+    "module": "planos",
+    "req": "15.2",
+    "title": "Renovação idempotente",
+    "steps": "Usar cota parcial; avançar um ciclo e recarregar.",
+    "expected": "Nova cota sem acumular; uma cobrança por ciclo."
+  },
+  {
+    "id": "CT-PLA-014",
+    "module": "planos",
+    "req": "15.2",
+    "title": "Controle de renovação",
+    "steps": "Desativar e reativar antes do vencimento.",
+    "expected": "Benefícios mantidos; renovação respeita opção."
+  },
+  {
+    "id": "CT-PLA-015",
+    "module": "planos",
+    "req": "15.2",
+    "title": "Cancelamento ao fim do período",
+    "steps": "Cancelar; conferir antes e no vencimento.",
+    "expected": "Benefícios até o fim pago; Free depois, sem nova cobrança; avulsas e histórico preservados."
+  },
+  {
+    "id": "CT-PLA-016",
+    "module": "planos",
+    "req": "15.2",
+    "title": "Upgrade imediato e proporcional",
+    "steps": "Contratar 5; usar 2; fazer upgrade na metade do ciclo.",
+    "expected": "Cobrar R$ 5,00; adicionar somente 5 cotas; manter vencimento; renovar por R$ 24,90."
+  },
+  {
+    "id": "CT-PLA-017",
+    "module": "planos",
+    "req": "15.2",
+    "title": "Downgrade agendado",
+    "steps": "Contratar 10; agendar 5; avançar ao vencimento.",
+    "expected": "Plano 10 preservado até renovação; nova cota 5 e cobrança R$ 14,90."
+  },
+  {
+    "id": "CT-PLA-018",
+    "module": "planos",
+    "req": "15.2",
+    "title": "Tolerância e suspensão",
+    "steps": "Configurar falha e 3 dias; avançar aos limites.",
+    "expected": "Pendente até o limite; suspensão após, com dados e histórico preservados."
+  },
+  {
+    "id": "CT-PLA-019",
+    "module": "planos",
+    "req": "15.2",
+    "title": "Regularização",
+    "steps": "Regularizar assinatura suspensa.",
+    "expected": "Novo ciclo pago; falha mantida e marcada regularizada."
+  },
+  {
+    "id": "CT-PLA-020",
+    "module": "planos",
+    "req": "15.2",
+    "title": "Histórico e notificações",
+    "steps": "Renovar; consultar cobranças e avisos; marcar lidos; recarregar.",
+    "expected": "Eventos únicos, valores, status e leitura persistentes."
+  },
+  {
+    "id": "CT-PLA-021",
+    "module": "planos",
+    "req": "15.2",
+    "title": "Remover agendamento e aceite",
+    "steps": "Cancelar modal de downgrade; agendar e remover.",
+    "expected": "Aceite obrigatório; agendamento removível antes da renovação."
+  },
+  {
+    "id": "CT-PLA-022",
+    "module": "planos",
+    "req": "15.2",
+    "title": "Arredondamento proporcional",
+    "steps": "Efetuar upgrade no último segundo do ciclo.",
+    "expected": "Proporcional arredonda para zero centavos sem corromper persistência."
+  },
+  {
+    "id": "CT-PLA-023",
+    "module": "planos",
+    "req": "15.2",
+    "title": "Falha de armazenamento",
+    "steps": "Simular quota excedida; tentar compra e depois repetir com armazenamento disponível.",
+    "expected": "Não confirmar compra sem persistir; uma compra após sucesso."
+  },
+  {
+    "id": "CT-PLA-024",
+    "module": "planos",
+    "req": "15.2",
+    "title": "Desativação e downgrade",
+    "steps": "Agendar downgrade; desativar renovação e vencer.",
+    "expected": "Remover agendamento; encerrar sem nova cobrança."
+  },
+  {
+    "id": "CT-PLA-025",
+    "module": "planos",
+    "req": "15.2",
+    "title": "Oferta obsoleta",
+    "steps": "Abrir upgrade; alterar saldo em outro contexto; confirmar oferta anterior.",
+    "expected": "Exigir revisão sem aplicar upgrade obsoleto."
   }
 ]
