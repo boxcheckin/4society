@@ -41,6 +41,8 @@ Controle de acesso e atomicidade são simulações locais. Autorização de serv
 
 ## Validação
 
-16 testes de invariantes em `e2e/participacoes-model.test.mjs`, obrigatórios no workflow funcional antes do Playwright. 20 novos cenários `CT-PLA-026` a `CT-PLA-045` nos quatro ambientes; três cenários de acessibilidade `CA-PLA-005` a `CA-PLA-007`, com imagens anexadas ao relatório. Catálogo e política ampliados sem remover casos, alterar tolerâncias ou atualizar referências visuais anteriores.
+18 testes de invariantes em `e2e/participacoes-model.test.mjs`, obrigatórios no workflow funcional antes do Playwright. 20 novos cenários `CT-PLA-026` a `CT-PLA-045` nos quatro ambientes; três cenários de acessibilidade `CA-PLA-005` a `CA-PLA-007`, com imagens anexadas ao relatório. Catálogo e política ampliados sem remover casos, alterar tolerâncias ou atualizar referências visuais anteriores.
 
-Totais esperados após aprovação: 1.168 funcionais, 260 visuais, 372 de acessibilidade e 48 smoke, mais os 16 testes locais de invariantes. Até a confirmação das ferramentas, estes totais representam a política esperada, não resultado aprovado.
+Totais esperados após aprovação: 1.168 funcionais, 260 visuais, 372 de acessibilidade e 48 smoke, mais os 18 testes locais de invariantes. Até a confirmação das ferramentas, estes totais representam a política esperada, não resultado aprovado.
+
+Cobertura complementar: QA-AUD-038 (vínculo adquirido), 039 (ordem e duplicidade), 040 (upgrade/downgrade pessoais com reserva), 042 (devolução de lote vencido), 050/051 (quantidade e reflow), 054 e 058. QA-AUD-040 permanece parcial quanto à capacidade de grupos; 041, cupons de 043/052/053, contestação 055, preço futuro 056 e indicação 057 pertencem às próximas etapas. Eventos reais de pagamento continuam dependentes de backend.
