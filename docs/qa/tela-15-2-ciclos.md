@@ -43,3 +43,6 @@ Nenhuma tolerância visual, referência homologada, retry, skip ou critério de 
 A primeira regressão da 15.2 encontrou apenas CT-PLA-009 no Firefox: uma medida de 43,99997 px. A correção aumenta os botões locais para 46 px, mantendo a exigência dos testes em 44 px. A revisão das capturas também levou a subabas que cabem em 320 px, remoção do título duplicado no modal e aplicação do botão escuro no escopo da assinatura.
 
 O axe registrou revisão manual de contraste em elementos do modal porque não conseguiu determinar o fundo por sobreposição. Nas capturas inspecionadas de iPhone e Android, os textos estão legíveis e sem obstrução: texto #3f544a sobre branco tem contraste 8,14:1; título e consentimento usam #0b0d0c sobre branco. Nenhuma regra automática foi suprimida e o toast foi mantido nas auditorias.
+
+
+A regressão de 0176294 encontrou uma variação de rasterização do rodapé auxiliar no CV-AGE-006 desktop Chromium. O comparativo de 1920×1080 é idêntico fora de x29 y991 largura82 altura42. Foi reutilizada a exceção de rodapé autorizada pelo responsável, limitada ao caso/navegador e registrada em `e2e/visual/review-auxiliary-text-exceptions.md`; referências e tolerância não foram alteradas. Isso não constitui uma falha da contratação ou mudança na Agenda.

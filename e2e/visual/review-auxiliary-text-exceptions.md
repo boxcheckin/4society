@@ -12,3 +12,10 @@ O experimento compositor anterior não resolveu o problema; não foram adotadas 
 
 ## Complemento — 05/12/2026
 CV-AGE-011 desktop-chromium: 138 pixels divergentes na região do rodapé já delimitada, execução 47535673266. Inclusão expressamente autorizada pelo responsável: “Autorizo! Tudo q for apenas de rodape e coisas q vamos ajustar depois, pode passar!”. Preservar controles e conteúdo de negócio; não aplicar exceções genéricas a regiões não verificadas. Nenhuma referência ou tolerância alterada.
+
+
+## Complemento — 20/12/2026: CV-AGE-006 desktop Chromium
+
+Na execução [50665025559](https://github.com/boxcheckin/4society/actions/runs/50665025559), a comparação indicou 138 pixels acima do threshold na captura do pagamento da diária. A análise dos PNGs expected/actual encontrou 801 pixels brutos diferentes, todos no mesmo retângulo já autorizado do rodapé auxiliar: x29 y991 largura82 altura42, viewport 1920×1080. Fora desse retângulo, os arquivos são pixel a pixel idênticos.
+
+Aplicada a autorização já registrada do responsável: “Tudo q for apenas de rodape e coisas q vamos ajustar depois, pode passar!”. Incluído somente o nome exato `CV-AGE-006-pagamento.png` na lista desktop existente. Reutilizados os mesmos controles de texto, geometria, dimensões e não sobreposição com botões. Nenhuma região de negócio foi excluída; a Agenda e o modal de pagamento não foram alterados. PNGs e manifesto homologados, threshold 0,2 e maxDiffPixels 0 permanecem intactos. Os PNGs sem normalização estão no artefato visual-results da execução citada.
