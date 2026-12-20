@@ -694,5 +694,21 @@
     "title": "Comprovante e aprovação",
     "steps": "Executar fluxo financeiro integrado.",
     "expected": "Sem duplicidade, com permissões e valores preservados."
+  },
+  {
+    "id": "CT-FIN-027",
+    "module": "financeiro",
+    "req": "14",
+    "title": "Atalho e privacidade do jogador",
+    "steps": "Executar fluxo integrado real do protótipo.",
+    "expected": "Somente dados autorizados e presenças conferidas; sem duplicidades."
+  },
+  {
+    "id": "CT-FIN-028",
+    "module": "financeiro",
+    "req": "14",
+    "title": "Encerramento integrado e cobrança automática",
+    "steps": "Executar fluxo integrado real do protótipo.",
+    "expected": "Somente dados autorizados e presenças conferidas; sem duplicidades."
   }
 ]
