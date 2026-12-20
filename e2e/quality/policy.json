@@ -254,7 +254,18 @@
       "CT-FIN-025",
       "CT-FIN-026",
       "CT-FIN-027",
-      "CT-FIN-028"
+      "CT-FIN-028",
+      "CT-PLA-001",
+      "CT-PLA-002",
+      "CT-PLA-003",
+      "CT-PLA-004",
+      "CT-PLA-005",
+      "CT-PLA-006",
+      "CT-PLA-007",
+      "CT-PLA-008",
+      "CT-PLA-009",
+      "CT-PLA-010",
+      "CT-PLA-011"
     ],
     "visual": [
       "CV-ADM-001",
@@ -409,7 +420,9 @@
       "CA-FIN-001",
       "CA-FIN-002",
       "CA-FIN-003",
-      "CA-FIN-004"
+      "CA-FIN-004",
+      "CA-PLA-001",
+      "CA-PLA-002"
     ],
     "smoke": [
       "CT-SMK-001",

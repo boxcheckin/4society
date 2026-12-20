@@ -267,9 +267,9 @@
     "id": "CT-PER-019",
     "module": "perfil",
     "req": "05",
-    "title": "Área de plano sem cobrança",
+    "title": "Acesso a planos sem cobrança real",
     "steps": "Abrir Meu plano e assinaturas.",
-    "expected": "Modelo comercial em discussão, nenhuma cobrança disponível."
+    "expected": "Free gratuito e contratação simulada; nenhuma cobrança real."
   },
   {
     "id": "CT-PER-020",
@@ -710,5 +710,93 @@
     "title": "Encerramento integrado e cobrança automática",
     "steps": "Executar fluxo integrado real do protótipo.",
     "expected": "Somente dados autorizados e presenças conferidas; sem duplicidades."
+  },
+  {
+    "id": "CT-PLA-001",
+    "module": "planos",
+    "req": "15.1",
+    "title": "Entrada no Perfil e Free",
+    "steps": "Abrir Perfil e Meu plano e assinaturas.",
+    "expected": "Free gratuito, saldo zero; acesso a Explorar mantido."
+  },
+  {
+    "id": "CT-PLA-002",
+    "module": "planos",
+    "req": "15.1",
+    "title": "Valores e benefícios",
+    "steps": "Conferir os cards dos três planos.",
+    "expected": "Free 0; Plano 5 R$ 14,90; Plano 10 R$ 24,90 e respectivas cotas."
+  },
+  {
+    "id": "CT-PLA-003",
+    "module": "planos",
+    "req": "15.1",
+    "title": "Resumo e aceite obrigatório",
+    "steps": "Abrir Plano 5; escolher PIX; cancelar sem confirmar.",
+    "expected": "Confirmar exige método e aceite; nenhum estado é alterado."
+  },
+  {
+    "id": "CT-PLA-004",
+    "module": "planos",
+    "req": "15.1",
+    "title": "Contratação PIX e persistência",
+    "steps": "Contratar Plano 5; recarregar; reabrir Perfil.",
+    "expected": "Assinatura ativa, saldo 5 e histórico único."
+  },
+  {
+    "id": "CT-PLA-005",
+    "module": "planos",
+    "req": "15.1",
+    "title": "Contratação por cartão",
+    "steps": "Contratar Plano 10 por cartão e abrir histórico.",
+    "expected": "Saldo 10 e preço de R$ 24,90 sem dados bancários."
+  },
+  {
+    "id": "CT-PLA-006",
+    "module": "planos",
+    "req": "15.1",
+    "title": "Preço avulso não definido",
+    "steps": "Abrir avulsa sem configuração; testar valores inválidos.",
+    "expected": "Contratação desabilitada e nenhum valor comercial presumido."
+  },
+  {
+    "id": "CT-PLA-007",
+    "module": "planos",
+    "req": "15.1",
+    "title": "Avulsa configurável e quantidade",
+    "steps": "Configurar somente preço fictício QA; aumentar e diminuir; confirmar compra.",
+    "expected": "Total reflete quantidade e valor; saldo avulso independente."
+  },
+  {
+    "id": "CT-PLA-008",
+    "module": "planos",
+    "req": "15.1",
+    "title": "Separação de cobranças",
+    "steps": "Contratar plano e navegar para cobranças dos grupos.",
+    "expected": "Histórico pessoal independente; estado do financeiro do grupo inalterado."
+  },
+  {
+    "id": "CT-PLA-009",
+    "module": "planos",
+    "req": "15.1",
+    "title": "Permissões e reflow",
+    "steps": "Abrir em 320px; verificar cinco itens, alvos e acesso privado.",
+    "expected": "Sem overflow; alvos de 44px; plano não aparece no perfil público."
+  },
+  {
+    "id": "CT-PLA-010",
+    "module": "planos",
+    "req": "15.1",
+    "title": "Free e aprovação externa",
+    "steps": "Consultar Explorar; aprovar candidato Free da fixture Tela 08; abrir pagamento.",
+    "expected": "Consulta livre; confirmação exige avulsa ou plano; nenhuma participação consumida."
+  },
+  {
+    "id": "CT-PLA-011",
+    "module": "planos",
+    "req": "15.1",
+    "title": "Isolamento e prevenção de repetição",
+    "steps": "Contratar, reabrir, tentar nova contratação e alternar cenários.",
+    "expected": "Não duplica compra nem mistura cenários."
   }
 ]

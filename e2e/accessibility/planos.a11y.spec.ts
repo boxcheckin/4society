@@ -1,0 +1,6 @@
+import {test,expect} from '@playwright/test';
+import {HomePage} from '../pages/home.page';
+import {auditAccessibility} from './audit';
+async function open(page:any){const h=new HomePage(page);await h.open('#perfil');await h.profile('plan');return h}
+test('CA-PLA-001 | tela de planos e controles',async({page})=>{const h=await open(page);await h.widthOK();await auditAccessibility(page,'CA-PLA-001');await test.info().attach('planos-'+test.info().project.name+'.png',{body:await page.screenshot({fullPage:true,animations:'disabled',scale:'css'}),contentType:'image/png'})});
+test('CA-PLA-002 | confirmação por teclado e foco',async({page})=>{const h=await open(page);const trigger=h.content.locator('[data-pl-select="five"]');await trigger.focus();await page.keyboard.press('Enter');await expect(h.dialog).toBeVisible();expect(await h.dialog.evaluate(el=>el.contains(document.activeElement))).toBe(true);await auditAccessibility(page,'CA-PLA-002');await test.info().attach('contratacao-'+test.info().project.name+'.png',{body:await page.screenshot({animations:'disabled',scale:'css'}),contentType:'image/png'});await page.keyboard.press('Escape');await expect(h.dialog).toBeHidden();await expect(trigger).toBeFocused()});

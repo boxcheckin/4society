@@ -32,3 +32,10 @@ Base: ecaa2fdea45ab856ce9a288ca3aa5a84ce1adf4a; pipeline anterior 49528028286. P
 | 059–070 | Master não implementada; CT-AGE-045 e CT-PER-017 são apenas simulações de exclusão/denúncia. |
 
 CT-AUD-001 a 006 incluídos na política obrigatória, sem skips ou alteração de tolerância visual.
+
+
+## 20/12/2026 — Tela 15.1
+
+RN15-01–10: CT-PLA-001–011 + CT-PER-019; CA-PLA-001–002. QA-AUD-038/039/050/051/058: cobertura parcial da contratação local, quantidade, navegação, acessibilidade e barreira Free já existente na fixture da Tela 08. A integração transacional com o saldo da candidatura real do protótipo fica para 15.3 (não confundir com a fixture de jogadores da Tela 08). QA-AUD-040–043 e 052–057 continuam pendentes segundo seu escopo.
+
+Preço avulso: sem valor inicial. Configuração exclusivamente para QA via localStorage, chave `4society.qa.plans.avulsa.priceCents`, inteiro positivo em centavos. Não é autorização comercial; Área Master deverá fornecer o controle autorizado. Teste usa 123 centavos fictícios. Ciclo/renovação exibidos como previsão inicial; gestão e alterações de planos serão feitas em 15.2. Persistência isolada por cenário fictício, sem backend. Nenhuma referência visual anterior foi substituída. Novas capturas nos anexos de acessibilidade aguardam revisão; não são baseline homologado.

@@ -91,10 +91,10 @@ test.describe('perfil | requisitos 04',()=>{
     const h=new HomePage(page); await h.open("#perfil");
     await h.profile('security'); await h.edit('p-code','000000'); await h.edit('p-pass','SenhaFicticia123!'); await h.edit('p-pass2','SenhaFicticia123!'); await h.save(); await expect(h.field('p-code')).toHaveAttribute('aria-invalid','true'); await h.edit('p-code','123456'); await h.save(); await expect(h.content.locator('.profile-hero')).toBeVisible(); await expect(h.toast).toContainText('Senha alterada na simulação');
   });
-  // Abrir Meu plano e assinaturas. Resultado esperado: Modelo comercial em discussão, nenhuma cobrança disponível.
-  test("CT-PER-019 | Área de plano sem cobrança",async({page})=>{
+  // Abrir Meu plano e assinaturas. Resultado esperado: Free gratuito e contratação simulada, nenhuma cobrança real.
+  test("CT-PER-019 | Área de plano sem cobrança real",async({page})=>{
     const h=new HomePage(page); await h.open("#perfil");
-    await h.profile('plan'); await expect(h.content).toContainText('Nenhuma contratação ou cobrança');
+    await h.profile('plan'); await expect(h.field('pl-current')).toHaveText('Free'); await expect(h.content).toContainText('nenhum dado bancário ou cobrança real');
   });
   // Abrir Perfil e editar dados pessoais; verificar largura. Resultado esperado: Sem overflow horizontal do documento nas duas telas.
   test("CT-PER-020 | Responsividade do perfil",async({page})=>{
