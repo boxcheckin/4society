@@ -670,5 +670,29 @@
     "title": "Navegação e responsividade",
     "steps": "Abrir as quatro subabas financeiras.",
     "expected": "Aba ativa identificada e sem overflow horizontal."
+  },
+  {
+    "id": "CT-FIN-024",
+    "module": "financeiro",
+    "req": "14",
+    "title": "Exceção por pelada",
+    "steps": "Executar fluxo financeiro integrado.",
+    "expected": "Sem duplicidade, com permissões e valores preservados."
+  },
+  {
+    "id": "CT-FIN-025",
+    "module": "financeiro",
+    "req": "14",
+    "title": "Geração automática mensal",
+    "steps": "Executar fluxo financeiro integrado.",
+    "expected": "Sem duplicidade, com permissões e valores preservados."
+  },
+  {
+    "id": "CT-FIN-026",
+    "module": "financeiro",
+    "req": "14",
+    "title": "Comprovante e aprovação",
+    "steps": "Executar fluxo financeiro integrado.",
+    "expected": "Sem duplicidade, com permissões e valores preservados."
   }
 ]
