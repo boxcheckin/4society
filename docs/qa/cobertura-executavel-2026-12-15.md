@@ -44,3 +44,8 @@ Preço avulso: sem valor inicial. Configuração exclusivamente para QA via loca
 ## 20/12/2026 — Tela 15.2
 
 A base da 15.1 foi aprovada no pipeline 50640907095: 1.032 funcionais, 260 visuais, 352 de acessibilidade e 48 smoke. RN15-11–20: CT-PLA-012–025 e CA-PLA-003–004, obrigatórios na política. Detalhes, decisões de simulação, migração e limitações em `docs/qa/tela-15-2-ciclos.md`. Os testes desta etapa aguardam o novo CI.
+
+
+### Precisão do vínculo QA-AUD
+
+As menções anteriores a QA-AUD-038–039 como cobertura de contratação/ciclo não encerram esses casos. A matriz original exige convites, liberação de reservas e consumo por lote, ainda dependentes da 15.3. A 15.2 cobre parcialmente QA-AUD-040 (upgrade/downgrade com uso), sem encerrar reservas e capacidade. QA-AUD-041 fica na 15.4; 042 e 058 dependem da 15.3; 043 depende de cupons/concorrência. QA-AUD-050–051 recebem verificações da quantidade e mobile.

@@ -33,6 +33,6 @@ CT-PLA-023 verifica falha de armazenamento sem falsa confirmação. CT-PLA-025 r
 
 ## Auditoria e pendências
 
-QA-AUD-038–039 e 058 têm cobertura adicional parcial de ciclo/cobrança; QA-AUD-050–051 têm quantidade existente, reflow, toque e quatro projetos. QA-AUD-040–043, 052–057 permanecem dependentes dos respectivos lotes/cupons/indicação/contestações. As regras RN15-30, 36 e 37 continuam aguardando decisão e não foram presumidas.
+QA-AUD-040: cobertura parcial de upgrade/downgrade e preservação do uso já feito; reservas e capacidade dependem das etapas seguintes. QA-AUD-038–039 e 042 (convites, lotes, restituições e reservas) continuam na 15.3. QA-AUD-041 (experiência de grupo) fica na 15.4; QA-AUD-043 e 052–057 dependem dos respectivos cupons, concorrência, indicação e contestações. QA-AUD-050–051: quantidade existente, reflow, toque e quatro projetos. QA-AUD-058: integração do saldo compartilhado com candidaturas ainda pendente. As regras RN15-30, 36 e 37 continuam aguardando decisão e não foram presumidas.
 
 Nenhuma tolerância visual, referência homologada, retry, skip ou critério de gate foi alterado. A submissão deste código à regressão não equivale à homologação dos seus resultados.
