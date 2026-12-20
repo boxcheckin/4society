@@ -1009,6 +1009,7 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-fng]
 const plPlans=Object.freeze({free:{name:'Free',price:0,quota:0},five:{name:'Plano 5',price:1490,quota:5},ten:{name:'Plano 10',price:2490,quota:10}});
 const plKey=(owner=scenario)=> '4society.qa.plans.v1.'+owner;
 const plConfigKey='4society.qa.plans.avulsa.priceCents';
+const plNoticeReadKey=(owner=scenario)=>'4society.qa.plans.v1.noticeReads.'+owner;
 const plMoney=c=>(c/100).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
 const plEmpty=()=>({version:2,plan:'free',status:'free',started:null,renewal:null,monthly:0,extra:0,history:[],charges:[],notices:[],autoRenew:false,pendingPlan:null,cancelAtEnd:false,anchor:null,contractPrice:0,method:'PIX',graceEndsAt:null});
 let plDraft=null,plView='plans',plStorageError='';
@@ -1069,7 +1070,7 @@ function plReconcile(d,now=new Date(),owner=scenario){
  }
  return d;
 }
-function plRead(owner=scenario){const d=plLoad(owner);try{const next=structuredClone(d);ppEnsure(next,owner);plReconcile(next,new Date(),owner);ppPrepare(next,owner,false);return next}catch(e){plStorageError=String(e.message||e);return {...d,readOnly:true}}}
+function plRead(owner=scenario){const d=plLoad(owner);try{const next=structuredClone(d);ppEnsure(next,owner);plReconcile(next,new Date(),owner);ppPrepare(next,owner,false);try{const ids=JSON.parse(localStorage.getItem(plNoticeReadKey(owner))||'[]');if(Array.isArray(ids)&&ids.every(x=>typeof x==='string'))next.notices.forEach(n=>{if(ids.includes(n.id))n.read=true})}catch{}return next}catch(e){plStorageError=String(e.message||e);return {...d,readOnly:true}}}
 function plQuote(d,target,now=new Date()){
  if(d.status!=='active'||plPlans[target]?.price<=d.contractPrice||d.plan!=='five'||target!=='ten')return null;
  const span=Date.parse(d.renewal)-Date.parse(d.started),remaining=Math.max(0,Math.min(span,Date.parse(d.renewal)-now.getTime()));
@@ -1179,7 +1180,7 @@ function plCheckout(kind){
 }
 function plStartAction(op){
  if(!plAllowed())return;const d=plRead();
- if(op==='read'){void ppLock(()=>{const next=plRead();if(plManage(next,op,crypto.randomUUID())&&plWrite(next))render()});return}
+ if(op==='read'){try{const previous=JSON.parse(localStorage.getItem(plNoticeReadKey())||'[]'),ids=[...new Set([...(Array.isArray(previous)?previous.filter(x=>typeof x==='string'):[]),...d.notices.map(n=>n.id)])];localStorage.setItem(plNoticeReadKey(),JSON.stringify(ids));render()}catch{toast('Não foi possível salvar a leitura dos avisos.')}return}
  const spec=plActionSpec(op,d);if(!spec)return;
  plDraft={type:'action',op,...spec,scenario,key:plKey(),snapshot:JSON.stringify(d),id:crypto.randomUUID()};plCheckoutRender();
 }
@@ -1420,7 +1421,7 @@ async function ppApply(id,op,input={}){
   }else if(op==='confirm'){
    if(!admin||a.state!=='proof'||a.cancelPending)return fail('Confirmação indisponível.');
    if(ppConflict(a,d))return fail('Conflito de horário com outra participação aprovada.');
-   if(ppCapacity(a,r)<0)return fail('Vaga indisponível.');
+   if(ppCapacity(a,r)<=0)return fail('Vaga indisponível.');
    if(!a.internal){
     if(a.creditMissing||a.allocation.length!==1||a.creditConsumed)return fail('Saldo indisponível. Regularize antes de confirmar.');
     const l=d.lots.find(l=>l.id===a.allocation[0].lot);if(!l||l.reserved<1||l.expiresAt&&Date.parse(l.expiresAt)<=now.getTime())return fail('Reserva vencida. Regularize antes de confirmar.');
