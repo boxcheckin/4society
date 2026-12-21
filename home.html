@@ -1435,6 +1435,7 @@ async function ppSubmit(source){
  if(mode!=='Jogador'||profileDeleted)return {ok:false,message:'Acesso restrito.'};const owner=scenario,e=ppEvent(source),g=exPublic(source);
  if(!e||!g||ppRoot().events[e.event]?.cancelled)return {ok:false,message:'Pelada indisponível.'};
  return ppTransaction(owner,(d,r)=>{
+  if(mode!=='Jogador'||profileDeleted||scenario!==owner)return {ok:false,message:'Perfil alterado. Confira a candidatura novamente.'};
   if(d.apps.some(a=>a.source===g.id&&!['cancelled','released','rejected'].includes(a.state)))return {ok:false,message:'Já existe candidatura para esta pelada.'};
   const wait=g.occupied>=g.total;if(wait&&!g.wait)return {ok:false,message:'Pelada sem vaga ou fila de espera.'};
   const id=(Object.keys(scenarios).indexOf(owner)+1)*1000000+d.nextApplication++;
@@ -1507,6 +1508,7 @@ async function ppApply(id,op,input={}){
 async function ppCancelEvent(id,input={}){
  const found=ppLookup(id);if(!found||!ppAdmin(found.a)||!String(input.reason||'').trim())return {ok:false,message:'Cancelamento exige ADM do grupo e motivo.'};
  return ppLock(()=>{
+  const fresh=ppLookup(id);if(!fresh||!ppAdmin(fresh.a))return {ok:false,message:'Permissão alterada. Cancelamento não realizado.'};
   const base=ppRoot(),r=structuredClone(base),event=found.a.event,actor=ppActor('admin'),now=new Date();if(r.events[event]?.cancelled)return {ok:false,message:'Pelada já cancelada.'};
   for(const [owner,stored] of Object.entries(r.wallets)){
    const d=plRead(owner);let changed=false;
