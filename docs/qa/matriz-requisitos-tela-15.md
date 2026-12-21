@@ -1,6 +1,6 @@
 # Tela 15 — Matriz aprovada (20/12/2026)
 
-Base: cdb1c8adf4b9da2377b5cbdce1c1d59c333723b8. Protótipo HTML/JS local; sem cobrança real. Modelo de coins descartado. Regras 36 e 37 aguardam decisão; demais aprovadas. Aprovação da regra não implica homologação da implementação.
+Base: cdb1c8adf4b9da2377b5cbdce1c1d59c333723b8. Protótipo HTML/JS local; sem cobrança real. Modelo de coins descartado. Regras 36 e 37 confirmadas pelo responsável em 20/12/2026; demais aprovadas. Aprovação da regra não implica homologação da implementação.
 
 | ID | Etapa | Regra | Decisão |
 |---|---|---|---|
@@ -39,8 +39,8 @@ Base: cdb1c8adf4b9da2377b5cbdce1c1d59c333723b8. Protótipo HTML/JS local; sem co
 | RN15-33 | 15.4 | 101 a 200: R$ 99,90/mês. | Aprovada |
 | RN15-34 | 15.4 | Acima de 200: personalizado. | Aprovada |
 | RN15-35 | 15.4 | Experiência gratuita de 15 dias. | Aprovada |
-| RN15-36 | 15.4 | Tratamento ao ultrapassar limite contratado; pendente de confirmação. | Pendente de confirmação |
-| RN15-37 | 15.4 | Funcionalidades após vencimento da assinatura; pendente de confirmação. | Pendente de confirmação |
+| RN15-36 | 15.4 | Preservar jogadores atuais e históricos; bloquear novas inclusões ao atingir ou exceder o limite contratado, inclusive na confirmação e em fluxos alternativos; liberar após adequação ou redução legítima. Operações esportivas permanecem disponíveis. | Aprovada em 20/12/2026; implementação pendente |
+| RN15-37 | 15.4 | Após vencimento e fim da tolerância, permitir consultas e conclusão consistente de peladas já em andamento; bloquear novas operações e novos inícios; regularização restaura acesso; isolamento por grupo. | Aprovada em 20/12/2026; implementação pendente |
 | RN15-38 | 15.5 | Cupom percentual. | Aprovada |
 | RN15-39 | 15.5 | Cupom de valor fixo. | Aprovada |
 | RN15-40 | 15.5 | Cupom de mensalidade gratuita. | Aprovada |
@@ -71,4 +71,4 @@ RN15-30 confirmada pelo usuário: vencimento mais próximo; empate pela aquisiç
 
 ## Andamento — 21/12/2026
 
-Tela 15.3 homologada pelo usuário com o pipeline 50812293458 aprovado no commit 298f730. Iniciada a parte aprovada da Tela 15.4 (RN15-31 a RN15-35). RN15-36 e RN15-37 permanecem pendentes; nenhuma política nova de bloqueio por excedente ou vencimento foi presumida.
+Tela 15.3 homologada pelo usuário com o pipeline 50812293458 aprovado no commit 298f730. Iniciada a parte aprovada da Tela 15.4 (RN15-31 a RN15-35). RN15-36 e RN15-37 foram posteriormente aprovadas pelo responsável; implementação e homologação ainda pendentes.
