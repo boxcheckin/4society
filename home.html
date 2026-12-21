@@ -1616,6 +1616,16 @@ function pgIds(){return groups.map((_,i)=>i).filter(i=>pgCan(i))}
 function pgCount(id){const n=groups[id]?.count;if(!Number.isSafeInteger(n)||n<0)throw Error('Quantidade de jogadores inválida.');return n}
 // RN15-36: policy independent of administrative billing permissions.
 function pgCapacity(d,count){if(!Number.isSafeInteger(count)||count<0)throw Error('Quantidade de jogadores inválida.');const limit=d?.status==='active'?pgPlans[d.plan]?.limit:null;return {count,limit,allowed:limit==null||count<limit}}
+// RN15-37: group-specific policy; reads and regularization remain separate from operational writes.
+function pgGraceDays(id){try{const c=JSON.parse(localStorage.getItem('4society.qa.groups.billing.'+id)||'null');return Number.isInteger(c?.graceDays)&&c.graceDays>=0&&c.graceDays<=365?c.graceDays:0}catch{return 0}}
+function pgOperationalPolicy(d,now=new Date(),graceDays=pgGraceDays(d.group)){
+ const state=pgReconcile(structuredClone(d),now);
+ if(state.status!=='expired')return {read:true,write:true,finish:true,regularize:true,status:state.status};
+ const end=Date.parse(state.plan?state.renewal:state.trialEnds);
+ const days=state.plan&&Number.isInteger(graceDays)&&graceDays>=0&&graceDays<=365?graceDays:0;
+ const grace=Number.isFinite(end)&&now.getTime()<end+days*86400000;
+ return {read:true,write:grace,finish:true,regularize:true,status:grace?'grace':'restricted'};
+}
 function pgRecommended(count){if(!Number.isSafeInteger(count)||count<0)return null;return count<=50?'small':count<=100?'medium':count<=200?'large':'custom'}
 function pgEmpty(id){return {version:1,group:id,revision:0,status:'none',trialStarted:null,trialEnds:null,trialUsed:false,plan:null,started:null,renewal:null,anchor:null,autoRenew:false,price:null,method:null,history:[],bills:[]}}
 function pgValidate(d,id){
