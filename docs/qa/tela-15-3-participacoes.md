@@ -27,7 +27,7 @@ Decisões explicitamente confirmadas pelo usuário em 20/12/2026: ordem RN15-30 
 - Candidaturas administrativas exigem responsável autorizado do grupo correto. A carteira do candidato é movimentada, nunca a do ADM. Participações internas não usam saldo da plataforma. Ingresso no grupo libera reserva externa ainda não consumida.
 - Diária ilustrativa de R$ 25,00 continua no fluxo de demonstração dos grupos. Devolução financeira e devolução de participação são decisões distintas. Nenhum pagamento ou reembolso real é processado.
 - Cancelamento de pelada pelo responsável, com motivo, concilia as carteiras afetadas em uma escrita; não gera reembolso monetário automático.
-- Registro canônico `4society.qa.plans.v1.ledger` reúne carteiras e candidaturas, com revisão e invariantes. Cada lote mantém quantidade = disponível + reservado + consumido + vencido. Web Locks serializa mutações entre abas; sem suporte, operações são recusadas.
+- Registro canônico IndexedDB `4society.participations/state/root` reúne carteiras e candidaturas, com revisão e invariantes. `4society.qa.plans.v1.ledger` mantém a réplica local para leitura e migração. Cada lote mantém quantidade = disponível + reservado + consumido + vencido. Web Locks serializa mutações entre abas; sem suporte, operações são recusadas.
 - Leitura produz projeção sem escrita concorrente. Reconciliação persistida sob o mesmo bloqueio. Dados antigos por cenário são migrados preservando saldo, contratos e históricos; os registros antigos são mantidos. Dados inválidos e falhas de armazenamento bloqueiam escrita.
 - Cenários QA representam pessoas distintas. Crie candidatura em `new` e analise em `admin`. As cinco candidaturas antigas de demonstração continuam isoladas para preservar a homologação e seus testes; as candidaturas criadas nesta etapa usam a carteira pessoal real da prévia.
 
@@ -41,10 +41,18 @@ Controle de acesso e atomicidade são simulações locais. Autorização de serv
 
 ## Validação
 
-20 testes de invariantes em `e2e/participacoes-model.test.mjs`, obrigatórios no workflow funcional antes do Playwright. 20 novos cenários `CT-PLA-026` a `CT-PLA-045` nos quatro ambientes; três cenários de acessibilidade `CA-PLA-005` a `CA-PLA-007`, com imagens anexadas ao relatório. Catálogo e política ampliados sem remover casos, alterar tolerâncias ou atualizar referências visuais anteriores.
+23 testes de invariantes em `e2e/participacoes-model.test.mjs`, obrigatórios no workflow funcional antes do Playwright. 22 novos cenários `CT-PLA-026` a `CT-PLA-047` nos quatro ambientes; três cenários de acessibilidade `CA-PLA-005` a `CA-PLA-007`, com imagens anexadas ao relatório. Catálogo e política ampliados sem remover casos, alterar tolerâncias ou atualizar referências visuais anteriores.
 
-Totais esperados após aprovação: 1.168 funcionais, 260 visuais, 372 de acessibilidade e 48 smoke, mais os 20 testes locais de invariantes. Até a confirmação das ferramentas, estes totais representam a política esperada, não resultado aprovado.
+Totais esperados após aprovação: 1.176 funcionais, 260 visuais, 372 de acessibilidade e 48 smoke, mais os 23 testes locais de invariantes. Até a confirmação das ferramentas, estes totais representam a política esperada, não resultado aprovado.
 
 Cobertura complementar: QA-AUD-038 (vínculo adquirido), 039 (ordem e duplicidade), 040 (upgrade/downgrade pessoais com reserva), 042 (devolução de lote vencido), 050/051 (quantidade e reflow), 054 e 058. QA-AUD-040 permanece parcial quanto à capacidade de grupos; 041, cupons de 043/052/053, contestação 055, preço futuro 056 e indicação 057 pertencem às próximas etapas. Eventos reais de pagamento continuam dependentes de backend.
 
-O workflow verifica primeiro os 20 casos novos em Chromium desktop, interrompendo cedo em falhas; só então executa toda a política funcional nos quatro ambientes. Nenhum caso é dispensado no relatório obrigatório. Avisos lidos usam marcador separado da carteira para resposta imediata sem escrever saldo fora do bloqueio transacional.
+O workflow verifica primeiro os 22 casos novos em Chromium desktop, interrompendo cedo em falhas; só então executa toda a política funcional nos quatro ambientes. Nenhum caso é dispensado no relatório obrigatório. Avisos lidos usam marcador separado da carteira para resposta imediata sem escrever saldo fora do bloqueio transacional.
+
+## Correção de concorrência WebKit — 21/12/2026
+
+O run 50674690238 aprovou 1.167 funcionais e reprovou CT-PLA-041 no iPhone WebKit: duas abas retornaram aprovação para a última unidade. Visual, acessibilidade e Smoke passaram; a etapa permaneceu bloqueada.
+
+Cada mutação agora lê o registro compartilhado em transação readwrite de IndexedDB sob Web Locks. A transação grava o estado completo e só retorna sucesso após o commit. Leituras antigas da réplica local não entram no cálculo de uma nova movimentação. Falha/abort restaura a réplica anterior; IndexedDB indisponível bloqueia escrita. A contratação só fecha o modal após a confirmação da transação. O adaptador síncrono plWrite dos cenários antigos encaminha sua alteração ao mesmo coordenador, preservando as suítes anteriores.
+
+CT-PLA-046 força réplica antiga e CT-PLA-047 provoca abort da gravação. O workflow executa CT-PLA-041/046/047 no iPhone em três execuções independentes antes da regressão completa. São verificações adicionais; a política final mantém todas as execuções obrigatórias nos quatro ambientes, sem retries.

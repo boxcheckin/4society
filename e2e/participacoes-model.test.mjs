@@ -4,10 +4,23 @@ import assert from 'node:assert/strict';
 import {test} from 'node:test';
 const html=readFileSync(new URL('../home.html',import.meta.url),'utf8');
 const take=(start,end)=>html.slice(html.indexOf(start),html.indexOf(end,html.indexOf(start)));
-function model(){
+function coordinator(){
+ let root,created=false,queue=Promise.resolve(),fail=false;
+ const db={createObjectStore(){},close(){},transaction(){
+  let staged=root,aborted=false,scheduled=false;
+  const tx={error:null,abort(){if(aborted)return;aborted=true;queueMicrotask(()=>tx.onabort?.())},objectStore(){return {
+   get(){const req={};queueMicrotask(()=>{if(aborted)return;req.result=structuredClone(root);req.onsuccess?.();complete()});return req},
+   put(value){staged=structuredClone(value)},
+  }}};
+  function complete(){if(scheduled)return;scheduled=true;queueMicrotask(()=>{if(aborted)return;if(fail){fail=false;tx.error=Error('Falha no commit IndexedDB');tx.abort();return}root=structuredClone(staged);tx.oncomplete?.()})}
+  return tx;
+ }};
+ return {indexedDB:{open(){const req={};queueMicrotask(()=>{req.result=db;if(!created){created=true;req.onupgradeneeded?.()}req.onsuccess?.()});return req}},locks:{request:(_key,fn)=>{const p=queue.then(fn);queue=p.catch(()=>{});return p}},fail(){fail=true},getRoot:()=>structuredClone(root)};
+}
+function model(shared=coordinator()){
  const data=new Map();let clock=Date.parse('2026-12-16T15:00:00Z'),queue=Promise.resolve();
  class Clock extends Date {constructor(...args){super(...(args.length?args:[clock]))}static now(){return clock}}
- const ctx=vm.createContext({Date:Clock,console,structuredClone,crypto:globalThis.crypto,navigator:{locks:{request:(_key,fn)=>{const p=queue.then(fn);queue=p.catch(()=>{});return p}}},localStorage:{getItem:k=>data.get(k)??null,setItem:(k,v)=>data.set(k,v)}});
+ const ctx=vm.createContext({Date:Clock,console,structuredClone,crypto:globalThis.crypto,indexedDB:shared.indexedDB,navigator:{locks:shared.locks},localStorage:{getItem:k=>data.get(k)??null,setItem:(k,v)=>data.set(k,v)}});
  vm.runInContext(`const scenarios={admin:'ADM',new:'Novo',player:'Jogador'};let scenario='new',mode='Jogador',profileDeleted=false,selectedGroup=0;const player={position:'Meia',level:'Recreativo'};let internal=false;const gActive=()=>internal;const profileName=()=>scenario;const caAllowed=()=>mode==='Admin'&&scenario==='admin';const caActive=x=>['approved','proof','expired','confirmed'].includes(x.state);const games=[],caItems=[],caEvents=[{id:1,group:0,line:2,keeper:1},{id:2,group:0,line:2,keeper:1}];const exGames=[{id:1,visible:true,city:'ter',day:'18/12',time:'20h',name:'Primeira',occupied:0,total:2,wait:true},{id:2,visible:true,city:'ter',day:'17/12',time:'19h',name:'Segunda',occupied:0,total:2,wait:true},{id:3,visible:true,city:'ter',day:'18/12',time:'21h',name:'Conflito',occupied:0,total:2,wait:true}];const exPublic=id=>exGames.find(g=>g.id===Number(id));`,ctx);
  vm.runInContext(take('// Tela 15.1–15.2','function plCard'),ctx);
  vm.runInContext(take('// Tela 15.3 — núcleo','// Fim do núcleo'),ctx);
@@ -18,7 +31,7 @@ function model(){
  const apply=async(id,op,input={})=>{run("scenario='admin';mode='Admin'");return await run(`ppApply(${id},${JSON.stringify(op)},${JSON.stringify(input)})`)};
  const proof=async id=>{run("scenario='new';mode='Jogador'");return await run(`ppApply(${id},'proof',{proof:{name:'p.pdf',type:'application/pdf',size:12}})`)};
  const own=()=>run("scenario='new';mode='Jogador'");
- return {run,read,buy,submit,apply,proof,own,data,advance:ms=>{clock+=ms},date:date=>{clock=Date.parse(date)}};
+ return {run,read,buy,submit,apply,proof,own,data,shared,advance:ms=>{clock+=ms},date:date=>{clock=Date.parse(date)}};
 }
 test('compra, reserva, consumo e repetição sem débito duplicado',async()=>{const m=model();m.buy();const {id}=await m.submit();assert.equal((await m.apply(id,'approve')).ok,true);assert.equal(m.read().monthly,4);assert.equal(m.read().lots[0].reserved,1);assert.equal(m.read().lots[0].used,0);await m.proof(id);assert.equal((await m.apply(id,'confirm')).ok,true);assert.equal((await m.apply(id,'confirm')).ok,false);const d=m.read();assert.equal(d.lots[0].used,1);assert.equal(d.lots[0].reserved,0);assert.equal(d.moves.filter(x=>x.kind==='consume').length,1)});
 test('Free não confirma nem reserva; recusa não movimenta saldo',async()=>{const m=model();const {id}=await m.submit();assert.equal((await m.apply(id,'approve')).ok,false);assert.equal(m.read().apps[0].state,'pending');assert.equal((await m.apply(id,'reject',{reason:'Sem vaga'})).ok,true);assert.equal(m.read().moves.length,0)});
@@ -40,3 +53,6 @@ test('upgrade preserva reserva e só acrescenta a diferença de cota',async()=>{
 test('downgrade realoca reserva em análise para a cota do novo ciclo',async()=>{const m=model();m.buy();m.own();m.run(`{const d=plRead();plManage(d,'upgrade','up','PIX');plWrite(d)}`);const {id}=await m.submit();await m.apply(id,'approve');await m.proof(id);m.own();m.run(`{const d=plRead();plManage(d,'down-five','down','PIX');plWrite(d)}`);m.date('2027-01-16T15:00:00Z');const d=m.read();assert.equal(d.plan,'five');assert.equal(d.monthly,4);assert.equal(d.apps[0].state,'proof');assert.equal(d.apps[0].allocation[0].lot.startsWith('charge:renewal:'),true);assert.equal(d.lots.reduce((s,l)=>s+l.reserved,0),1);assert.equal(d.lots.filter(l=>l.source==='Plano 5'||l.source==='Upgrade').reduce((s,l)=>s+l.expired,0),10)});
 test('redução de capacidade bloqueia confirmação preservando a reserva',async()=>{const m=model();m.buy();const {id}=await m.submit();await m.apply(id,'approve');await m.proof(id);m.run('caEvents[0].line=0');assert.equal((await m.apply(id,'confirm')).ok,false);const d=m.read();assert.equal(d.apps[0].state,'proof');assert.equal(d.lots[0].reserved,1);assert.equal(d.lots[0].used,0)});
 test('duas carteiras disputam a última vaga sob o mesmo bloqueio',async()=>{const m=model();m.buy();const one=await m.submit();m.run("scenario='player';mode='Jogador';caEvents[0].line=1");m.buy();const two=await m.run('ppSubmit(1)');m.run("scenario='admin';mode='Admin'");const result=await Promise.all([m.run(`ppApply(${one.id},'approve')`),m.run(`ppApply(${two.id},'approve')`)]);assert.equal(result.filter(x=>x.ok).length,1);assert.equal(JSON.parse(m.run('JSON.stringify(ppAll())')).filter(a=>a.state==='approved').length,1)});
+test('réplicas locais antigas não aprovam duas candidaturas com uma unidade',async()=>{const shared=coordinator(),first=model(shared);first.buy('single','one');const one=await first.submit(1),two=await first.submit(2);const other=model(shared);for(const [k,v] of first.data)other.data.set(k,v);first.run("scenario='admin';mode='Admin'");other.run("scenario='admin';mode='Admin'");const result=await Promise.all([first.run(`ppApply(${one.id},'approve')`),other.run(`ppApply(${two.id},'approve')`)]);assert.equal(result.filter(r=>r.ok).length,1);const d=shared.getRoot().wallets.new;assert.equal(d.lots[0].reserved,1);assert.equal(d.apps.filter(a=>a.state==='approved').length,1)});
+test('abort de IndexedDB reverte a réplica e não confirma a operação',async()=>{const m=model();m.buy();const {id}=await m.submit();const before=JSON.stringify(m.shared.getRoot());m.shared.fail();assert.equal((await m.apply(id,'approve')).ok,false);assert.equal(JSON.stringify(m.shared.getRoot()),before);assert.equal(m.read().monthly,5);assert.equal(m.read().apps[0].state,'pending')});
+test('IndexedDB indisponível bloqueia movimentação sem perder saldo',async()=>{const m=model();m.buy();const {id}=await m.submit();m.run('ppDatabase=null;indexedDB=undefined');assert.equal((await m.apply(id,'approve')).ok,false);assert.equal(m.read().monthly,5);assert.equal(m.read().apps[0].state,'pending')});

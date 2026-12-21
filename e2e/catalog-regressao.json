@@ -1070,5 +1070,21 @@
     "title": "migração preserva saldo anterior e dados inválidos não são sobrescritos",
     "steps": "Executar o cenário em e2e/tests/planos-participacoes.spec.ts nos quatro ambientes da política.",
     "expected": "Saldo, candidatura, permissões e histórico conciliados; nenhuma operação duplicada ou débito na reserva definitiva."
+  },
+  {
+    "id": "CT-PLA-046",
+    "module": "planos-participacoes",
+    "req": "RN15-29 / QA-AUD-039",
+    "title": "Réplica local antiga não substitui saldo transacional",
+    "steps": "Guardar réplica anterior; aprovar primeira candidatura; forçar leitura da réplica antiga; tentar segunda aprovação.",
+    "expected": "Rejeitar segunda aprovação, mantendo uma reserva e saldo não negativo."
+  },
+  {
+    "id": "CT-PLA-047",
+    "module": "planos-participacoes",
+    "req": "RN15-29 / persistência",
+    "title": "Abort de IndexedDB preserva saldo e candidatura",
+    "steps": "Abortar transação na gravação; aprovar candidatura; conferir retorno, réplica e registro.",
+    "expected": "Não confirmar a aprovação; restaurar réplica; manter saldo e candidatura anteriores."
   }
 ]

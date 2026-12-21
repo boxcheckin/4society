@@ -1041,7 +1041,8 @@ function plWrite(d,owner=scenario,{prepared=false}={}){try{
  if(!ppOwnerValid(owner)||d.readOnly)throw Error('Carteira indisponível. Dados preservados.');
  const base=ppRoot(),old=base.wallets[owner];if(old&&(old.rev||0)!==(d.rev||0))throw Error('Saldo desatualizado.');
  if(!prepared)ppPrepare(d,owner,true);
- const next=structuredClone(d);next.rev=(d.rev||0)+1;base.wallets[owner]=next;ppCommitRoot(base,base.revision);d.rev=next.rev;plStorageError='';return true;
+ if(!ppOwnedLock&&ppSeedRoot===null)ppSeedRoot=structuredClone(base);
+ const next=structuredClone(d);next.rev=(d.rev||0)+1;base.wallets[owner]=next;ppCommitRoot(base,base.revision);if(!ppOwnedLock)ppQueueCompatibility(owner,next,d.rev||0);d.rev=next.rev;plStorageError='';return true;
  }catch(e){plStorageError='Não foi possível salvar a assinatura. Nenhuma operação foi confirmada.';return false}}
 function plCloseCycle(d,at){
  const old=plPlans[d.plan].name;plNotice(d,'end:'+d.renewal,'Período pago encerrado',old+' mantido até '+plDate(at)+'. Histórico e participações avulsas preservados.',at);
@@ -1207,10 +1208,10 @@ function plConfirmNow(){
   if(spec&&spec.amount===x.amount&&!d.charges.some(y=>y.id===x.id)&&!d.notices.some(y=>y.id===x.id))ok=plManage(d,x.op,x.id,method);
  }
  if(!ok){plDraft=null;close();render();toast('Condições alteradas. Revise a operação.');return}
- if(!plWrite(d)){toast(plStorageError);return}
- plDraft=null;close();render();$('pl-current')?.setAttribute('tabindex','-1');$('pl-current')?.focus();toast(x.type==='buy'?'Contratação simulada registrada.':'Alteração da assinatura registrada.');
+ if(!plWrite(d))return {ok:false,message:plStorageError};
+ return {ok:true,type:x.type};
 }
-async function plConfirm(){const r=await ppLock(()=>plConfirmNow());if(r?.ok===false)toast(r.message);return r}
+async function plConfirm(){const r=await ppLock(()=>plConfirmNow());if(r?.ok===false)toast(r.message);else if(r?.ok){plDraft=null;close();render();$('pl-current')?.setAttribute('tabindex','-1');$('pl-current')?.focus();toast(r.type==='buy'?'Contratação simulada registrada.':'Alteração da assinatura registrada.')}return r}
 document.addEventListener('change',e=>{if(e.target.matches('[name="pl-method"],#pl-consent'))plEnable()});
 document.addEventListener('click',e=>{
  const b=e.target.closest('button');if(!b||b.disabled||!plAllowed())return;
@@ -1228,7 +1229,7 @@ const ppStoreKey='4society.qa.plans.v1.ledger';
 const ppMoveLabels={acquisition:'Aquisição',reserve:'Reserva',consume:'Consumo',return:'Devolução',grant:'Concessão',expire:'Vencimento'};
 let ppBalanceView='lots',ppShowExpired=false,ppOwnedLock=false,ppBooting=false;
 function ppOwnerValid(owner){return Object.hasOwn(scenarios,owner)}
-function ppRoot(){const raw=localStorage.getItem(ppStoreKey);if(!raw)return {version:1,revision:0,wallets:{},events:{}};const r=JSON.parse(raw);if(r?.version!==1||!Number.isSafeInteger(r.revision)||r.revision<0||!r.wallets||Array.isArray(r.wallets)||!r.events||Array.isArray(r.events)||Object.keys(r.wallets).some(x=>!ppOwnerValid(x)))throw Error('Registro de saldo inválido; dados preservados.');return r}
+function ppRoot(){let raw=ppOwnedLock&&ppTxnRoot?JSON.stringify(ppTxnRoot):localStorage.getItem(ppStoreKey);if(!ppOwnedLock&&ppLatestRoot&&raw){const local=JSON.parse(raw);if(local.revision<ppLatestRoot.revision)raw=JSON.stringify(ppLatestRoot)}if(!raw)return {version:1,revision:0,wallets:{},events:{}};const r=JSON.parse(raw);if(r?.version!==1||!Number.isSafeInteger(r.revision)||r.revision<0||!r.wallets||Array.isArray(r.wallets)||!r.events||Array.isArray(r.events)||Object.keys(r.wallets).some(x=>!ppOwnerValid(x)))throw Error('Registro de saldo inválido; dados preservados.');return r}
 function ppPlanRaw(owner){if(!ppOwnerValid(owner))throw Error('Carteira inválida.');const r=ppRoot();return Object.hasOwn(r.wallets,owner)?r.wallets[owner]:JSON.parse(localStorage.getItem(plKey(owner))||'null')}
 function ppConfig(owner=scenario){
  let c={};try{c=JSON.parse(localStorage.getItem('4society.qa.participations.config.'+owner)||'{}')||{}}catch{}
@@ -1325,11 +1326,54 @@ function ppPrepare(d,owner,legacy=false,now=new Date()){
 function ppCommitRoot(r,expected){
  if(ppRoot().revision!==expected)throw Error('Saldo alterado em outro contexto. Atualize e tente novamente.');
  for(const [owner,d] of Object.entries(r.wallets)){if(!ppOwnerValid(owner)||d.apps.some(a=>a.owner!==owner))throw Error('Carteira inválida.');ppValidate(d)}
- const next={...r,revision:expected+1};localStorage.setItem(ppStoreKey,JSON.stringify(next));plStorageError='';return next;
+ const next={...r,revision:expected+1};localStorage.setItem(ppStoreKey,JSON.stringify(next));if(ppOwnedLock)ppTxnRoot=structuredClone(next);plStorageError='';return next;
+}
+let ppDatabase=null,ppTxnRoot=null,ppLatestRoot=null,ppSeedRoot=null,ppCompatibility=Promise.resolve();
+function ppOpenDatabase(){
+ if(ppDatabase)return ppDatabase;
+ ppDatabase=new Promise((resolve,reject)=>{
+  if(typeof indexedDB==='undefined'){reject(Error('Armazenamento transacional indisponível.'));return}
+  const request=indexedDB.open('4society.participations',1);
+  request.onupgradeneeded=()=>request.result.createObjectStore('state');
+  request.onerror=()=>{ppDatabase=null;reject(request.error||Error('Não foi possível abrir o saldo local.'))};
+  request.onblocked=()=>{ppDatabase=null;reject(Error('Feche versões antigas para atualizar o saldo.'))};
+  request.onsuccess=()=>{const db=request.result;db.onversionchange=()=>{db.close();ppDatabase=null};resolve(db)};
+ });return ppDatabase;
+}
+async function ppAtomic(fn){
+ const db=await ppOpenDatabase();
+ return new Promise(resolve=>{
+  const tx=db.transaction('state','readwrite'),store=tx.objectStore('state'),request=store.get('root');
+  let result,original=null,next=null,failed=false;
+  const restore=()=>{if(!original)return;ppLatestRoot=structuredClone(original);try{localStorage.setItem(ppStoreKey,JSON.stringify(original))}catch{}};
+  request.onsuccess=()=>{
+   ppOwnedLock=true;
+   try{
+    ppTxnRoot=request.result===undefined?(ppSeedRoot||ppRoot()):request.result;original=structuredClone(ppTxnRoot);ppRoot();
+    result=fn();if(result&&typeof result.then==='function')throw Error('Operação transacional deve ser síncrona.');
+    next=structuredClone(ppTxnRoot);
+    if(request.result===undefined||JSON.stringify(next)!==JSON.stringify(original))store.put(next,'root');
+   }catch(e){failed=true;plStorageError=String(e.message||e);result={ok:false,message:plStorageError};tx.abort()}
+   finally{ppTxnRoot=null;ppOwnedLock=false}
+  };
+  tx.oncomplete=()=>{
+   ppLatestRoot=structuredClone(next||original);ppSeedRoot=null;
+   try{const text=JSON.stringify(ppLatestRoot);if(localStorage.getItem(ppStoreKey)!==text)localStorage.setItem(ppStoreKey,text)}catch{}
+   resolve(result);
+  };
+  tx.onerror=()=>{};
+  tx.onabort=()=>{restore();if(!failed){plStorageError=String(tx.error?.message||'Não foi possível confirmar o saldo local.');result={ok:false,message:plStorageError}}resolve(result)};
+ });
 }
 async function ppLock(fn){
  if(typeof navigator==='undefined'||!navigator.locks?.request)return {ok:false,message:'Operação de saldo requer um navegador com suporte a bloqueio entre abas.'};
- return navigator.locks.request(ppStoreKey,()=>{ppOwnedLock=true;try{return fn()}catch(e){plStorageError=String(e.message||e);return {ok:false,message:plStorageError}}finally{ppOwnedLock=false}});
+ try{return await navigator.locks.request(ppStoreKey,()=>ppAtomic(fn))}catch(e){plStorageError=String(e.message||e);return {ok:false,message:plStorageError}}
+}
+// Adaptador dos cenários QA anteriores: a UI de saldo sempre usa ppLock.
+function ppQueueCompatibility(owner,next,expectedOwnerRevision){
+ const value=structuredClone(next);
+ const pending=ppLock(()=>{const root=ppRoot(),old=root.wallets[owner];if((old?.rev||0)!==expectedOwnerRevision)throw Error('Saldo QA desatualizado.');root.wallets[owner]=value;ppCommitRoot(root,root.revision);return {ok:true}});
+ ppCompatibility=Promise.all([ppCompatibility,pending]).then(results=>results.at(-1));
 }
 async function ppTransaction(owner,fn){
  if(!ppOwnerValid(owner))return {ok:false,message:'Carteira inválida.'};
