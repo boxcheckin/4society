@@ -1086,5 +1086,141 @@
     "title": "Abort de IndexedDB preserva saldo e candidatura",
     "steps": "Abortar transação na gravação; aprovar candidatura; conferir retorno, réplica e registro.",
     "expected": "Não confirmar a aprovação; restaurar réplica; manter saldo e candidatura anteriores."
+  },
+  {
+    "id": "CT-PLA-048",
+    "module": "assinaturas-grupos",
+    "req": "15.4 / RN15-31 a RN15-35 / QA-AUD-041",
+    "title": "acesso pelo Perfil e preços mensais dos grupos",
+    "steps": "Executar fluxo em e2e/tests/planos-grupos.spec.ts nos quatro ambientes.",
+    "expected": "Grupo, contrato, experiência, autorização e histórico isolados; sem cobrança ou conversão sem aceite."
+  },
+  {
+    "id": "CT-PLA-049",
+    "module": "assinaturas-grupos",
+    "req": "15.4 / RN15-31 a RN15-35 / QA-AUD-041",
+    "title": "fronteiras das faixas e personalizado sem valor arbitrário",
+    "steps": "Executar fluxo em e2e/tests/planos-grupos.spec.ts nos quatro ambientes.",
+    "expected": "Grupo, contrato, experiência, autorização e histórico isolados; sem cobrança ou conversão sem aceite."
+  },
+  {
+    "id": "CT-PLA-050",
+    "module": "assinaturas-grupos",
+    "req": "15.4 / RN15-31 a RN15-35 / QA-AUD-041",
+    "title": "resumo, aceite e pagamento explícitos",
+    "steps": "Executar fluxo em e2e/tests/planos-grupos.spec.ts nos quatro ambientes.",
+    "expected": "Grupo, contrato, experiência, autorização e histórico isolados; sem cobrança ou conversão sem aceite."
+  },
+  {
+    "id": "CT-PLA-051",
+    "module": "assinaturas-grupos",
+    "req": "15.4 / RN15-31 a RN15-35 / QA-AUD-041",
+    "title": "experiência de 15 dias e expiração sem cobrança",
+    "steps": "Executar fluxo em e2e/tests/planos-grupos.spec.ts nos quatro ambientes.",
+    "expected": "Grupo, contrato, experiência, autorização e histórico isolados; sem cobrança ou conversão sem aceite."
+  },
+  {
+    "id": "CT-PLA-052",
+    "module": "assinaturas-grupos",
+    "req": "15.4 / RN15-31 a RN15-35 / QA-AUD-041",
+    "title": "contratação durante experiência exige aceite e inicia período pago",
+    "steps": "Executar fluxo em e2e/tests/planos-grupos.spec.ts nos quatro ambientes.",
+    "expected": "Grupo, contrato, experiência, autorização e histórico isolados; sem cobrança ou conversão sem aceite."
+  },
+  {
+    "id": "CT-PLA-053",
+    "module": "assinaturas-grupos",
+    "req": "15.4 / RN15-31 a RN15-35 / QA-AUD-041",
+    "title": "grupos independentes com permissão financeira",
+    "steps": "Executar fluxo em e2e/tests/planos-grupos.spec.ts nos quatro ambientes.",
+    "expected": "Grupo, contrato, experiência, autorização e histórico isolados; sem cobrança ou conversão sem aceite."
+  },
+  {
+    "id": "CT-PLA-054",
+    "module": "assinaturas-grupos",
+    "req": "15.4 / RN15-31 a RN15-35 / QA-AUD-041",
+    "title": "jogador e colaborador sem acesso comercial",
+    "steps": "Executar fluxo em e2e/tests/planos-grupos.spec.ts nos quatro ambientes.",
+    "expected": "Grupo, contrato, experiência, autorização e histórico isolados; sem cobrança ou conversão sem aceite."
+  },
+  {
+    "id": "CT-PLA-055",
+    "module": "assinaturas-grupos",
+    "req": "15.4 / RN15-31 a RN15-35 / QA-AUD-041",
+    "title": "não mistura carteiras pessoais nem financeiro das peladas",
+    "steps": "Executar fluxo em e2e/tests/planos-grupos.spec.ts nos quatro ambientes.",
+    "expected": "Grupo, contrato, experiência, autorização e histórico isolados; sem cobrança ou conversão sem aceite."
+  },
+  {
+    "id": "CT-PLA-056",
+    "module": "assinaturas-grupos",
+    "req": "15.4 / RN15-31 a RN15-35 / QA-AUD-041",
+    "title": "renovação mensal única e desativação mantém período pago",
+    "steps": "Executar fluxo em e2e/tests/planos-grupos.spec.ts nos quatro ambientes.",
+    "expected": "Grupo, contrato, experiência, autorização e histórico isolados; sem cobrança ou conversão sem aceite."
+  },
+  {
+    "id": "CT-PLA-057",
+    "module": "assinaturas-grupos",
+    "req": "15.4 / RN15-31 a RN15-35 / QA-AUD-041",
+    "title": "sem renovação autorizada não há conversão ou cobrança futura",
+    "steps": "Executar fluxo em e2e/tests/planos-grupos.spec.ts nos quatro ambientes.",
+    "expected": "Grupo, contrato, experiência, autorização e histórico isolados; sem cobrança ou conversão sem aceite."
+  },
+  {
+    "id": "CT-PLA-058",
+    "module": "assinaturas-grupos",
+    "req": "15.4 / RN15-31 a RN15-35 / QA-AUD-041",
+    "title": "revalida quantidade no aceite e evita cobrança duplicada",
+    "steps": "Executar fluxo em e2e/tests/planos-grupos.spec.ts nos quatro ambientes.",
+    "expected": "Grupo, contrato, experiência, autorização e histórico isolados; sem cobrança ou conversão sem aceite."
+  },
+  {
+    "id": "CT-PLA-059",
+    "module": "assinaturas-grupos",
+    "req": "15.4 / RN15-31 a RN15-35 / QA-AUD-041",
+    "title": "perda de permissão com resumo aberto não confirma",
+    "steps": "Executar fluxo em e2e/tests/planos-grupos.spec.ts nos quatro ambientes.",
+    "expected": "Grupo, contrato, experiência, autorização e histórico isolados; sem cobrança ou conversão sem aceite."
+  },
+  {
+    "id": "CT-PLA-060",
+    "module": "assinaturas-grupos",
+    "req": "15.4 / RN15-31 a RN15-35 / QA-AUD-041",
+    "title": "abort de gravação não ativa experiência",
+    "steps": "Executar fluxo em e2e/tests/planos-grupos.spec.ts nos quatro ambientes.",
+    "expected": "Grupo, contrato, experiência, autorização e histórico isolados; sem cobrança ou conversão sem aceite."
+  },
+  {
+    "id": "CT-PLA-061",
+    "module": "assinaturas-grupos",
+    "req": "15.4 / RN15-31 a RN15-35 / QA-AUD-041",
+    "title": "reflow, cards compactos, toque e navegação preservada",
+    "steps": "Executar fluxo em e2e/tests/planos-grupos.spec.ts nos quatro ambientes.",
+    "expected": "Grupo, contrato, experiência, autorização e histórico isolados; sem cobrança ou conversão sem aceite."
+  },
+  {
+    "id": "CT-PLA-062",
+    "module": "assinaturas-grupos",
+    "req": "15.4 / RN15-31 a RN15-35 / QA-AUD-041",
+    "title": "histórico, PIX e persistência de contrato por grupo",
+    "steps": "Executar fluxo em e2e/tests/planos-grupos.spec.ts nos quatro ambientes.",
+    "expected": "Grupo, contrato, experiência, autorização e histórico isolados; sem cobrança ou conversão sem aceite."
+  },
+  {
+    "id": "CT-PLA-063",
+    "module": "assinaturas-grupos",
+    "req": "15.4 / RN15-31 a RN15-35 / QA-AUD-041",
+    "title": "excedente e vencimento não alteram módulos homologados sem decisão",
+    "steps": "Executar fluxo em e2e/tests/planos-grupos.spec.ts nos quatro ambientes.",
+    "expected": "Grupo, contrato, experiência, autorização e histórico isolados; sem cobrança ou conversão sem aceite."
+  },
+  {
+    "id": "CT-PLA-064",
+    "module": "assinaturas-grupos",
+    "req": "15.4 / RN15-31 a RN15-35 / QA-AUD-041",
+    "title": "proprietário consulta e desativa renovação de grupo encerrado",
+    "steps": "Executar fluxo em e2e/tests/planos-grupos.spec.ts nos quatro ambientes.",
+    "expected": "Grupo, contrato, experiência, autorização e histórico isolados; sem cobrança ou conversão sem aceite."
   }
 ]

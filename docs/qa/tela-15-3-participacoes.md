@@ -60,3 +60,7 @@ CT-PLA-046 força réplica antiga e CT-PLA-047 provoca abort da gravação. O wo
 A identidade e a autorização do grupo são revalidadas dentro da transação, incluindo troca de perfil/grupo enquanto a operação aguarda. Dois testes de invariantes exercitam essas mudanças de contexto sem autorizar movimentação.
 
 A reconciliação também atualiza a tela quando apenas a réplica local foi removida ou ficou antiga, mesmo sem alterar o registro canônico. CT-PLA-045 verifica recuperação automática da assinatura visível sem outra interação.
+
+## Homologação — 21/12/2026
+
+Homologação autorizada pelo usuário após o commit `298f730f7211e5e33582aca366a9353513cdbb8d` e o pipeline https://github.com/boxcheckin/4society/actions/runs/50812293458: 1.176 funcionais, 260 visuais, 372 acessibilidade, 48 smoke, 26 invariantes e Quality Gate aprovados. A tentativa de acessibilidade foi repetida por HTTP 403 na preparação APT, antes de executar testes; a nova preparação e todos os casos passaram. Nenhuma publicação em produção.

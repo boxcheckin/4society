@@ -68,3 +68,7 @@ Base: cdb1c8adf4b9da2377b5cbdce1c1d59c333723b8. Protótipo HTML/JS local; sem co
 ## Decisões complementares da etapa 15.3 — 20/12/2026
 
 RN15-30 confirmada pelo usuário: vencimento mais próximo; empate pela aquisição mais antiga; lotes sem vencimento por último. Quando um lote reservado vence, realocar automaticamente para outro lote válido nessa ordem. Sem saldo válido, preservar candidatura aprovada e bloquear confirmação até regularização. Ambas as decisões foram confirmadas explicitamente na conversa.
+
+## Andamento — 21/12/2026
+
+Tela 15.3 homologada pelo usuário com o pipeline 50812293458 aprovado no commit 298f730. Iniciada a parte aprovada da Tela 15.4 (RN15-31 a RN15-35). RN15-36 e RN15-37 permanecem pendentes; nenhuma política nova de bloqueio por excedente ou vencimento foi presumida.

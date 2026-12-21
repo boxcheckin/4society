@@ -22,9 +22,9 @@ jobs:
       - name: Instalar navegadores Playwright
         run: npx playwright install --with-deps chromium firefox webkit
       - name: Verificar invariantes do saldo local
-        run: TZ=America/Sao_Paulo node --test e2e/participacoes-model.test.mjs
+        run: TZ=America/Sao_Paulo node --test e2e/participacoes-model.test.mjs e2e/grupos-assinaturas-model.test.mjs
       - name: Validar fluxo novo antes da regressão completa
-        run: npx playwright test planos-participacoes.spec.ts --project=desktop-chromium
+        run: npx playwright test planos-participacoes.spec.ts planos-grupos.spec.ts --project=desktop-chromium
       - name: Verificar concorrência WebKit com três execuções independentes
         run: npx playwright test planos-participacoes.spec.ts --project=iphone-webkit --grep 'CT-PLA-041|CT-PLA-046|CT-PLA-047' --repeat-each=3
       - name: Executar testes E2E
