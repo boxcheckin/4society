@@ -1341,7 +1341,7 @@ function ppOpenDatabase(){
  });return ppDatabase;
 }
 async function ppAtomic(fn){
- const db=await ppOpenDatabase();
+ const db=await ppOpenDatabase();let beforeView=null;try{beforeView=JSON.stringify(ppRoot())}catch{}
  return new Promise(resolve=>{
   const tx=db.transaction('state','readwrite'),store=tx.objectStore('state'),request=store.get('root');
   let result,original=null,next=null,failed=false;
@@ -1359,7 +1359,8 @@ async function ppAtomic(fn){
   tx.oncomplete=()=>{
    ppLatestRoot=structuredClone(next||original);ppSeedRoot=null;
    try{const text=JSON.stringify(ppLatestRoot);if(localStorage.getItem(ppStoreKey)!==text)localStorage.setItem(ppStoreKey,text)}catch{}
-   resolve(result);
+   let refreshed=true;try{refreshed=JSON.stringify(ppRoot())!==beforeView}catch{}
+   resolve(result&&typeof result==='object'?{...result,refreshed}:result);
   };
   tx.onerror=()=>{};
   tx.onabort=()=>{restore();if(!failed){plStorageError=String(tx.error?.message||'Não foi possível confirmar o saldo local.');result={ok:false,message:plStorageError}}resolve(result)};
@@ -1524,7 +1525,7 @@ async function ppCancelEvent(id,input={}){
 }
 function ppSync(){
  if(ppSyncPending||ppOwnedLock)return;ppSyncPending=true;
- void ppLock(()=>{const base=ppRoot(),d=plRead(),old=base.wallets[scenario];if(d.readOnly)throw Error('Carteira indisponível. Dados preservados.');if(JSON.stringify(old)!==JSON.stringify(d)){d.rev=(old?.rev||0)+1;base.wallets[scenario]=d;ppCommitRoot(base,base.revision);return {changed:true}}return {changed:false}}).then(result=>{ppSyncPending=false;if(result?.changed&&!$('dialog').open)render()});
+ void ppLock(()=>{const base=ppRoot(),d=plRead(),old=base.wallets[scenario];if(d.readOnly)throw Error('Carteira indisponível. Dados preservados.');if(JSON.stringify(old)!==JSON.stringify(d)){d.rev=(old?.rev||0)+1;base.wallets[scenario]=d;ppCommitRoot(base,base.revision);return {changed:true}}return {changed:false}}).then(result=>{ppSyncPending=false;if((result?.changed||result?.refreshed)&&!$('dialog').open)render()});
 }
 function ppRefresh(){
  if(ppBooting)return;ppBooting=true;

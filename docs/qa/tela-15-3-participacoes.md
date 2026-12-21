@@ -41,9 +41,9 @@ Controle de acesso e atomicidade são simulações locais. Autorização de serv
 
 ## Validação
 
-25 testes de invariantes em `e2e/participacoes-model.test.mjs`, obrigatórios no workflow funcional antes do Playwright. 22 novos cenários `CT-PLA-026` a `CT-PLA-047` nos quatro ambientes; três cenários de acessibilidade `CA-PLA-005` a `CA-PLA-007`, com imagens anexadas ao relatório. Catálogo e política ampliados sem remover casos, alterar tolerâncias ou atualizar referências visuais anteriores.
+26 testes de invariantes em `e2e/participacoes-model.test.mjs`, obrigatórios no workflow funcional antes do Playwright. 22 novos cenários `CT-PLA-026` a `CT-PLA-047` nos quatro ambientes; três cenários de acessibilidade `CA-PLA-005` a `CA-PLA-007`, com imagens anexadas ao relatório. Catálogo e política ampliados sem remover casos, alterar tolerâncias ou atualizar referências visuais anteriores.
 
-Totais esperados após aprovação: 1.176 funcionais, 260 visuais, 372 de acessibilidade e 48 smoke, mais os 25 testes locais de invariantes. Até a confirmação das ferramentas, estes totais representam a política esperada, não resultado aprovado.
+Totais esperados após aprovação: 1.176 funcionais, 260 visuais, 372 de acessibilidade e 48 smoke, mais os 26 testes locais de invariantes. Até a confirmação das ferramentas, estes totais representam a política esperada, não resultado aprovado.
 
 Cobertura complementar: QA-AUD-038 (vínculo adquirido), 039 (ordem e duplicidade), 040 (upgrade/downgrade pessoais com reserva), 042 (devolução de lote vencido), 050/051 (quantidade e reflow), 054 e 058. QA-AUD-040 permanece parcial quanto à capacidade de grupos; 041, cupons de 043/052/053, contestação 055, preço futuro 056 e indicação 057 pertencem às próximas etapas. Eventos reais de pagamento continuam dependentes de backend.
 
@@ -58,3 +58,5 @@ Cada mutação agora lê o registro compartilhado em transação readwrite de In
 CT-PLA-046 força réplica antiga e CT-PLA-047 provoca abort da gravação. O workflow executa CT-PLA-041/046/047 no iPhone em três execuções independentes antes da regressão completa. São verificações adicionais; a política final mantém todas as execuções obrigatórias nos quatro ambientes, sem retries.
 
 A identidade e a autorização do grupo são revalidadas dentro da transação, incluindo troca de perfil/grupo enquanto a operação aguarda. Dois testes de invariantes exercitam essas mudanças de contexto sem autorizar movimentação.
+
+A reconciliação também atualiza a tela quando apenas a réplica local foi removida ou ficou antiga, mesmo sem alterar o registro canônico. CT-PLA-045 verifica recuperação automática da assinatura visível sem outra interação.
