@@ -500,7 +500,9 @@
       "CA-PLA-007",
       "CA-PLA-008",
       "CA-PLA-009",
-      "CA-PLA-010"
+      "CA-PLA-010",
+      "CA-MAS-001",
+      "CA-MAS-002"
     ],
     "smoke": [
       "CT-SMK-001",
