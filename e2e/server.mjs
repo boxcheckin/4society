@@ -1,7 +1,7 @@
 import http from 'node:http';
 import { readFile } from 'node:fs/promises';
 const root = new URL('../', import.meta.url);
-const allowed = new Set(['index.html', 'login.html', 'cadastro.html', 'home.html']);
+const allowed = new Set(['index.html', 'login.html', 'cadastro.html', 'home.html', 'master.html']);
 http.createServer(async (req,res)=>{
   const path = new URL(req.url,'http://127.0.0.1').pathname;
   const name = path === '/' ? 'index.html' : path.slice(1);
