@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light">
+<title>4Society | Área Master</title>
+<style>
+:root{color-scheme:light;--dark:#092c20;--green:#087c39;--lime:#d7ff3c;--ink:#17251d;--muted:#506158;--line:#d8e1da}
+*{box-sizing:border-box}body{margin:0;background:#f3f6f4;color:var(--ink);font:16px/1.5 system-ui,sans-serif}header{background:var(--dark);color:white;padding:22px 24px}header div{max-width:1160px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}.brand{font-size:26px;font-weight:800;font-style:italic;letter-spacing:-1px}.brand b{color:var(--lime)}header a{color:white;text-decoration:none;border:1px solid #a4c9b4;padding:10px 16px;border-radius:10px;min-height:44px}main{max-width:1200px;margin:auto;padding:24px;display:grid;grid-template-columns:245px minmax(0,1fr);gap:24px}aside,article,.card,.notice{background:white;border:1px solid var(--line);border-radius:14px;padding:18px}aside{align-self:start}h1,h2,h3,p{margin:0 0 12px}h1{font-size:29px;line-height:1.2}h2{font-size:21px}h3{font-size:17px}.muted,small{color:var(--muted)}.notice{background:#e6f3e9;margin-bottom:16px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:16px 0}.card strong{display:block;font-size:28px;color:var(--dark)}.controls{display:flex;flex-wrap:wrap;gap:12px;align-items:end;margin:16px 0}.controls div{flex:1;min-width:135px}label{display:block;font-weight:650;margin-bottom:4px}select,button{font:inherit;min-height:44px;border-radius:9px;border:1px solid var(--line);padding:9px 12px}select{width:100%;background:white;color:var(--ink)}button{cursor:pointer;background:var(--dark);color:white;font-weight:650}button:disabled{background:#e3e9e5;color:#506158;cursor:not-allowed}nav{display:grid;gap:7px;margin-top:14px}nav button{text-align:left;background:white;color:var(--ink)}nav button[aria-current="page"]{background:var(--dark);color:white}button:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #087c39;outline-offset:3px}ul{padding-left:22px}li{margin:8px 0}.status{font-weight:650;color:var(--green)}.panel-heading{margin-bottom:16px}.table-wrap{overflow:auto}table{border-collapse:collapse;width:100%;text-align:left}th,td{padding:10px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--muted)}[hidden]{display:none!important}@media(max-width:760px){main{grid-template-columns:1fr;padding:14px;gap:14px}aside{padding:14px}nav{grid-template-columns:repeat(2,minmax(0,1fr))}nav button{font-size:14px;overflow-wrap:anywhere}header{padding:14px}article{padding:15px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.card{padding:12px}.card strong{font-size:25px}}
+</style>
+</head>
+<body>
+<header><div><span class="brand"><b>4</b>Society · Master</span><a href="./login.html#master">Sair da demonstração</a></div></header>
+<main>
+<aside aria-label="Menu Master">
+<h2>Área Master</h2>
+<label for="profile">Perfil de demonstração</label>
+<select id="profile"><option>Super Master</option><option>Administrativo</option><option>Comercial</option><option>Financeiro</option><option>Suporte</option><option>Técnico</option></select>
+<nav id="modules" aria-label="Módulos Master"></nav>
+</aside>
+<section aria-label="Conteúdo Master">
+<div class="notice"><strong>Ambiente demonstrativo · Homologação</strong><p style="margin:4px 0 0">Dados fictícios. Não há autenticação real, acesso à produção, envio de mensagens ou alteração de sistemas externos.</p></div>
+<article>
+<div class="panel-heading"><h1 id="heading">Visão geral</h1><p class="muted" id="description">Indicadores ilustrativos da plataforma.</p></div>
+<div id="dashboard">
+<div class="controls"><div><label for="period">Período</label><select id="period"><option value="30">Últimos 30 dias</option><option value="7">Últimos 7 dias</option></select></div><div><label for="region">Região</label><select id="region"><option value="all">Todas</option><option value="rj">Rio de Janeiro</option><option value="sp">São Paulo</option></select></div></div>
+<div class="grid" aria-label="Indicadores"><div class="card"><small>Jogadores</small><strong id="players">0</strong></div><div class="card"><small>Grupos ativos</small><strong id="groups">0</strong></div><div class="card"><small>Peladas realizadas</small><strong id="matches">0</strong></div><div class="card"><small>Chamados abertos</small><strong id="tickets">0</strong></div></div>
+<button id="export" type="button">Exportar indicadores fictícios</button>
+<p id="export-status" role="status" class="muted"></p>
+<h2>Módulos disponíveis</h2><ul id="available"></ul>
+</div>
+<div id="module-detail" hidden><p id="module-status" class="status"></p><h2>Escopo previsto</h2><ul id="scope"></ul><p class="muted">Esta etapa apresenta a navegação e o escopo. Operações reais dependem de integração posterior e não estão disponíveis aqui.</p></div>
+</article>
+</section>
+</main>
+<script>
+'use strict';
+const el=id=>document.getElementById(id);
+const modules=[
+{key:'overview',name:'Visão geral',scope:[]},
+{key:'access',name:'Acessos e permissões',scope:['Perfis administrativos','Convites e aceite','Confirmação de operações sensíveis']},
+{key:'users',name:'Usuários e grupos',scope:['Consulta e situação cadastral','Recuperação e suspensão','Privacidade e retenção']},
+{key:'commercial',name:'Planos e benefícios',scope:['Assinaturas e preços','Cupons e indicações','Benefícios e campanhas']},
+{key:'finance',name:'Financeiro',scope:['Receitas da plataforma','Fechamento de período','Reembolsos e histórico']},
+{key:'communication',name:'Comunicação',scope:['Segmentação e consentimento','Agendamento e prévia','Histórico de disparos']},
+{key:'support',name:'Suporte e moderação',scope:['Chamados e avaliações','Denúncias e contestação','Histórico de atendimento']},
+{key:'operations',name:'Operações e QA',scope:['Monitoramento e disponibilidade','Pipelines e resultados de testes','Manutenção e recuperação']},
+{key:'audit',name:'Auditoria',scope:['Eventos administrativos','Dados mascarados','Retenção e consulta autorizada']}
+];
+const profiles={'Super Master':modules.map(m=>m.key),'Administrativo':['overview','users','communication'],'Comercial':['overview','commercial','communication'],'Financeiro':['overview','finance'],'Suporte':['overview','users','support'],'Técnico':['overview','operations']};
+const fixtures={30:{rj:[320,12,48,4],sp:[180,8,26,3]},7:{rj:[82,4,12,2],sp:[45,3,7,1]}};
+let active='overview';
+function permitted(){return profiles[el('profile').value]}
+function list(target,items){target.replaceChildren(...items.map(item=>{const li=document.createElement('li');li.textContent=item;return li;}))}
+function values(){const data=fixtures[el('period').value],region=el('region').value;return region==='all'?data.rj.map((v,i)=>v+data.sp[i]):data[region]}
+function updateMetrics(){values().forEach((v,i)=>el(['players','groups','matches','tickets'][i]).textContent=new Intl.NumberFormat('pt-BR').format(v));el('export-status').textContent=''}
+function render(){
+ const allowed=permitted();if(!allowed.includes(active))active='overview';
+ el('modules').replaceChildren(...modules.filter(m=>allowed.includes(m.key)).map(m=>{const b=document.createElement('button');b.type='button';b.textContent=m.name;if(m.key===active)b.setAttribute('aria-current','page');b.addEventListener('click',()=>{active=m.key;render();const next=Array.from(el('modules').querySelectorAll('button')).find(x=>x.textContent===m.name);next?.focus()});return b}));
+ const m=modules.find(m=>m.key===active);el('heading').textContent=m.name;
+ el('description').textContent=active==='overview'?'Indicadores ilustrativos da plataforma.':'Prévia de navegação do módulo.';
+ el('dashboard').hidden=active!=='overview';el('module-detail').hidden=active==='overview';
+ el('module-status').textContent='Escopo demonstrativo';
+ list(el('scope'),m.scope);list(el('available'),modules.filter(m=>m.key!=='overview'&&allowed.includes(m.key)).map(m=>m.name));
+ el('export').disabled=el('profile').value!=='Super Master';updateMetrics();
+}
+el('profile').addEventListener('change',()=>{active='overview';render()});
+el('period').addEventListener('change',updateMetrics);el('region').addEventListener('change',updateMetrics);
+el('export').addEventListener('click',()=>{if(el('profile').value!=='Super Master')return;const rows=['Indicador;Valor',...['Jogadores','Grupos ativos','Peladas realizadas','Chamados abertos'].map((label,i)=>label+';'+values()[i])];const url=URL.createObjectURL(new Blob([rows.join('\n')],{type:'text/csv;charset=utf-8'}));const link=document.createElement('a');link.href=url;link.download='indicadores-demonstrativos.csv';link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);el('export-status').textContent='Exportação fictícia solicitada.'});
+render();
+</script>
+</body></html>
