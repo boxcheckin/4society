@@ -1210,10 +1210,10 @@
   {
     "id": "CT-PLA-063",
     "module": "assinaturas-grupos",
-    "req": "15.4 / RN15-31 a RN15-35 / QA-AUD-041",
-    "title": "excedente e vencimento não alteram módulos homologados sem decisão",
+    "req": "15.5 / RN15-36 e RN15-37",
+    "title": "excedente preserva operações esportivas; vencimento restringe escritas",
     "steps": "Executar fluxo em e2e/tests/planos-grupos.spec.ts nos quatro ambientes.",
-    "expected": "Grupo, contrato, experiência, autorização e histórico isolados; sem cobrança ou conversão sem aceite."
+    "expected": "Excedente preserva operações esportivas; após a vigência e tolerância, bloquear novas escritas."
   },
   {
     "id": "CT-PLA-064",
@@ -1222,5 +1222,93 @@
     "title": "proprietário consulta e desativa renovação de grupo encerrado",
     "steps": "Executar fluxo em e2e/tests/planos-grupos.spec.ts nos quatro ambientes.",
     "expected": "Grupo, contrato, experiência, autorização e histórico isolados; sem cobrança ou conversão sem aceite."
+  },
+  {
+    "id": "CT-PLA-065",
+    "module": "assinaturas-grupos",
+    "req": "15.5 / RN15-36",
+    "title": "capacidade abaixo do limite e concorrência pela última vaga",
+    "steps": "Executar fluxo em e2e/tests/planos-grupos.spec.ts nos quatro ambientes.",
+    "expected": "Apenas uma das inclusões concorrentes ocupa a última vaga; limite preservado."
+  },
+  {
+    "id": "CT-PLA-066",
+    "module": "assinaturas-grupos",
+    "req": "15.5 / RN15-36",
+    "title": "redução legítima libera vaga e quantidade persiste",
+    "steps": "Executar fluxo em e2e/tests/planos-grupos.spec.ts nos quatro ambientes.",
+    "expected": "Redução legítima libera capacidade e persiste após recarga."
+  },
+  {
+    "id": "CT-PLA-067",
+    "module": "assinaturas-grupos",
+    "req": "15.5 / RN15-14 a RN15-15 / RN15-36",
+    "title": "upgrade proporcional preserva vencimento e libera capacidade",
+    "steps": "Executar fluxo em e2e/tests/planos-grupos.spec.ts nos quatro ambientes.",
+    "expected": "Upgrade cobra diferença proporcional, preserva vencimento e libera capacidade."
+  },
+  {
+    "id": "CT-PLA-068",
+    "module": "assinaturas-grupos",
+    "req": "15.5 / RN15-16 / RN15-36",
+    "title": "downgrade na renovação preserva excedente e impede novas inclusões",
+    "steps": "Executar fluxo em e2e/tests/planos-grupos.spec.ts nos quatro ambientes.",
+    "expected": "Downgrade na renovação preserva integrantes atuais e bloqueia novas inclusões."
+  },
+  {
+    "id": "CT-PLA-069",
+    "module": "assinaturas-grupos",
+    "req": "15.5 / RN15-37",
+    "title": "tolerância independente e regularização restaura operações",
+    "steps": "Executar fluxo em e2e/tests/planos-grupos.spec.ts nos quatro ambientes.",
+    "expected": "Tolerância é independente por grupo; regularização restaura operações."
+  },
+  {
+    "id": "CT-PLA-070",
+    "module": "assinaturas-grupos",
+    "req": "15.5 / RN15-37",
+    "title": "jogador comum recebe restrição sem acesso comercial",
+    "steps": "Executar fluxo em e2e/tests/planos-grupos.spec.ts nos quatro ambientes.",
+    "expected": "Jogador sujeito à restrição sem acesso comercial; outros grupos não afetados."
+  },
+  {
+    "id": "CT-PLA-071",
+    "module": "assinaturas-grupos",
+    "req": "15.5 / RN15-37",
+    "title": "término da experiência não recebe tolerância do período pago",
+    "steps": "Executar fluxo em e2e/tests/planos-grupos.spec.ts nos quatro ambientes.",
+    "expected": "Experiência expirada não utiliza tolerância do contrato pago."
+  },
+  {
+    "id": "CT-PLA-072",
+    "module": "assinaturas-grupos",
+    "req": "15.5 / RN15-36",
+    "title": "convite administrativo bloqueado no limite sem perda de membros",
+    "steps": "Executar fluxo em e2e/tests/planos-grupos.spec.ts nos quatro ambientes.",
+    "expected": "Convite bloqueado no limite; membros existentes preservados."
+  },
+  {
+    "id": "CT-PLA-073",
+    "module": "assinaturas-grupos",
+    "req": "15.5 / RN15-37",
+    "title": "vencimento impede duplicação de pelada e mantém consulta administrativa",
+    "steps": "Executar fluxo em e2e/tests/planos-grupos.spec.ts nos quatro ambientes.",
+    "expected": "Duplicação bloqueada após vencimento; consulta administrativa preservada."
+  },
+  {
+    "id": "CT-PLA-074",
+    "module": "assinaturas-grupos",
+    "req": "15.5 / RN15-37",
+    "title": "vencimento preserva histórico e carteira pessoal após tentativa de escrita",
+    "steps": "Executar fluxo em e2e/tests/planos-grupos.spec.ts nos quatro ambientes.",
+    "expected": "Histórico e carteira pessoal permanecem intactos."
+  },
+  {
+    "id": "CT-PLA-075",
+    "module": "assinaturas-grupos",
+    "req": "15.5 / RN15-36",
+    "title": "transação rejeitada não executa mutação de vínculo",
+    "steps": "Executar fluxo em e2e/tests/planos-grupos.spec.ts nos quatro ambientes.",
+    "expected": "Transação rejeitada não executa callback nem altera outros grupos."
   }
 ]
