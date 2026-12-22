@@ -1,12 +1,13 @@
 {
-  "reviewedBy": "Responsável do projeto: autorização expressa em 17/12/2026 para atualizar as quatro referências CV-GRP-008; capturas individuais não inspecionadas pelo assistente",
-  "sourceCommit": "7648768052d5828233aaeefbbeca01d82c32b489",
-  "sourceRunId": 50068609180,
-  "reviewDate": "2026-12-17",
+  "reviewedBy": "Responsável do projeto: aprovação expressa em conversa de 21/12/2026 após comparação dos 138 pixels do rodapé",
+  "sourceCommit": "44a12648996b897b5df49b94c14b45d1a5dbfc03",
+  "sourceRunId": 50948717649,
+  "sourceArtifactId": 17500737808,
+  "reviewDate": "2026-12-21",
   "imageCount": 260,
-  "manifestSha256": "7fd27522ff4fd23045c7207e546e0befd6351a9f9c61207bb9c14c024a706b24",
-  "reviewRecord": "e2e/visual/review-ranking-20261217.md",
-  "previousManifestSha256": "20b2586ab5a6388758f7feeb4482fba1e2e526e6e659e0d741c9c747939c819f",
-  "changedImageCount": 4,
-  "reviewedSubsetSha256": "fb57b4ee37147471808cb0511295abc5c02cbe7a63aa2b682c28f72fde657975"
+  "manifestSha256": "fcb30fe2f9f2422122613bc3ba053041f1c4679c9ac23db7089552998f5fe278",
+  "reviewRecord": "e2e/visual/review-agenda-117.md",
+  "previousManifestSha256": "7fd27522ff4fd23045c7207e546e0befd6351a9f9c61207bb9c14c024a706b24",
+  "changedImageCount": 1,
+  "reviewedSubsetSha256": "f5053d4e4f935737b9411b3a0ac1749d05a53f048bfc174d4f3b5ed6c4478de7"
 }
