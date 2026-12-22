@@ -605,7 +605,7 @@ const pgUiPending=new Set();
 function pgListen(type,handler){
  document.addEventListener(type,async event=>{
   let done;const task=new Promise(resolve=>{done=resolve});pgUiPending.add(task);
-  try{await handler(event)}finally{pgUiPending.delete(task);done()}
+  try{await handler(event)}finally{if(type==='click'&&event.target.closest('[data-mt],[data-mt-goal-save],[data-rot],[data-rot-up],[data-day],[data-extra],[data-extra-save]'))mtCheckpoint();pgUiPending.delete(task);done()}
  });
 }
 async function pgWhenIdle(){while(pgUiPending.size)await Promise.all([...pgUiPending])}
@@ -838,7 +838,7 @@ function mtRecover(){if(location.hash!=='#partidas')return;for(const g of games)
 function mtCacheShell(){if(!('serviceWorker'in navigator))return;navigator.serviceWorker.register('./sw-partidas.js').then(()=>navigator.serviceWorker.ready).then(()=>{mtCacheReady=true}).catch(()=>{})}
 function mtRecoveryPanel(c){return '<div class="card"><h3>Recuperação e conexão</h3><p>'+(!mtOwns(c.g.id)?'Outra aba está controlando a pelada. Somente leitura.':mtStorageError?'Armazenamento indisponível: mantenha esta aba aberta.':navigator.onLine?'Dados salvos neste navegador.':'Sem conexão — alterações locais.')+'</p><p class="note">Não sincroniza com outros dispositivos. Controle entre abas é cooperativo e não substitui bloqueio de servidor.</p>'+(mode==='Admin'?'<button class="btn secondary" data-recovery="refresh">Atualizar estado local</button>':'')+'</div>'}
 document.addEventListener('click',e=>{const b=e.target.closest('button[data-recovery]');if(!b||tab!=='Partidas')return;const c=mtCurrent();if(!c||!mtAllowed(c.g))return;if(mtOwns(c.g.id)){try{const x=JSON.parse(localStorage.getItem(mtStorePrefix+'day.'+c.g.id)||'null');if(x?.day&&x.group===c.g.group&&x.scenario===scenario){mtDays.set(c.g.id,x.day);tmGames.set(c.g.id,x.tm)}mtLease(c.g.id)}catch{mtStorageError=true}}render()});
-document.addEventListener('click',e=>{if(e.target.closest('[data-mt],[data-mt-goal-save],[data-rot],[data-rot-up],[data-day],[data-extra],[data-extra-save],[data-recovery]'))mtCheckpoint()});
+document.addEventListener('click',e=>{if(e.target.closest('[data-recovery]'))mtCheckpoint()});
 window.addEventListener('pagehide',()=>{mtCheckpoint();for(const id of mtDays.keys())try{const x=JSON.parse(localStorage.getItem(mtLockKey(id))||'null');if(x?.owner===mtOwner)localStorage.removeItem(mtLockKey(id))}catch{}});
 window.addEventListener('storage',e=>{if(tab!=='Partidas'||!e.key?.startsWith(mtStorePrefix+'day.')||!e.newValue)return;try{const x=JSON.parse(e.newValue),g=games.find(g=>g.id===x.day.game&&g.group===x.group);if(g&&gCanRead(g.group)&&x.scenario===scenario&&!mtOwns(g.id)){mtDays.set(g.id,x.day);tmGames.set(g.id,x.tm);g.ag=x.agenda;if(g.id===mtEvent&&!$('dialog').open)render()}}catch{}});
 setInterval(()=>{if(tab==='Partidas'&&mode==='Admin'&&mtEvent&&mtOwns(mtEvent))mtCheckpoint()},5000);
@@ -1537,9 +1537,10 @@ async function ppCancelEvent(id,input={}){
   r.events[event]={cancelled:true,reason:input.reason,actor,at:now.toISOString()};ppCommitRoot(r,base.revision);return {ok:true};
  });
 }
+function ppRefreshVisible(){if($('dialog').open)return;if(['Início','Agenda','Buscar','Gestão','Minhas candidaturas'].includes(tab)||tab==='Perfil'&&profileView==='plan')render()}
 function ppSync(){
  if(ppSyncPending||ppOwnedLock)return;ppSyncPending=true;
- void ppLock(()=>{const base=ppRoot(),d=plRead(),old=base.wallets[scenario];if(d.readOnly)throw Error('Carteira indisponível. Dados preservados.');if(JSON.stringify(old)!==JSON.stringify(d)){d.rev=(old?.rev||0)+1;base.wallets[scenario]=d;ppCommitRoot(base,base.revision);return {changed:true}}return {changed:false}}).then(result=>{ppSyncPending=false;if((result?.changed||result?.refreshed)&&!$('dialog').open)render()});
+ void ppLock(()=>{const base=ppRoot(),d=plRead(),old=base.wallets[scenario];if(d.readOnly)throw Error('Carteira indisponível. Dados preservados.');if(JSON.stringify(old)!==JSON.stringify(d)){d.rev=(old?.rev||0)+1;base.wallets[scenario]=d;ppCommitRoot(base,base.revision);return {changed:true}}return {changed:false}}).then(result=>{ppSyncPending=false;if(result?.changed||result?.refreshed)ppRefreshVisible()});
 }
 function ppRefresh(){
  if(ppBooting)return;ppBooting=true;
@@ -1616,7 +1617,7 @@ document.addEventListener('click',async e=>{
  const result=await ppApply(id,op,input);if(ppFeedback(result)){render();ppDetail(id);toast('Operação registrada.');}
  }finally{$('dialog-body').removeAttribute('aria-busy');if(b.isConnected)b.disabled=false}
 },true);
-window.addEventListener('storage',e=>{if(e.key===ppStoreKey){if($('dialog').open&&$('pp-feedback'))$('pp-feedback').textContent='Saldo atualizado em outra aba. Revise antes de confirmar.';else render()}});
+window.addEventListener('storage',e=>{if(e.key===ppStoreKey){if($('dialog').open&&$('pp-feedback'))$('pp-feedback').textContent='Saldo atualizado em outra aba. Revise antes de confirmar.';else ppRefreshVisible()}});
 // Fim das integrações da Tela 15.3.
 
 // Tela 15.4 — assinatura independente de cada grupo (RN15-31 a RN15-35).
