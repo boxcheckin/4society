@@ -1310,5 +1310,85 @@
     "title": "transação rejeitada não executa mutação de vínculo",
     "steps": "Executar fluxo em e2e/tests/planos-grupos.spec.ts nos quatro ambientes.",
     "expected": "Transação rejeitada não executa callback nem altera outros grupos."
+  },
+  {
+    "id": "CT-MAS-001",
+    "module": "master",
+    "req": "16.1",
+    "title": "Entrada separada a partir do login",
+    "steps": "Simular acesso Master; entrar e sair da demonstração.",
+    "expected": "Fluxo separado do jogador e retorno ao login."
+  },
+  {
+    "id": "CT-MAS-002",
+    "module": "master",
+    "req": "16.1",
+    "title": "Indicadores fictícios filtrados por período e região",
+    "steps": "Selecionar período de 7 dias e RJ.",
+    "expected": "Indicadores exibem os números correspondentes aos filtros."
+  },
+  {
+    "id": "CT-MAS-003",
+    "module": "master",
+    "req": "16.1",
+    "title": "Navegação e escopo dos módulos",
+    "steps": "Abrir Operações e QA e retornar à Visão geral.",
+    "expected": "Módulo correto exibido e painel geral restaurado."
+  },
+  {
+    "id": "CT-MAS-004",
+    "module": "master",
+    "req": "16.1",
+    "title": "Seleção de perfil limita navegação demonstrativa",
+    "steps": "Abrir Auditoria e mudar perfil para Financeiro.",
+    "expected": "Acesso à Auditoria removido e módulo Financeiro disponível."
+  },
+  {
+    "id": "CT-MAS-005",
+    "module": "master",
+    "req": "16.1",
+    "title": "Exportação restrita no cenário demonstrativo",
+    "steps": "Selecionar Suporte e depois Super Master; tentar exportar.",
+    "expected": "Suporte não exporta; Super Master gera CSV fictício."
+  },
+  {
+    "id": "CT-MAS-006",
+    "module": "master",
+    "req": "16.1",
+    "title": "Layout sem overflow horizontal",
+    "steps": "Abrir Master em todos os projetos.",
+    "expected": "Sem rolagem horizontal; Visão geral acessível."
+  },
+  {
+    "id": "CT-MAS-007",
+    "module": "master",
+    "req": "16.2",
+    "title": "Consulta, filtro e suspensão com justificativa",
+    "steps": "Buscar J001; suspender e reativar com justificativa e confirmação.",
+    "expected": "Filtro funciona; estado Suspenso e depois Ativo."
+  },
+  {
+    "id": "CT-MAS-008",
+    "module": "master",
+    "req": "16.2",
+    "title": "Suporte consulta sem alterar",
+    "steps": "Selecionar Suporte; consultar Usuários e grupos.",
+    "expected": "Cadastro visível, gestão e seleção de administradores indisponíveis."
+  },
+  {
+    "id": "CT-MAS-009",
+    "module": "master",
+    "req": "16.2",
+    "title": "Convite pendente e proteção do último Super Master",
+    "steps": "Tentar suspender A001; convidar Suporte; simular aceite justificado.",
+    "expected": "Suspensão indisponível; convite Pendente muda para Ativo após aceite."
+  },
+  {
+    "id": "CT-MAS-010",
+    "module": "master",
+    "req": "16.2",
+    "title": "Grupos e privacidade sem exclusão automática",
+    "steps": "Consultar grupos; solicitar anonimização de J001 com justificativa.",
+    "expected": "Histórico registra revisão de retenção; cadastro permanece ativo."
   }
 ]
