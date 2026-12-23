@@ -1186,18 +1186,21 @@ function plActionSpec(op,d){
  };
  const spec=specs[op];return spec?{title:spec[0],description:spec[1],payment:false}:null;
 }
+// A primeira sincronização materializa a carteira vazia com revisão 1.
+// A ausência de revisão antes dessa inicialização não altera a oferta; demais revisões e dados continuam protegidos.
+function plOfferSnapshot(d){const {rev,...state}=d;return JSON.stringify({...state,rev:rev??1})}
 function plCheckout(kind){
  if(!plAllowed())return;const d=plRead();
  if(d.plan!=='free'&&kind!=='single'){plStartAction(kind==='ten'?'upgrade':kind==='five'?'down-five':'down-free');return}
  const price=kind==='single'?plPrice():plPlans[kind]?.price;
  if(kind!=='single'&&(!['five','ten'].includes(kind)||d.plan!=='free')||!price)return;
- plDraft={type:'buy',kind,price,quantity:1,validity:ppConfig().singleDays,scenario,key:plKey(),snapshot:JSON.stringify(d),id:crypto.randomUUID()};plCheckoutRender();
+ plDraft={type:'buy',kind,price,quantity:1,validity:ppConfig().singleDays,scenario,key:plKey(),snapshot:plOfferSnapshot(d),id:crypto.randomUUID()};plCheckoutRender();
 }
 function plStartAction(op){
  if(!plAllowed())return;const d=plRead();
  if(op==='read'){try{const previous=JSON.parse(localStorage.getItem(plNoticeReadKey())||'[]'),ids=[...new Set([...(Array.isArray(previous)?previous.filter(x=>typeof x==='string'):[]),...d.notices.map(n=>n.id)])];localStorage.setItem(plNoticeReadKey(),JSON.stringify(ids));render()}catch{toast('Não foi possível salvar a leitura dos avisos.')}return}
  const spec=plActionSpec(op,d);if(!spec)return;
- plDraft={type:'action',op,...spec,scenario,key:plKey(),snapshot:JSON.stringify(d),id:crypto.randomUUID()};plCheckoutRender();
+ plDraft={type:'action',op,...spec,scenario,key:plKey(),snapshot:plOfferSnapshot(d),id:crypto.randomUUID()};plCheckoutRender();
 }
 function plCheckoutRender(){
  const x=plDraft;if(!x||!plAllowed())return;
@@ -1212,7 +1215,7 @@ function plConfirmNow(){
  const x=plDraft,method=document.querySelector('input[name="pl-method"]:checked')?.value;
  if(!plAllowed()||!$('dialog').open||!x||x.scenario!==scenario||x.key!==plKey()||!$('pl-consent')?.checked||(x.type==='buy'||x.payment)&&!['PIX','Cartão'].includes(method))return;
  const d=plRead();
- if(x.snapshot!==JSON.stringify(d)||x.kind==='single'&&x.validity!==ppConfig().singleDays){plDraft=null;close();render();toast('Assinatura alterada. Confira as condições novamente.');return}
+ if(x.snapshot!==plOfferSnapshot(d)||x.kind==='single'&&x.validity!==ppConfig().singleDays){plDraft=null;close();render();toast('Assinatura alterada. Confira as condições novamente.');return}
  let ok=false;
  if(x.type==='buy'){
   const current=x.kind==='single'?plPrice():plPlans[x.kind]?.price;
