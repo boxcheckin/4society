@@ -1,0 +1,3 @@
+# Tela 16.3 — Comercial e financeiro demonstrativos
+
+Primeira entrega: catálogo de planos e criação de plano fictício, consulta de assinaturas e participações, lançamentos separados por plataforma/grupo, despesa, conciliação, reembolso limitado, fechamento e reabertura justificada pelo Super Master, exportação filtrada restrita ao Super Master. CT-MAS-011–016 e CA-MAS-004. Dados em memória, perfis simulados. Não há pagamentos, persistência, conciliação bancária, alterações reais de assinaturas/saldos, preços futuros, cupons ou indicações nesta entrega. QA-AUD-062/069 parcialmente demonstrados. Revisão visual e CI pendentes.

@@ -1390,5 +1390,53 @@
     "title": "Grupos e privacidade sem exclusão automática",
     "steps": "Consultar grupos; solicitar anonimização de J001 com justificativa.",
     "expected": "Histórico registra revisão de retenção; cadastro permanece ativo."
+  },
+  {
+    "id": "CT-MAS-011",
+    "module": "master",
+    "req": "16.3 / QA-AUD-062/069",
+    "title": "Separação financeira dos grupos",
+    "steps": "Executar cenário em master.spec.ts nos quatro projetos.",
+    "expected": "Separação financeira dos grupos validado no ambiente demonstrativo."
+  },
+  {
+    "id": "CT-MAS-012",
+    "module": "master",
+    "req": "16.3 / QA-AUD-062/069",
+    "title": "Fechamento e reabertura auditada",
+    "steps": "Executar cenário em master.spec.ts nos quatro projetos.",
+    "expected": "Fechamento e reabertura auditada validado no ambiente demonstrativo."
+  },
+  {
+    "id": "CT-MAS-013",
+    "module": "master",
+    "req": "16.3 / QA-AUD-062/069",
+    "title": "Financeiro sem reabertura ou exportação",
+    "steps": "Executar cenário em master.spec.ts nos quatro projetos.",
+    "expected": "Financeiro sem reabertura ou exportação validado no ambiente demonstrativo."
+  },
+  {
+    "id": "CT-MAS-014",
+    "module": "master",
+    "req": "16.3 / QA-AUD-062/069",
+    "title": "Reembolso limitado ao valor recebido",
+    "steps": "Executar cenário em master.spec.ts nos quatro projetos.",
+    "expected": "Reembolso limitado ao valor recebido validado no ambiente demonstrativo."
+  },
+  {
+    "id": "CT-MAS-015",
+    "module": "master",
+    "req": "16.3 / QA-AUD-062/069",
+    "title": "Consulta comercial e plano personalizado",
+    "steps": "Executar cenário em master.spec.ts nos quatro projetos.",
+    "expected": "Consulta comercial e plano personalizado validado no ambiente demonstrativo."
+  },
+  {
+    "id": "CT-MAS-016",
+    "module": "master",
+    "req": "16.3 / QA-AUD-062/069",
+    "title": "Conciliação e exportação autorizada",
+    "steps": "Executar cenário em master.spec.ts nos quatro projetos.",
+    "expected": "Conciliação e exportação autorizada validado no ambiente demonstrativo."
   }
 ]

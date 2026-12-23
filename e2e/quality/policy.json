@@ -339,7 +339,13 @@
       "CT-MAS-007",
       "CT-MAS-008",
       "CT-MAS-009",
-      "CT-MAS-010"
+      "CT-MAS-010",
+      "CT-MAS-011",
+      "CT-MAS-012",
+      "CT-MAS-013",
+      "CT-MAS-014",
+      "CT-MAS-015",
+      "CT-MAS-016"
     ],
     "visual": [
       "CV-ADM-001",
@@ -507,7 +513,8 @@
       "CA-PLA-010",
       "CA-MAS-001",
       "CA-MAS-002",
-      "CA-MAS-003"
+      "CA-MAS-003",
+      "CA-MAS-004"
     ],
     "smoke": [
       "CT-SMK-001",

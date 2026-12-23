@@ -17,3 +17,5 @@ test('CA-MAS-002 | Perfil restrito e navegação de módulo',async({page},info)=
 });
 
 test('CA-MAS-003 | Gestão de usuários e convites',async({page},info)=>{await page.goto('./master.html');await page.getByRole('button',{name:'Usuários e grupos'}).click();await auditAccessibility(page,'CA-MAS-003-usuarios');await info.attach('master-usuarios.png',{body:await page.screenshot({fullPage:true,animations:'disabled'}),contentType:'image/png'});await page.getByRole('button',{name:'Acessos e permissões'}).click();await auditAccessibility(page,'CA-MAS-003-acessos');await info.attach('master-acessos.png',{body:await page.screenshot({fullPage:true,animations:'disabled'}),contentType:'image/png'});});
+
+test('CA-MAS-004 | Comercial e financeiro demonstrativos',async({page},info)=>{await page.goto('./master.html');for(const [name,key] of [['Financeiro','financeiro'],['Planos e benefícios','comercial']]){await page.getByRole('button',{name,exact:true}).click();await auditAccessibility(page,'CA-MAS-004-'+key);await info.attach('master-'+key+'.png',{body:await page.screenshot({fullPage:true,animations:'disabled'}),contentType:'image/png'})}});
