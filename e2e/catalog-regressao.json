@@ -1478,5 +1478,45 @@
     "title": "Indicação bloqueia autoindicação e repetição",
     "steps": "Executar master.spec.ts nos quatro projetos.",
     "expected": "Indicação bloqueia autoindicação e repetição validado."
+  },
+  {
+    "id": "CT-MAS-022",
+    "module": "master",
+    "req": "16.4",
+    "title": "Campanha segmentada e cancelamento",
+    "steps": "Executar master.spec.ts nos quatro projetos.",
+    "expected": "Campanha segmentada e cancelamento validado."
+  },
+  {
+    "id": "CT-MAS-023",
+    "module": "master",
+    "req": "16.4",
+    "title": "Massa exige confirmação adicional",
+    "steps": "Executar master.spec.ts nos quatro projetos.",
+    "expected": "Massa exige confirmação adicional validado."
+  },
+  {
+    "id": "CT-MAS-024",
+    "module": "master",
+    "req": "16.4",
+    "title": "Chamado rejeita anexo inválido e resolve",
+    "steps": "Executar master.spec.ts nos quatro projetos.",
+    "expected": "Chamado rejeita anexo inválido e resolve validado."
+  },
+  {
+    "id": "CT-MAS-025",
+    "module": "master",
+    "req": "16.4",
+    "title": "Contestação e revisão restrita",
+    "steps": "Executar master.spec.ts nos quatro projetos.",
+    "expected": "Contestação e revisão restrita validado."
+  },
+  {
+    "id": "CT-MAS-026",
+    "module": "master",
+    "req": "16.4",
+    "title": "Auditoria mascarada e acesso restrito",
+    "steps": "Executar master.spec.ts nos quatro projetos.",
+    "expected": "Auditoria mascarada e acesso restrito validado."
   }
 ]
