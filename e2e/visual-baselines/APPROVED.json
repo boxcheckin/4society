@@ -1,13 +1,13 @@
 {
-  "reviewedBy": "Responsável do projeto: aprovação expressa em conversa de 21/12/2026 após comparação dos 138 pixels do rodapé",
-  "sourceCommit": "44a12648996b897b5df49b94c14b45d1a5dbfc03",
-  "sourceRunId": 50948717649,
-  "sourceArtifactId": 17500737808,
-  "reviewDate": "2026-12-21",
+  "reviewedBy": "Responsavel do projeto: aprovacao expressa CV-AGE-009 desktop-chromium",
+  "sourceCommit": "f7124237bc2ca19210fca8d8b60463216cd1d3f8",
+  "sourceRunId": 51229422878,
+  "sourceArtifactId": 17619462712,
+  "reviewDate": "2026-12-23",
   "imageCount": 260,
-  "manifestSha256": "fcb30fe2f9f2422122613bc3ba053041f1c4679c9ac23db7089552998f5fe278",
-  "reviewRecord": "e2e/visual/review-agenda-117.md",
-  "previousManifestSha256": "7fd27522ff4fd23045c7207e546e0befd6351a9f9c61207bb9c14c024a706b24",
+  "manifestSha256": "7fd27522ff4fd23045c7207e546e0befd6351a9f9c61207bb9c14c024a706b24",
+  "reviewRecord": "e2e/visual/review-agenda-129.md",
+  "previousManifestSha256": "fcb30fe2f9f2422122613bc3ba053041f1c4679c9ac23db7089552998f5fe278",
   "changedImageCount": 1,
-  "reviewedSubsetSha256": "f5053d4e4f935737b9411b3a0ac1749d05a53f048bfc174d4f3b5ed6c4478de7"
+  "reviewedSubsetSha256": "80d1487f006878caeda31e7c42365d5441b4ddedb3649740a6a388d3a78ddcc0"
 }
