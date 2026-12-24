@@ -524,7 +524,8 @@
       "CA-MAS-001",
       "CA-MAS-002",
       "CA-MAS-003",
-      "CA-MAS-004"
+      "CA-MAS-004",
+      "CA-MAS-005"
     ],
     "smoke": [
       "CT-SMK-001",
