@@ -206,9 +206,8 @@ export async function captureVisual(page: Page, filename:string, fullPage=true) 
     }
     throw new Error('Ranking Android: captura não estabilizou em oito amostras');
   }
-  // CV-AGE-009: ambas as capturas históricas foram aprovadas individualmente,
-  // mas a referência atual permanece única. Diagnóstico sem máscara, exceção,
-  // atualização de baseline, tolerância adicional ou repetição do teste.
+  // CV-AGE-009: comparação por SHA-256 integral de duas variantes homologadas.
+  // Sem máscara, alteração de baseline, tolerância adicional ou repetição.
   if(!fullPage && test.info().project.name==='desktop-chromium' && filename==='CV-AGE-009-lista-unificada.png'){
     const evidence=await page.evaluate(async()=>{
       const footer=document.querySelector('.sidefoot');
@@ -233,6 +232,25 @@ export async function captureVisual(page: Page, filename:string, fullPage=true) 
     const {createHash}=await import('node:crypto');
     await test.info().attach('agenda-footer-capture-sha256.json',{body:JSON.stringify({sha256:createHash('sha256').update(raw).digest('hex'),width:raw.readUInt32BE(16),height:raw.readUInt32BE(20)},null,2),contentType:'application/json'});
     await test.info().attach('agenda-footer-diagnostic-raw.png',{body:raw,contentType:'image/png'});
+    if(process.env.VISUAL_CANDIDATES!=='1'){
+      // Aprovação expressa do responsável: duas imagens integrais, verificadas
+      // nos artefatos originais #129 e #143. Nenhuma terceira variante aceita.
+      expect(test.info().config.updateSnapshots).toBe('none');
+      const approved=new Map([
+        ['32b1f7fecb17b622a92191ec3ca06710ea0fdef4fef6bafa3f647463445eefdc',{runId:51229422878,artifactId:17619462712}],
+        ['3f9e65660ef5c978cea36b5d8fbda9213e333b3e49526c2923d54d7e60dc87d8',{runId:51628841817,artifactId:17785108913}]
+      ]);
+      const digest=createHash('sha256').update(raw).digest('hex');
+      const reference=readFileSync(test.info().snapshotPath(filename));
+      const referenceDigest=createHash('sha256').update(reference).digest('hex');
+      expect(referenceDigest,'Baseline homologada íntegra').toBe('3f9e65660ef5c978cea36b5d8fbda9213e333b3e49526c2923d54d7e60dc87d8');
+      expect(raw.readUInt32BE(16)).toBe(1920);
+      expect(raw.readUInt32BE(20)).toBe(1080);
+      const source=approved.get(digest);
+      await test.info().attach('agenda-exact-image-approval.json',{body:JSON.stringify({scenario:'CV-AGE-009',project:'desktop-chromium',digest,referenceDigest,source:source??null,accepted:!!source,approval:'24/12/2026: duas variantes integrais aprovadas'},null,2),contentType:'application/json'});
+      expect(source,'Imagem integral deve corresponder exatamente a uma das duas variantes homologadas').toBeDefined();
+      return;
+    }
   }
   if(await compareApprovedAuxiliaryText(page,filename,fullPage))return;
   await expect(page).toHaveScreenshot(filename,{fullPage,animations:'disabled',caret:'hide',scale:'css',threshold:0.2,maxDiffPixels:0,timeout:15000});
