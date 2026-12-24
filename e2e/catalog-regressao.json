@@ -1518,5 +1518,45 @@
     "title": "Auditoria mascarada e acesso restrito",
     "steps": "Executar master.spec.ts nos quatro projetos.",
     "expected": "Auditoria mascarada e acesso restrito validado."
+  },
+  {
+    "id": "CT-MAS-027",
+    "module": "master",
+    "req": "16.5",
+    "title": "Gate impede publicação e smoke exige publicação",
+    "steps": "Simular publicação e smoke antes do pipeline; aprovar pipeline, publicar e executar smoke.",
+    "expected": "Bloquear operações fora de ordem; permitir fluxo autorizado."
+  },
+  {
+    "id": "CT-MAS-028",
+    "module": "master",
+    "req": "16.5",
+    "title": "Manutenção e flag isoladas de produção",
+    "steps": "Alternar flag e manutenção em homologação; tentar nova alteração; consultar produção.",
+    "expected": "Bloquear escrita em manutenção; preservar produção e impedir operações reais."
+  },
+  {
+    "id": "CT-MAS-029",
+    "module": "master",
+    "req": "16.5",
+    "title": "Backup e restauração isolada",
+    "steps": "Tentar restaurar sem backup; simular backup e restauração; tentar rollback incompatível.",
+    "expected": "Negar restauração sem backup e rollback incompatível; permitir restauração isolada simulada."
+  },
+  {
+    "id": "CT-MAS-030",
+    "module": "master",
+    "req": "16.5",
+    "title": "Permissões e auditoria mascarada",
+    "steps": "Trocar perfil, reabrir Operações e QA; verificar exportação, ações, logs e acesso de Suporte.",
+    "expected": "Negar exportação/publicação ao Técnico; proteger justificativas; ocultar módulo ao Suporte."
+  },
+  {
+    "id": "CT-MAS-031",
+    "module": "master",
+    "req": "16.5",
+    "title": "Justificativa e confirmação obrigatórias",
+    "steps": "Tentar operação sem confirmação e com justificativa em branco.",
+    "expected": "Negar sem mudar a flag."
   }
 ]

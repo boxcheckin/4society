@@ -13,3 +13,6 @@ Escopo fornecido pelo responsável em 24/12/2026; documentação das 24 regras i
 | QA-AUD-070 | Pipeline fictício autorizado e smoke simulado | CT-MAS-027/030 |
 
 CT-MAS-031 valida confirmação e justificativa. CA-MAS-006 inclui auditorias e capturas. CI e homologação visual pendentes. Nenhuma baseline alterada. Nenhuma integração, autenticação ou operação real. Produção fictícia somente leitura. Pendências da Tela 15 preservadas.
+
+## Correção após pipeline #141
+CT-MAS-030 precisava reabrir Operações e QA após a troca de perfil, que retorna intencionalmente à visão geral. Controles ocultos passam a ser limpos e exportação desabilitada. Registrados CT-MAS-027–031 e CA-MAS-006 na política obrigatória, sem remoção de casos, retries, alteração do verificador ou baselines. CI pendente.
