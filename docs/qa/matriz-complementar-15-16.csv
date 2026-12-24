@@ -14,8 +14,8 @@
 "QA-AUD-064";"16";"Master";"Comunicação";"Disparo em massa sem confirmação adicional";"Bloquear; mostrar prévia estimativa e registrar resultado";"documentado; execução depende de implementação"
 "QA-AUD-065";"16";"Master";"Suporte";"Abrir chamado com anexo inválido e depois resolver";"Rejeitar anexo inseguro; preservar histórico e avaliação opcional";"documentado; execução depende de implementação"
 "QA-AUD-066";"16";"Master";"Moderação";"Denunciar e contestar decisão";"Proteger identidade e permitir revisão autorizada";"documentado; execução depende de implementação"
-"QA-AUD-067";"16";"Master";"Manutenção";"Ativar somente leitura em homologação";"Bloquear escrita no ambiente alvo sem afetar produção";"documentado; execução depende de implementação"
-"QA-AUD-068";"16";"Master";"Logs";"Consultar logs com credencial limitada";"Mascarar dados e aplicar retenção por categoria";"documentado; execução depende de implementação"
-"QA-AUD-069";"16";"Master";"Indicadores";"Filtrar e exportar sem permissão";"Aplicar filtros e negar exportação não autorizada";"documentado; execução depende de implementação"
-"QA-AUD-070";"16";"Master";"QA";"Acionar pipeline não autorizado e smoke pós publicação";"Negar primeiro; registrar resultado do smoke autorizado";"documentado; execução depende de implementação"
+"QA-AUD-067";"16";"Master";"Manutenção";"Ativar somente leitura em homologação";"Bloquear escrita no ambiente alvo sem afetar produção";"cobertura demonstrativa parcial; CT-MAS-027 a 031; CI pendente; ver tela-16-5-master.md"
+"QA-AUD-068";"16";"Master";"Logs";"Consultar logs com credencial limitada";"Mascarar dados e aplicar retenção por categoria";"cobertura demonstrativa parcial; CT-MAS-027 a 031; CI pendente; ver tela-16-5-master.md"
+"QA-AUD-069";"16";"Master";"Indicadores";"Filtrar e exportar sem permissão";"Aplicar filtros e negar exportação não autorizada";"cobertura demonstrativa parcial; CT-MAS-027 a 031; CI pendente; ver tela-16-5-master.md"
+"QA-AUD-070";"16";"Master";"QA";"Acionar pipeline não autorizado e smoke pós publicação";"Negar primeiro; registrar resultado do smoke autorizado";"cobertura demonstrativa parcial; CT-MAS-027 a 031; CI pendente; ver tela-16-5-master.md"
 

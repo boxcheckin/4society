@@ -1,0 +1,15 @@
+# Tela 16.5 — Operações e QA (incremento demonstrativo)
+
+Escopo fornecido pelo responsável em 24/12/2026; documentação das 24 regras individualizadas ainda não recuperada. Não se declara cobertura integral.
+
+| Caso original | Cobertura parcial | Teste |
+|---|---|---|
+| QA-AUD-047 | Gate fictício e versão; SHA real pendente | CT-MAS-027 |
+| QA-AUD-048 | Flag e manutenção isoladas; reprocessamento pendente | CT-MAS-028 |
+| QA-AUD-049 | Backup/restauração fictícios e rollback incompatível negado | CT-MAS-029 |
+| QA-AUD-067 | Manutenção isolada e escrita bloqueada | CT-MAS-028 |
+| QA-AUD-068 | Logs mascarados; política de retenção ainda pendente | CT-MAS-030 |
+| QA-AUD-069 | Exportação restrita; filtros por suíte e versão pendentes | CT-MAS-030 |
+| QA-AUD-070 | Pipeline fictício autorizado e smoke simulado | CT-MAS-027/030 |
+
+CT-MAS-031 valida confirmação e justificativa. CA-MAS-006 inclui auditorias e capturas. CI e homologação visual pendentes. Nenhuma baseline alterada. Nenhuma integração, autenticação ou operação real. Produção fictícia somente leitura. Pendências da Tela 15 preservadas.
