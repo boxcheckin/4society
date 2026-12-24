@@ -206,6 +206,34 @@ export async function captureVisual(page: Page, filename:string, fullPage=true) 
     }
     throw new Error('Ranking Android: captura não estabilizou em oito amostras');
   }
+  // CV-AGE-009: ambas as capturas históricas foram aprovadas individualmente,
+  // mas a referência atual permanece única. Diagnóstico sem máscara, exceção,
+  // atualização de baseline, tolerância adicional ou repetição do teste.
+  if(!fullPage && test.info().project.name==='desktop-chromium' && filename==='CV-AGE-009-lista-unificada.png'){
+    const evidence=await page.evaluate(async()=>{
+      const footer=document.querySelector('.sidefoot');
+      if(!footer)throw Error('Rodapé ausente');
+      const style=getComputedStyle(footer);
+      const spec=style.fontStyle+' '+style.fontWeight+' '+style.fontSize+' '+style.fontFamily;
+      await document.fonts.load(spec,footer.textContent||' ');
+      await document.fonts.ready;
+      const samples=[];
+      for(let i=0;i<8;i++){
+        await new Promise<void>(resolve=>requestAnimationFrame(()=>resolve()));
+        const b=footer.getBoundingClientRect();
+        const c=getComputedStyle(footer);
+        samples.push({x:b.x,y:b.y,width:b.width,height:b.height,font:c.fontFamily,fontSize:c.fontSize,lineHeight:c.lineHeight,scrollX,scrollY,dpr:devicePixelRatio});
+      }
+      return {fonts:document.fonts.status,spec,text:footer.textContent,samples,stable:samples.slice(-4).every(s=>JSON.stringify(s)===JSON.stringify(samples.at(-1)))};
+    });
+    await test.info().attach('agenda-footer-stability.json',{body:JSON.stringify(evidence,null,2),contentType:'application/json'});
+    expect(evidence.fonts).toBe('loaded');
+    expect(evidence.stable,'Geometria do rodapé estável').toBe(true);
+    const raw=await page.screenshot({fullPage:false,animations:'disabled',caret:'hide',scale:'css'});
+    const {createHash}=await import('node:crypto');
+    await test.info().attach('agenda-footer-capture-sha256.json',{body:JSON.stringify({sha256:createHash('sha256').update(raw).digest('hex'),width:raw.readUInt32BE(16),height:raw.readUInt32BE(20)},null,2),contentType:'application/json'});
+    await test.info().attach('agenda-footer-diagnostic-raw.png',{body:raw,contentType:'image/png'});
+  }
   if(await compareApprovedAuxiliaryText(page,filename,fullPage))return;
   await expect(page).toHaveScreenshot(filename,{fullPage,animations:'disabled',caret:'hide',scale:'css',threshold:0.2,maxDiffPixels:0,timeout:15000});
 }
