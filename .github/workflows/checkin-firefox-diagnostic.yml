@@ -7,7 +7,7 @@ permissions:
   contents: read
 jobs:
   reproduce:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
@@ -17,8 +17,13 @@ jobs:
       - run: npm install --no-audit --no-fund
       - run: npx playwright install --with-deps firefox
       - run: npx playwright test --config=playwright.a11y.config.ts --project=desktop-firefox --grep CV-HOM-007 --repeat-each=30 --workers=2 --retries=0
+      - name: Reproduce agenda cancellation
+        if: always()
+        run: npx playwright test --project=desktop-firefox --grep CT-AGE-032 --repeat-each=30 --workers=2 --retries=0
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: checkin-diagnostic
-          path: a11y-results/
+          path: |
+            a11y-results/
+            test-results/
