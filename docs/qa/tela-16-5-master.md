@@ -19,3 +19,6 @@ CT-MAS-030 precisava reabrir Operações e QA após a troca de perfil, que retor
 
 ## Layout desktop-first
 Proposta visual aprovada pelo responsável: conteúdo claro, menu escuro, cards compactos, responsividade mobile. Identidade verde existente mantida. CT-MAS-032 e CA-MAS-007 acrescentados à política obrigatória; capturas de todos os módulos para revisão humana. Baselines anteriores intactas; não se declara homologação visual até conferência dos novos artefatos. Nenhuma alteração nas regras de negócio ou operações reais.
+
+## Pipeline #143
+Acessibilidade e smoke aprovados; funcional reprovado em CT-MAS-003 (texto de escopo ficou oculto nos quatro projetos) e CT-MAS-024 (timeout de clique em confirmação no Firefox; causa ainda não determinada). Texto de escopo restaurado no módulo, sem alterar testes. CV-AGE-009 desktop-chromium: aprovação expressa de diferença de 138 pixels; promoção restrita ao PNG original do artefato 17785108913, com SHA-256 conferido e 259 referências preservadas. CI pendente.

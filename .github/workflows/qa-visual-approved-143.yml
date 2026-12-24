@@ -1,0 +1,78 @@
+name: QA - Promover CV-AGE-009 aprovado no pipeline 143
+on:
+  push:
+    branches: [qa/auditoria-requisitos-16-telas]
+    paths: ['.github/workflows/qa-visual-approved-143.yml']
+permissions:
+  contents: read
+jobs:
+  promote:
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - name: Verify approved source
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD^)" = ba50c0696b0e9ec8a89f42dabd68e41a0e5afe8b
+          gh api repos/boxcheckin/4society/actions/artifacts/17785108913 > /tmp/artifact.json
+          python3 -c "import json; a=json.load(open('/tmp/artifact.json')); assert a['workflow_run']['id']==51628841817 and a['name']=='visual-results' and not a['expired']"
+      - uses: actions/download-artifact@v4
+        with:
+          name: visual-results
+          path: reviewed-images
+          github-token: ${{ github.token }}
+          repository: boxcheckin/4society
+          run-id: 51628841817
+      - name: Promote only approved image
+        run: |
+          python3 - <<'PY'
+          import pathlib,json,hashlib,shutil
+          root=pathlib.Path('e2e/visual-baselines')
+          target='desktop-chromium/CV-AGE-009-lista-unificada.png'
+          src=pathlib.Path('reviewed-images')
+          pp=pathlib.Path('e2e/quality/policy.json')
+          mp=root/'APPROVED.json'
+          policy=json.loads(pp.read_text())
+          previous=json.loads(mp.read_text())
+          def sha(p): return hashlib.sha256(p.read_bytes()).hexdigest()
+          def digest(h): return hashlib.sha256(''.join(h[p]+'  '+p+'\n' for p in sorted(h)).encode()).hexdigest()
+          old={str(p.relative_to(root)):sha(p) for p in root.rglob('*.png')}
+          assert len(old)==260
+          assert digest(old)==previous['manifestSha256']==policy['approvedBaselineManifestSha256']=='7fd27522ff4fd23045c7207e546e0befd6351a9f9c61207bb9c14c024a706b24'
+          candidates=list(src.glob('other-browsers/agenda.visual-CV-AGE-009-*-desktop-chromium/CV-AGE-009-lista-unificada-actual.png'))
+          assert len(candidates)==1
+          actual=candidates[0]
+          expected=actual.with_name('CV-AGE-009-lista-unificada-expected.png')
+          assert sha(expected)==old[target]
+          assert actual.stat().st_size==175703
+          assert sha(actual)=='3f9e65660ef5c978cea36b5d8fbda9213e333b3e49526c2923d54d7e60dc87d8'
+          assert actual.read_bytes()[:8]==b'\x89PNG\r\n\x1a\n'
+          shutil.copyfile(actual,root/target)
+          new={str(p.relative_to(root)):sha(p) for p in root.rglob('*.png')}
+          assert {p for p in old if old[p]!=new[p]}=={target}
+          full=digest(new)
+          record='e2e/visual/review-agenda-143.md'
+          manifest=dict(reviewedBy='Responsavel do projeto: aprovacao expressa CV-AGE-009 desktop-chromium',sourceCommit='ba50c0696b0e9ec8a89f42dabd68e41a0e5afe8b',sourceRunId=51628841817,sourceArtifactId=17785108913,reviewDate='2026-12-24',imageCount=260,manifestSha256=full,reviewRecord=record,previousManifestSha256=previous['manifestSha256'],changedImageCount=1,reviewedSubsetSha256=digest({target:new[target]}))
+          mp.write_text(json.dumps(manifest,ensure_ascii=False,indent=2)+'\n')
+          policy['approvedBaselineManifestSha256']=full
+          pp.write_text(json.dumps(policy,ensure_ascii=False,indent=2)+'\n')
+          pathlib.Path(record).write_text('# CV-AGE-009 — aprovacao expressa\n\nFonte: pipeline 143, artefato 17785108913. Apenas desktop-chromium atualizado; 259 PNGs preservados. Sem alterar tolerancias.\n\nManifesto: '+full+'\n')
+          PY
+          node e2e/quality/verify.mjs --baseline
+          node e2e/quality/verify.mjs --self-test
+      - name: Commit approved baseline
+        run: |
+          set -euo pipefail
+          test "$(git ls-remote origin refs/heads/qa/auditoria-requisitos-16-telas | cut -f1)" = "$GITHUB_SHA"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add e2e/visual-baselines e2e/quality/policy.json e2e/visual/review-agenda-143.md
+          git commit -m "test(visual): promote approved CV-AGE-009 desktop baseline"
+          git push origin HEAD:refs/heads/qa/auditoria-requisitos-16-telas
