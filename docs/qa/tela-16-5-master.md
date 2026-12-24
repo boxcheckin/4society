@@ -16,3 +16,6 @@ CT-MAS-031 valida confirmação e justificativa. CA-MAS-006 inclui auditorias e 
 
 ## Correção após pipeline #141
 CT-MAS-030 precisava reabrir Operações e QA após a troca de perfil, que retorna intencionalmente à visão geral. Controles ocultos passam a ser limpos e exportação desabilitada. Registrados CT-MAS-027–031 e CA-MAS-006 na política obrigatória, sem remoção de casos, retries, alteração do verificador ou baselines. CI pendente.
+
+## Layout desktop-first
+Proposta visual aprovada pelo responsável: conteúdo claro, menu escuro, cards compactos, responsividade mobile. Identidade verde existente mantida. CT-MAS-032 e CA-MAS-007 acrescentados à política obrigatória; capturas de todos os módulos para revisão humana. Baselines anteriores intactas; não se declara homologação visual até conferência dos novos artefatos. Nenhuma alteração nas regras de negócio ou operações reais.

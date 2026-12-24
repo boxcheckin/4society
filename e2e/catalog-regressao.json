@@ -1558,5 +1558,13 @@
     "title": "Justificativa e confirmação obrigatórias",
     "steps": "Tentar operação sem confirmação e com justificativa em branco.",
     "expected": "Negar sem mudar a flag."
+  },
+  {
+    "id": "CT-MAS-032",
+    "module": "master",
+    "req": "16.5",
+    "title": "Layout Master responsivo e operações acessíveis",
+    "steps": "Verificar menu lateral desktop, empilhamento mobile, indicadores e controles.",
+    "expected": "Layout sem rolagem horizontal, indicadores e operações acessíveis, botões com altura mínima de 44 px."
   }
 ]
