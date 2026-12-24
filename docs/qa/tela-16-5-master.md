@@ -22,3 +22,6 @@ Proposta visual aprovada pelo responsável: conteúdo claro, menu escuro, cards 
 
 ## Pipeline #143
 Acessibilidade e smoke aprovados; funcional reprovado em CT-MAS-003 (texto de escopo ficou oculto nos quatro projetos) e CT-MAS-024 (timeout de clique em confirmação no Firefox; causa ainda não determinada). Texto de escopo restaurado no módulo, sem alterar testes. CV-AGE-009 desktop-chromium: aprovação expressa de diferença de 138 pixels; promoção restrita ao PNG original do artefato 17785108913, com SHA-256 conferido e 259 referências preservadas. CI pendente.
+
+## Correção após pipeline #144
+CT-MAS-003 falhou nos quatro projetos por duplicidade do texto: o escopo genérico oculto continuava populado. Ao abrir Operações e QA, a lista de escopo genérico é agora esvaziada e o texto permanece visível no painel específico. O teste mantém a verificação de visibilidade e passa a exigir unicidade. CT-MAS-024 passou no #144; causa do timeout anterior permanece indeterminada. A nova regressão parte de abab5a6, que contém a baseline aprovada. Nenhuma alteração adicional nas referências visuais ou critérios de qualidade. CI pendente.

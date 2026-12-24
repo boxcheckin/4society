@@ -30,7 +30,8 @@ test.describe('Tela 16.1 | Master demonstrativo', () => {
     await expect(nav.getByRole('button')).toHaveCount(9);
     await nav.getByRole('button',{name:'Operações e QA'}).click();
     await expect(page.getByRole('heading',{name:'Operações e QA'})).toBeVisible();
-    await expect(page.getByText('Pipelines e resultados de testes')).toBeVisible();
+    await expect(page.getByText('Pipelines e resultados de testes',{exact:true})).toHaveCount(1);
+    await expect(page.getByText('Pipelines e resultados de testes',{exact:true})).toBeVisible();
     await expect(page.locator('#dashboard')).toBeHidden();
     await nav.getByRole('button',{name:'Visão geral'}).click();
     await expect(page.locator('#dashboard')).toBeVisible();

@@ -104,7 +104,7 @@ function render(){
  el('description').textContent=active==='overview'?'Indicadores ilustrativos da plataforma.':active==='operations'?'Monitoramento, qualidade e operações demonstrativas por ambiente.':'Gestão demonstrativa da plataforma.';
  el('dashboard').hidden=active!=='overview';el('module-detail').hidden=active==='overview'||active==='operations';
  el('module-status').textContent='Escopo demonstrativo';
- list(el('scope'),m.scope);list(el('available'),modules.filter(m=>m.key!=='overview'&&allowed.includes(m.key)).map(m=>m.name));
+ list(el('scope'),active==='operations'?[]:m.scope);list(el('available'),modules.filter(m=>m.key!=='overview'&&allowed.includes(m.key)).map(m=>m.name));
  el('export').disabled=el('profile').value!=='Super Master';updateMetrics();
  if(active==='access')el('mg-kind').value='admins';else if(!mgSuper())el('mg-kind').value='players';mgRender();mfRender();msRender();moRender();
 }
