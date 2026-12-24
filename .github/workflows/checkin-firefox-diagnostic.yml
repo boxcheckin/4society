@@ -1,0 +1,24 @@
+name: Check-in Firefox diagnostic
+on:
+  push:
+    branches: [qa/auditoria-requisitos-16-telas]
+    paths: ['.github/workflows/checkin-firefox-diagnostic.yml']
+permissions:
+  contents: read
+jobs:
+  reproduce:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci
+      - run: npx playwright install --with-deps firefox
+      - run: npx playwright test --config=playwright.a11y.config.ts --project=desktop-firefox --grep CV-HOM-007 --repeat-each=30 --workers=2 --retries=0
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: checkin-diagnostic
+          path: a11y-results/

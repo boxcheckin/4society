@@ -37,7 +37,8 @@ test.describe("Home do jogador",()=>{
   });
   test("CV-HOM-007 | Presença confirmada",async({page})=>{
     const h=new HomePage(page); await page.clock.setFixedTime(dataReferencia); await h.open("");
-    await h.gameAct('checkin'); await h.confirmed(15);
+    await page.evaluate(()=>{const w=window as any;w.__checkinDiagnostic=[];const log=(stage:string,details:any)=>w.__checkinDiagnostic.push({stage,details,at:performance.now()});document.addEventListener('click',e=>{const target=e.target as HTMLElement;log('click',{action:target.closest('[data-action]')?.getAttribute('data-action'),connected:target.isConnected})},true);const guard=w.pgGuard;w.pgGuard=async (...args:any[])=>{log('guard-start',args);try{const result=await guard(...args);log('guard-result',result);return result}catch(e){log('guard-error',String(e));throw e}};const start=w.agStart;w.agStart=(g:any)=>{log('start',{id:g.id,state:g.state});const result=start(g);log('end',{state:g.state,self:g.ag?.self,confirmed:g.confirmed});return result};});
+    try{await h.gameAct('checkin'); await h.confirmed(15);}finally{const diagnostic=await page.evaluate(()=> (window as any).__checkinDiagnostic);console.log('CHECKIN_DIAGNOSTIC '+JSON.stringify(diagnostic));await test.info().attach('checkin-diagnostic',{body:JSON.stringify(diagnostic,null,2),contentType:'application/json'});}
     await captureVisual(page,"CV-HOM-007-confirmada.png",true);
   });
   test("CV-HOM-008 | Modal lista de presença",async({page})=>{
